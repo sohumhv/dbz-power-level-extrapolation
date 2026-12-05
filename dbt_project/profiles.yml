@@ -1,0 +1,7 @@
+dbz_power_level_extrapolation:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/dbz.duckdb"
+      threads: 4

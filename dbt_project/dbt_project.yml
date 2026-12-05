@@ -1,0 +1,25 @@
+name: 'dbz_power_level_extrapolation'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbz_power_level_extrapolation'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbz_power_level_extrapolation:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

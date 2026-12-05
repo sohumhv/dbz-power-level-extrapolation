@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_power_levels
+    description: "Cleaned canonical power level readings with log10 transformation."
+    columns:
+      - name: reading_id
+        tests:
+          - unique
+          - not_null
+      - name: character_name
+        tests:
+          - not_null
+      - name: saga
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Dragon Ball"
+                  - "Saiyan Saga"
+                  - "Frieza Saga"
+                  - "Androids Saga"
+                  - "Cell Saga"
+                  - "Majin Buu Saga"
+                  - "Dragon Ball Super"
+      - name: power_level
+        tests:
+          - not_null
+
+# TODO (Milestone 3): Add schema tests for stg_battles, int_fighter_saga_progression,
+# and mart_fighter_saga_features (e.g., unique, not_null, accepted_values on outcome_type).

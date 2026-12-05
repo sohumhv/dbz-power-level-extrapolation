@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw scraped power levels and AI-extracted battle logs loaded into DuckDB."
+    schema: raw
+    tables:
+      - name: raw_power_levels
+        description: "Raw scraped canonical power level table from Dragon Ball wiki."
+      - name: raw_battles
+        description: "AI-extracted battle records from src/ai_extract/parse_battles.py."
