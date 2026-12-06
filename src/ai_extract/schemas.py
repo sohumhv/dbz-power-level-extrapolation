@@ -67,7 +67,11 @@ class FighterPowerEntry(BaseModel):
 # ---------------------------------------------------------------------------
 # TODO (Step 1): Create an OutcomeType(str, Enum) for battle results.
 # Hint: Include values like "decisive_win", "draw", "interrupted", "team_assist".
-
+class OutcomeType(str, Enum):
+    DECISIVE_WIN = "decisive_win"
+    DRAW = "draw"
+    INTERRUPTED = "interrupted"
+    TEAM_ASSIST = "team_assist"
 
 # TODO (Step 2): Create a BattleOutcome(BaseModel) schema.
 # Hint: Useful fields for downstream DuckDB/dbt & ordinal ML validation:
@@ -81,11 +85,20 @@ class FighterPowerEntry(BaseModel):
 #   - is_1v1_fair: bool (helps filter clean Winner > Loser ordinal constraints!)
 #   - evidence_quote: str (short quote from the raw text for auditability)
 # Bonus: Add a @model_validator(mode="after") checking winner != loser when outcome_type == "decisive_win".
-
-
+class BattleOutcome(BaseModel):
+    saga: str = Field(..., min_length=1, description="Exact saga name, e.g. 'Raditz Saga'.")
+    winner: str = Field(..., min_length=1, description="Name of the winning fighter.")
+    loser: str = Field(..., min_length=1, description="Name of the losing fighter.")
+    winner_form: str = Field(default="Base", description="Name of the winning fighter's form.")
+    loser_form: str = Field(default="Base", description="Name of the losing fighter's form.")
+    outcome_type: OutcomeType
+    is_1v1_fair: bool = Field(..., description="True only if it was a clean 1v1 fight without outside interference.")
+    evidence_quote: str = Field(..., description="Short sentence from the plot proving this outcome.")
+    is_fodder_stomp: bool = Field(default=False, description="True if winner effortlessly beat minor/unnamed fodder.")
 # TODO (Step 3): Create a BattleLogBatch(BaseModel) wrapper schema.
 # Hint: LLMs work best with a top-level object containing `battles: list[BattleOutcome]`.
-
+class BattleLogBatch(BaseModel):
+    battles : list[BattleOutcome] = Field(default_factory=list)
 
 if __name__ == "__main__":
     # Quick self-test of the working reference schema
@@ -95,4 +108,6 @@ if __name__ == "__main__":
         form_or_state="Kaioken x3",
         power_level=24000,
     )
+    sample_batch = BattleLogBatch(battles=[BattleOutcome(saga="Raditz Saga", winner="Piccolo", loser="Raditz", outcome_type=OutcomeType.DECISIVE_WIN, is_1v1_fair=False, evidence_quote="Piccolo fired the Special Beam Cannon.")])
+    print(sample_batch.model_dump())
     print("Reference schema validated:", sample.model_dump())
