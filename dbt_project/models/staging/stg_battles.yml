@@ -1,0 +1,29 @@
+version: 2
+
+models: 
+  - name: stg_battles
+    description: "Staging model for battle records."
+    columns:
+      - name: battle_id
+        tests:
+          - unique
+          - not_null
+      - name: winner
+        tests:
+          - not_null
+      - name: loser
+        tests:
+          - not_null
+      - name: saga_index
+        tests:
+          - not_null
+      - name: outcome_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "decisive_win"
+                  - "draw"
+                  - "interrupted"
+                  - "team_assist"

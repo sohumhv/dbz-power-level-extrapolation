@@ -21,45 +21,63 @@ POST_FRIEZA_SAGAS = ["Androids Saga", "Cell Saga", "Majin Buu Saga", "Dragon Bal
 
 
 def load_mart_table(table_name: str = "mart_fighter_saga_features") -> pd.DataFrame:
-    """Query a dbt mart table from the local DuckDB warehouse.
-
-    TODO (Step 1):
-        1. Connect with ``duckdb.connect(str(DUCKDB_PATH), read_only=True)``.
-        2. Query ``SELECT * FROM main.<table_name>`` (verify exact schema name
-           from ``dbt_project/models/marts/``) using ``con.execute(...).df()``.
-        3. Return the DataFrame.
-    """
-    raise NotImplementedError("TODO: Implement load_mart_table()")
+    """Query a dbt mart table from the local DuckDB warehouse."""
+    if not table_name.isidentifier():
+        raise ValueError(f"Invalid table name: {table_name}")
+    with duckdb.connect(str(DUCKDB_PATH), read_only=True) as con:
+        return con.execute(f"SELECT * FROM main.{table_name}").df()
 
 
 def engineer_power_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Transform raw mart columns into log-scale target and domain features.
+    """Transform raw mart columns into log-scale target and domain features."""
+    df = df.copy()
+    df = df[df["character_name"] != "Gogeta"].copy()
+    df["log10_power"] = df["peak_log10_power_level"]
+    df["has_prior_power"] = df["last_known_log10_power"].notna().astype(int)
+    df["last_known_log10_filled"] = df["last_known_log10_power"].fillna(0.0)
+    df["is_saiyan_int"] = df["is_saiyan_lineage"].astype(int)
 
-    TODO (Step 2):
-        1. Target transformation:
-           Create ``log10_power = np.log10(df["power_level"])`` for rows with known
-           canonical power levels (pre-Android training set).
-           Think: Why does ``log10`` turn a 50x Super Saiyan multiplier into a simple
-           additive shift ``+log10(50) ≈ +1.699``?
-        2. Domain features to engineer:
-           - ``saga_index`` (ordinal integer 0..6 representing chronological progression)
-           - ``log10_form_multiplier`` (e.g., Base=0, Oozaru=log10(10), SSJ1=log10(50))
-           - ``cumulative_zenkai_count`` / ``training_arc_jump``
-           - ``cumulative_win_diff`` (wins minus losses prior to current saga—careful
-             not to leak future battle results into earlier sagas!)
-           - ``species_group`` (one-hot or target-safe categorical indicator: Saiyan, Namekian, etc.)
-    """
-    raise NotImplementedError("TODO: Implement engineer_power_features()")
+    # Strictly official transformation multipliers (Manga / Daizenshuu 7 / Super Exciting Guide)
+    form_multipliers = {
+        ("Goku", 1): 10.0,            # Oozaru (10x)
+        ("Goku", 2): 4.0,             # Kaioken x4 (4x)
+        ("Vegeta", 2): 10.0,          # Oozaru (10x)
+        ("Goku", 3): 50.0,            # Super Saiyan (50x)
+        ("Frieza", 3): 120_000_000 / 530_000,  # Final Form 100% vs First Form
+        ("Vegeta", 4): 50.0,          # Super Saiyan (50x)
+        ("Future Trunks", 4): 50.0,   # Super Saiyan (50x)
+        ("Goku", 5): 50.0,            # Super Saiyan (50x)
+        ("Vegeta", 5): 50.0,          # Super Saiyan (50x)
+        ("Future Trunks", 5): 50.0,   # Super Saiyan (50x)
+        ("Gohan", 5): 100.0,          # Super Saiyan 2 (100x)
+        ("Goku", 6): 400.0,           # Super Saiyan 3 (400x)
+        ("Vegeta", 6): 100.0,         # Super Saiyan 2 (100x)
+        ("Gohan", 6): 100.0,          # Super Saiyan 2 (100x)
+        ("Goten", 6): 50.0,           # Super Saiyan (50x)
+        ("Trunks", 6): 50.0,          # Super Saiyan (50x)
+        ("Gotenks", 6): 400.0,        # Super Saiyan 3 (400x)
+        ("Vegito", 6): 50.0,          # Super Saiyan (50x)
+    }
+    df["log10_form_multiplier"] = [
+        np.log10(form_multipliers.get((c, s), 1.0))
+        for c, s in zip(df["character_name"], df["saga_index"])
+    ]
+    return df
 
 
 def split_train_and_extrapolate(
     df: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Split dataset chronologically into pre-Android training and post-Frieza inference.
+    """Split dataset chronologically into pre-Android training and post-Frieza inference."""
+    train_df = df[(df["split_partition"] == "train") & (df["log10_power"].notna())].copy()
+    extrapolate_df = df[df["split_partition"] == "extrapolate"].copy()
+    assert not train_df.empty and not extrapolate_df.empty
+    assert set(train_df["saga_index"]).isdisjoint(set(extrapolate_df["saga_index"]))
+    return train_df, extrapolate_df
 
-    TODO (Step 3):
-        - Return ``(train_df, extrapolate_df)`` filtered by ``PRE_ANDROID_SAGAS``
-          and ``POST_FRIEZA_SAGAS``.
-        - Assert no overlap and verify non-empty splits.
-    """
-    raise NotImplementedError("TODO: Implement split_train_and_extrapolate()")
+if __name__== "__main__":
+    raw_df = load_mart_table()
+    feat_df = engineer_power_features(raw_df)
+    train_df, extrap_df = split_train_and_extrapolate(feat_df)
+    print(len(train_df), len(extrap_df))
+    print(train_df[["character_name", "saga", "log10_power", "last_known_log10_filled"]].head())

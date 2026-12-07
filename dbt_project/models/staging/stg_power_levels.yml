@@ -24,6 +24,7 @@ models:
                   - "Cell Saga"
                   - "Majin Buu Saga"
                   - "Dragon Ball Super"
+                  - "Non-Canon"
       - name: power_level
         tests:
           - not_null

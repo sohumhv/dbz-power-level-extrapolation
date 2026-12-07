@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: mart_fighter_saga_features
+    description: "This model contains features for the Fighter Saga dataset."
+    columns:
+      - name: character_name
+        tests:
+          - not_null
+      - name: saga_index
+        tests:
+          - not_null
+      - name: split_partition
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "train"
+                  - "extrapolate"
