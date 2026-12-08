@@ -1,0 +1,13 @@
+# Runtime dependencies for the deployed Streamlit app only.
+# The full pipeline (scraping, Gemini extraction, dbt) uses the root requirements.txt.
+# scipy, scikit-learn and mlflow-skinny are needed because the app imports
+# src.modeling.train_extrapolate for helper functions; no training runs in the app.
+# Capped at the tested version: the app still uses the deprecated `use_container_width`.
+streamlit>=1.39.0,<=1.68.0
+pandas>=2.2.0
+plotly>=5.24.0
+duckdb>=1.1.0
+numpy>=1.26.4,<2.3.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+mlflow-skinny>=2.17.0

@@ -17,13 +17,19 @@ models:
           - accepted_values:
               arguments:
                 values:
-                  - "Dragon Ball"
-                  - "Saiyan Saga"
+                  - "Emperor Pilaf Saga"
+                  - "Tournament Saga"
+                  - "Red Ribbon Army Saga"
+                  - "Fortuneteller Baba Saga"
+                  - "Tien Shinhan Saga"
+                  - "King Piccolo Saga"
+                  - "Piccolo Jr. Saga"
+                  - "Raditz Saga"
+                  - "Vegeta Saga"
+                  - "Namek Saga"
+                  - "Captain Ginyu Saga"
                   - "Frieza Saga"
-                  - "Androids Saga"
-                  - "Cell Saga"
-                  - "Majin Buu Saga"
-                  - "Dragon Ball Super"
+                  - "Trunks Saga"
                   - "Non-Canon"
       - name: power_level
         tests:

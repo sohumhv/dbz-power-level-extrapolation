@@ -72,6 +72,7 @@ class OutcomeType(str, Enum):
     DRAW = "draw"
     INTERRUPTED = "interrupted"
     TEAM_ASSIST = "team_assist"
+    STATED_SUPERIOR = "stated_superior"
 
 # TODO (Step 2): Create a BattleOutcome(BaseModel) schema.
 # Hint: Useful fields for downstream DuckDB/dbt & ordinal ML validation:

@@ -33,6 +33,11 @@ data/*.duckdb.wal
 *.duckdb
 *.duckdb.wal
 
+# Deployed app reads these precomputed outputs (Streamlit Community Cloud runs no pipeline)
+!data/gold/extrapolated_power_levels.csv
+!data/gold/extrapolated_form_power_levels.csv
+!data/dbz.duckdb
+
 # dbt artifacts & logs
 dbt_project/target/
 dbt_project/dbt_packages/

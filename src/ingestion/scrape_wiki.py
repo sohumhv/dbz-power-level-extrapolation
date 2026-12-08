@@ -28,6 +28,100 @@ DEFAULT_HEADERS = {
 # Candidate Dragon Ball Wiki sources (verify exact table structure in browser/notebook)
 POWER_LEVELS_URL = "https://www.kanzenshuu.com/battle-power/list/"
 FANDOM_API_URL = "https://dragonball.fandom.com/api.php"
+CHARACTER_POWER_PAGES = [
+    ("Goku", "Goku/Power_and_Abilities", "Power"),
+    ("Vegeta", "Vegeta/Power_and_Abilities", "Power"),
+    ("Gohan", "Gohan/Power_and_Abilities", "Power"),
+    ("Piccolo", "Piccolo/Power_and_Abilities", "Power"),
+    ("Future Trunks", "Future_Trunks/Power_and_Abilities", "Power"),
+    ("Android 17", "Android_17/Power_and_Abilities", "Power"),
+    ("Android 18", "Android_18/Power_and_Abilities", "Power"),
+    ("Cell", "Cell/Power_and_Abilities", "Power"),
+    ("Frieza", "Frieza/Power_and_Abilities", "Power"),
+    ("Gotenks", "Gotenks", "Power"),
+    ("Vegito", "Vegito", "Power"),
+    ("Innocent Buu", "Innocent_Buu", "Power"),
+    ("Super Buu", "Super_Buu", "Power"),
+    ("Kid Buu", "Kid_Buu", "Power"),
+    ("Dabura", "Dabura", "Buu_Saga"),
+    ("Android 16", "Android_16", "Cell_Saga"),
+    ("Android 19", "Android_19", "Power"),
+    ("Dr. Gero", "Dr._Gero", "Power"),
+    ("King Cold", "King_Cold", "Power"),
+    ("Tien", "Tien_Shinhan/Power_and_Abilities", "Power"),
+    ("Krillin", "Krillin/Power_and_Abilities", "Power"),
+    ("Yamcha", "Yamcha/Power_and_Abilities", "Power"),
+    ("Goten", "Goten/Power_and_Abilities", "Power"),
+    ("Trunks", "Trunks/Power_and_Abilities", "Power"),
+    ("Master Roshi", "Master_Roshi/Power_and_Abilities", "Power"),
+    ("King Piccolo", "King_Piccolo", "Power"),
+    ("Raditz", "Raditz", "Power"),
+    ("Nappa", "Nappa", "Power"),
+]
+
+NON_CANON_MARKERS = (
+    "dragon ball super",
+    "dragon ball gt",
+    "dragon ball daima",
+    "super dragon ball heroes",
+    "dragon ball z: kakarot",
+    "dragon ball z: sagas",
+    "dragon ball z: budokai",
+    "dragon ball z: sparkling",
+    "dragon ball z:dokkan",
+    "fusion reborn",
+    "wrath of the dragon",
+    "battle of gods",
+    "resurrection ‘f’",
+    "resurrection 'f'",
+    "return of cooler",
+    "super android 13",
+    "broly",
+    "bojack",
+    "shin budokai",
+    "supersonic warriors",
+    "buu's fury",
+    "anime adventure game",
+    "super saiya densetsu",
+    "kakarot",
+    "xenoverse",
+    "dokkan",
+    "fortnite",
+    "tournament of power",
+    "universe survival",
+    "tournament of destroyers",
+    "goku black",
+    "beerus",
+    "whis",
+    "granolah",
+    "moro",
+    "super hero",
+    "universal conflict",
+    "universe creation",
+    "in the anime,",
+    "cumber",
+    "hearts",
+    "zamasu",
+    "kefla",
+    "saganbo",
+    "jiren",
+    "toppo",
+    "hit",
+    "frost",
+    "gamma",
+    "cell max",
+    "tarble",
+    "abo and kado",
+    "hatchiyack",
+    "janemba",
+    "pikkon",
+    "coolers",
+    "metal cooler",
+    "android 13",
+    "android 14",
+    "android 15",
+)
+
 CANON_SAGA_PAGES = [
     # Original Dragon Ball
     "Emperor_Pilaf_Saga",
@@ -110,24 +204,61 @@ def parse_power_level_tables(html: str) -> pd.DataFrame:
 
 
 def parse_battle_logs(html: str, saga_name: str = "Unknown") -> dict:
-    """Extract raw unstructured battle descriptions for Milestone 2 AI parsing."""
+    """Extract full canonical story & battle summary text from a Fandom saga HTML page."""
     soup = BeautifulSoup(html, "lxml")
     bf = soup.find(id="Battles_Featured")
     battles_featured = []
     if bf is not None:
         bf_heading = bf.find_parent(["h2", "h3"])
-        battle_list = bf_heading.find_next_sibling(["ul", "ol"])
+        battle_list = bf_heading.find_next_sibling(["ul", "ol"]) if bf_heading else None
         if battle_list is not None:
             battles_featured = [li.get_text(" ", strip=True) for li in battle_list.find_all("li")]
+
     paragraphs = []
-    pl = soup.find(id="Plot")
-    if pl is not None:
-        pl_heading = pl.find_parent(["h2", "h3"])
-        for sib in pl_heading.find_next_siblings():
-            if sib.name == "h2": break
-            if sib.name == "p": paragraphs.append(sib.get_text(" ", strip=True))
+    for sec_id in ("Plot", "Overview", "Summary", "Story", "Events", "Synopsis"):
+        pl = soup.find(id=sec_id)
+        if pl is not None:
+            pl_heading = pl.find_parent(["h2", "h3"])
+            if pl_heading is None:
+                continue
+            for sib in pl_heading.find_next_siblings():
+                if sib.name == "h2":
+                    break
+                if sib.name in ("p", "h3", "ul", "ol"):
+                    txt = sib.get_text(" ", strip=True)
+                    low = txt.lower()
+                    if txt and not any(marker in low for marker in NON_CANON_MARKERS):
+                        paragraphs.append(txt)
+            if paragraphs:
+                break
     plot_text = "\n\n".join(paragraphs)
     return {"saga": saga_name, "battles_featured": battles_featured, "plot_text": plot_text}
+
+
+def parse_character_power_text(html: str, character_name: str, section_id: str) -> dict:
+    """Extract canon DB/DBZ power comparison paragraphs and statements from a character wiki page."""
+    soup = BeautifulSoup(html, "lxml")
+    anchor = soup.find(id=section_id)
+    if anchor is None:
+        for fallback_id in ("Power", "Powers_and_Abilities", "Powers", "Abilities", "Combat"):
+            anchor = soup.find(id=fallback_id)
+            if anchor is not None:
+                break
+    if anchor is None:
+        return {"character": character_name, "power_text": ""}
+    heading = anchor.find_parent(["h2", "h3", "h4"])
+    stop_tag = heading.name if heading else "h2"
+    paragraphs = []
+    for sib in heading.find_next_siblings():
+        if sib.name == stop_tag or (stop_tag == "h3" and sib.name == "h2"):
+            break
+        if sib.name in ("p", "h3", "h4", "ul"):
+            txt = sib.get_text(" ", strip=True)
+            low = txt.lower()
+            if not txt or any(marker in low for marker in NON_CANON_MARKERS):
+                continue
+            paragraphs.append(txt)
+    return {"character": character_name, "power_text": "\n\n".join(paragraphs)}
 
 
 def main() -> None:
@@ -162,6 +293,29 @@ def main() -> None:
     battles_path = RAW_DATA_DIR / "raw_battle_logs.json"
     battles_path.write_text(json.dumps(battle_logs, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved{len(battle_logs)} sagas to {battles_path}")
+
+    chars_dir = RAW_DATA_DIR / "characters"
+    chars_dir.mkdir(parents=True, exist_ok=True)
+    char_records = []
+    for char_name, page_title, sec_id in CHARACTER_POWER_PAGES:
+        char_path = chars_dir / f"{char_name.replace(' ', '_')}.html"
+        if not char_path.exists():
+            try:
+                char_html = fetch_fandom_page_html(page_title)
+                char_path.write_text(char_html, encoding="utf-8")
+                print(f"Saved character power page: {page_title}")
+                time.sleep(0.3)
+            except Exception as exc:
+                print(f"Skipping character page {page_title}: {exc}")
+                continue
+        else:
+            char_html = char_path.read_text(encoding="utf-8")
+        rec = parse_character_power_text(char_html, char_name, sec_id)
+        if rec["power_text"]:
+            char_records.append(rec)
+    chars_path = RAW_DATA_DIR / "raw_character_power.json"
+    chars_path.write_text(json.dumps(char_records, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {len(char_records)} character power records to {chars_path}")
 if __name__ == "__main__":
     main()
 

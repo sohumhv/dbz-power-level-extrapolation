@@ -1,27 +1,34 @@
-# DBZ Power Level Extrapolation
+# Dragon Ball Z: The Complete Power Scale
 
-> Modeling exponential power inflation in *Dragon Ball Z* (canonical Saiyan–Frieza arcs) and extrapolating plausible post-Frieza power levels (Androids, Cell, Buu, and Dragon Ball Super) validated against canonical battle outcomes.
+> Extrapolates power levels for 75+ characters across all 23 canon Dragon Ball and Dragon Ball Z sagas
+> (Emperor Pilaf through Kid Buu). The model is trained on the official power readings that stop after
+> the Frieza Saga and is constrained by canon fight outcomes from the Dragon Ball Wiki.
 
 ## Project Goals
 
-- **Data Engineering & AI Extraction:** Scrape canonical power level tables and raw narrative battle logs, then extract structured relational battle records using Pydantic schemas and LLM structured outputs.
-- **Analytics Engineering:** Load raw data into a local DuckDB warehouse (`data/dbz.duckdb`) and transform it through staging, intermediate, and mart layers using `dbt-duckdb` with automated `dbt test` quality checks.
-- **Data Science & ML:** Handle multi-order-of-magnitude exponential scaling with $\log_{10}$ transformations, engineer domain features (transformation multipliers, Zenkai/training jumps, saga progression), and fit extrapolative regression models constrained by canonical battle outcomes (`Winner > Loser`), tracked via MLflow.
-- **Interactive Analytics:** Serve model diagnostics, power-inflation curves, and matchup predictions in a Streamlit + Plotly app.
+- **Data engineering and AI extraction:** Scrape the Dragon Ball Wiki API (power-level tables, saga
+  stories and character Power sections). Extract structured battle records with Gemini structured
+  output validated by Pydantic.
+- **Analytics engineering:** Load everything into DuckDB (`data/dbz.duckdb`) and model it with
+  `dbt-duckdb` through staging, intermediate and mart layers, with 17 data tests.
+- **Data science and ML:** Model multi-order-of-magnitude growth in log10 space. Stage 1 is a Ridge
+  regression on base power; Stage 2 is a Bradley-Terry / HodgeRank MAP fit to canon fight outcomes
+  with Laplace uncertainty. Runs are tracked in MLflow.
+- **Interactive analytics:** A Streamlit + Plotly app with saga ladders, form-by-form breakdowns, battle
+  consistency and a matchup explorer.
 
 ---
 
-## Architecture Diagram
-
-<!-- TODO: Add an ASCII or Mermaid architecture diagram once the pipeline is wired end-to-end -->
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["Wiki Tables & Battle Logs"] --> B["Python Ingestion & Pydantic AI Extract"]
-    B --> C["DuckDB Warehouse (data/dbz.duckdb)"]
-    C --> D["dbt (staging -> intermediate -> marts)"]
-    D --> E["Feature Store & Log-Linear Extrapolation (MLflow)"]
-    E --> F["Streamlit + Plotly Explorer"]
+    A["Dragon Ball Wiki API"] --> B["Python scrape + Gemini / Pydantic extraction"]
+    B --> C["DuckDB (data/dbz.duckdb)"]
+    C --> D["dbt: staging -> intermediate -> marts"]
+    D --> E["Ridge + Bradley-Terry model (MLflow)"]
+    E --> F["Gold CSVs (data/gold)"]
+    F --> G["Streamlit + Plotly app"]
 ```
 
 ---
@@ -30,11 +37,11 @@ flowchart LR
 
 | Layer | Tools |
 | :--- | :--- |
-| Ingestion & Scraping | `requests`, `beautifulsoup4`, `lxml`, `pandas` |
-| AI Structured Extraction | `pydantic`, `google-genai` / `openai` |
-| Warehousing & Transformations | `duckdb`, `dbt-core`, `dbt-duckdb` |
-| Modeling & Experiment Tracking | `numpy`, `scipy`, `scikit-learn`, `mlflow` |
-| Interactive App | `streamlit`, `plotly` |
+| Ingestion & scraping | `requests`, `beautifulsoup4`, `lxml`, `pandas` |
+| AI structured extraction | `pydantic`, `google-genai` |
+| Warehousing & transformations | `duckdb`, `dbt-core`, `dbt-duckdb` |
+| Modeling & experiment tracking | `numpy`, `scipy`, `scikit-learn`, `mlflow` |
+| Interactive app | `streamlit`, `plotly` |
 
 ---
 
@@ -43,64 +50,97 @@ flowchart LR
 ```text
 .
 ├── app/
-│   └── streamlit_app.py              # Interactive analytics & inference dashboard
+│   ├── streamlit_app.py              # Dashboard: ladders, form breakdowns, matchups
+│   ├── requirements.txt              # Slim runtime deps for deployment
+│   └── assets/                       # Character art (bodies/ overrides characters/)
 ├── data/
-│   ├── raw/                          # Scraped HTML/CSV tables & raw battle text
-│   ├── processed/                    # AI-extracted & cleaned intermediate datasets
-│   ├── gold/                         # Exported gold feature tables / predictions
-│   └── dbz.duckdb                    # Local DuckDB warehouse (gitignored)
-├── dbt_project/                      # dbt-duckdb project (staging, intermediate, marts)
-├── notebooks/
-│   └── 01_eda_and_log_scaling.ipynb  # EDA, log10 scaling, and outlier checks
+│   ├── gold/                         # Model outputs read by the app (committed)
+│   └── dbz.duckdb                    # DuckDB warehouse (committed; the app reads stg_battles)
+├── dbt_project/                      # dbt-duckdb models and tests
+├── notebooks/                        # EDA and log10 scaling checks
 ├── src/
-│   ├── ingestion/
-│   │   └── scrape_wiki.py            # Milestone 1: Wiki scraper
-│   ├── ai_extract/
-│   │   ├── schemas.py                # Milestone 2: Pydantic output schemas
-│   │   └── parse_battles.py          # Milestone 2: LLM structured extraction
+│   ├── ingestion/                    # Wiki scraper and character-art fetchers
+│   ├── ai_extract/                   # Pydantic schemas + Gemini battle extraction
 │   └── modeling/
-│       ├── features.py               # Milestone 4: Domain feature engineering
-│       └── train_extrapolate.py      # Milestone 4: Regression, ordinal check, MLflow
-├── .env.example
-├── .gitignore
-└── requirements.txt
+│       ├── features.py               # Form multipliers, saga timeline, manga-observation flags
+│       └── train_extrapolate.py      # Two-stage model, constraints, MLflow logging
+├── .agents/                          # Canon rules + audit runbook (shared by AI coding agents)
+├── CLAUDE.md
+└── requirements.txt                  # Full pipeline deps
 ```
 
 ---
 
 ## Engineering Decisions
 
-<!-- TODO: Document your trade-offs here as you build (e.g., why DuckDB over Postgres, why Ridge/log-linear over tree models for extrapolation, how you handled ambiguous battle outcomes or missing power levels). -->
-
-- *Pending Milestone 1–5 notes...*
+- **DuckDB + dbt:** The warehouse is a single local file with SQL-first transformations and tests.
+  The same file ships with the app.
+- **Log10 space:** Power spans from about 5 (a farmer) to about 50 trillion (Super Vegito). Modeling
+  log10 power makes transformation multipliers additive (SSJ = 50x, SSJ2 = 100x, SSJ3 = 400x).
+- **Two stages instead of one regressor:** Official readings end in the Frieza Saga, so a pure regressor
+  can't extrapolate reliably. The Bradley-Terry stage pins later sagas to who beat whom, plus sourced
+  anchors and inequalities.
+- **Manga-observed ranking:** A fighter is ranked only in sagas where they fight on-page in the manga.
+  Otherwise their value carries over from an adjacent saga, flagged as unobserved. Anime-only and
+  guidebook claims are labelled and weighted lower.
+- **Continuity rules:** Saga boundaries follow the Dragon Ball Wiki's List of Sagas. Everyone is frozen
+  between Great Saiyaman and World Tournament (same day). Goku outranks Vegeta until Majin Vegeta
+  matches him at SSJ2 (manga ch. 459).
 
 ---
 
 ## Methodology
 
-<!-- TODO: Explain log10 transformation, domain feature definitions, train/extrapolation split (pre-Android vs post-Frieza), and ordinal battle-consistency validation. -->
-
-- *Pending Milestone 4 notes...*
+1. **Training split:** The 12 pre-Android sagas carry official readings and form the training set.
+   The 11 sagas from Trunks to Kid Buu are extrapolated.
+2. **Stage 1:** Ridge regression predicts base power from saga timing, prior power, Saiyan lineage
+   and win history. Estimate-only readings get lower weight.
+3. **Stage 2:** A MAP fit maximizes agreement with canon fight outcomes (decisive wins, draws and
+   stated comparisons). Constraints come from form multipliers, monotone base growth and sourced
+   anchors. Laplace curvature gives 90% intervals.
+4. **Validation:** Ordinal battle consistency (the share of canon fights the ladder orders correctly),
+   5-fold held-out battle CV and dbt data tests.
 
 ---
 
 ## Results
 
-<!-- TODO: Record MLflow experiment metrics (log10 RMSE, R^2, canonical battle win-rate consistency) and key extrapolated power levels with prediction intervals. -->
+| Metric | Value |
+| :--- | :--- |
+| Ordinal battle consistency (all sagas) | 0.892 |
+| Post-Frieza battle consistency | 1.000 |
+| 5-fold held-out battle CV accuracy | 0.854 |
+| Training peak RMSE (log10) / R² | 0.801 / 0.722 |
+| dbt data tests | 17 / 17 pass |
 
-- *Pending Milestone 4–5 notes...*
+Peak power levels:
+
+| Fighter | Saga | Peak |
+| :--- | :--- | :--- |
+| Super Vegito | Fusion | ~50.1 trillion |
+| Ultimate Gohan | Fusion | ~290 billion |
+| Kid Buu | Kid Buu | ~76 billion |
+| SSJ3 Goku | Kid Buu | ~58 billion |
+| SSJ2 Goku = Majin Vegeta | Babidi | ~11.8 billion |
 
 ---
 
 ## Quickstart
 
 ```bash
-# 1. Activate the local Python 3.12 virtual environment
 source .venv/bin/activate
+cp .env.example .env                 # add a Gemini API key (only needed to re-extract battles)
 
-# 2. Copy .env.example to .env and add your LLM API key (for Milestone 2)
-cp .env.example .env
-
-# 3. Verify dbt connection to DuckDB
-cd dbt_project && dbt debug
+cd dbt_project && dbt build --profiles-dir . && cd ..
+python -m src.modeling.train_extrapolate
+streamlit run app/streamlit_app.py
 ```
+
+To deploy on Streamlit Community Cloud, set the entrypoint to `app/streamlit_app.py`; the app installs
+`app/requirements.txt`. The app only reads committed outputs, so commit the regenerated
+`data/gold/*.csv` and `data/dbz.duckdb` with every model change.
+
+---
+
+*Fan project, not affiliated with or endorsed by the rights holders. Dragon Ball characters and artwork
+© Bird Studio / Shueisha / Toei Animation. Character art is sourced from the Dragon Ball Wiki.*

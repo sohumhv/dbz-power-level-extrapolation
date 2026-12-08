@@ -27,3 +27,4 @@ models:
                   - "draw"
                   - "interrupted"
                   - "team_assist"
+                  - "stated_superior"
