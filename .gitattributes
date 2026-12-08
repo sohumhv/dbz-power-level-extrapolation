@@ -1,0 +1,6 @@
+# Count the dbt SQL and config in GitHub's language bar (Linguist hides data/markup languages by default)
+*.sql linguist-detectable=true
+*.yml linguist-detectable=true
+*.yaml linguist-detectable=true
+# Generated data and image assets are not source code
+data/** linguist-generated=true

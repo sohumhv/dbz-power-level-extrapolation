@@ -7,7 +7,7 @@ streamlit>=1.39.0,<=1.68.0
 pandas>=2.2.0
 plotly>=5.24.0
 duckdb>=1.1.0
-numpy>=1.26.4,<2.3.0
+numpy>=2.3.2  # 2.3+ ships Python 3.14 wheels (Streamlit Cloud default); <2.3 compiled from source
 scipy>=1.14.0
 scikit-learn>=1.5.0
 mlflow-skinny>=2.17.0

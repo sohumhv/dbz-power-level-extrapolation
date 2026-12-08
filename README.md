@@ -4,18 +4,18 @@
 > (Emperor Pilaf through Kid Buu). The model is trained on the official power readings that stop after
 > the Frieza Saga and is constrained by canon fight outcomes from the Dragon Ball Wiki.
 
-## Project Goals
+## What It Does
 
-- **Data engineering and AI extraction:** Scrape the Dragon Ball Wiki API (power-level tables, saga
-  stories and character Power sections). Extract structured battle records with Gemini structured
-  output validated by Pydantic.
-- **Analytics engineering:** Load everything into DuckDB (`data/dbz.duckdb`) and model it with
-  `dbt-duckdb` through staging, intermediate and mart layers, with 17 data tests.
-- **Data science and ML:** Model multi-order-of-magnitude growth in log10 space. Stage 1 is a Ridge
+- **Data engineering and AI extraction:** Scrapes the Dragon Ball Wiki API (power-level tables, saga
+  stories and character Power sections) and extracts structured battle records with Gemini structured
+  output, validated by Pydantic.
+- **Analytics engineering:** Loads everything into DuckDB (`data/dbz.duckdb`) and models it with
+  `dbt-duckdb` through staging, intermediate and mart layers, guarded by 17 data tests.
+- **Data science and ML:** Models multi-order-of-magnitude growth in log10 space. Stage 1 is a Ridge
   regression on base power; Stage 2 is a Bradley-Terry / HodgeRank MAP fit to canon fight outcomes
   with Laplace uncertainty. Runs are tracked in MLflow.
-- **Interactive analytics:** A Streamlit + Plotly app with saga ladders, form-by-form breakdowns, battle
-  consistency and a matchup explorer.
+- **Interactive analytics:** Serves a Streamlit + Plotly app with saga ladders, form-by-form breakdowns,
+  battle consistency and a matchup explorer.
 
 ---
 
