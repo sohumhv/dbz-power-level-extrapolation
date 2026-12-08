@@ -121,6 +121,8 @@ cleaned as (
         case
             when trim(canon_arc) = 'King Piccolo Saga' and trim(winner) = 'Tambourine' and trim(loser) = 'Goku' then false
             when trim(canon_arc) = 'King Piccolo Saga' and trim(winner) = 'Goku' and trim(loser) = 'Yajirobe' then false
+            -- Kami / Mr. Popo beat Goku in sparring BEFORE his 3 years on the Lookout; not his tournament-peak level
+            when trim(canon_arc) = 'Piccolo Jr. Saga' and trim(winner) in ('Kami', 'Mr. Popo') and trim(loser) = 'Goku' then false
             when trim(winner) = 'Android 19' and trim(loser) = 'Goku' then false
             when trim(canon_arc) = 'Imperfect Cell Saga' and trim(winner) = 'Tien' then false
             when trim(canon_arc) = 'Trunks Saga' and trim(winner) in ('Future Gohan', 'King Cold') then false

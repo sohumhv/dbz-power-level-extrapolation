@@ -598,7 +598,7 @@ def calibrate_with_bradley_terry(
 
     # 3. Non-ki Earthlings & Early DB realistic anchors
     early_anchors = {
-        ("Pilaf", 1): 12.0, ("Shu", 1): 8.0, ("Mai", 1): 8.0, ("Ox-King", 1): 35.0, ("Yamcha", 1): 16.0,
+        ("Pilaf", 1): 12.0, ("Shu", 1): 8.0, ("Mai", 1): 8.0, ("Ox-King", 1): 35.0, ("Yamcha", 1): 9.0,  # Goku (official 10) beats Yamcha
         ("Goku", 2): 118.0, ("Nam", 2): 95.0, ("Giran", 2): 78.0, ("Krillin", 2): 72.0, ("Yamcha", 2): 62.0, ("Bacterian", 2): 34.0, ("Ranfan", 2): 24.0,
         ("Goku", 3): 152.0, ("Mercenary Tao", 3): 115.0, ("Staff Officer Black", 3): 110.0, ("General Blue", 3): 78.0, ("Sergeant Metallic", 3): 65.0, ("General White", 3): 50.0, ("Colonel Silver", 3): 40.0, ("Captain Violet", 3): 32.0, ("Commander Red", 3): 10.0, ("Krillin", 3): 82.0,
         ("Goku", 4): 162.0, ("Grandpa Gohan", 4): 152.0, ("Bandages the Mummy", 4): 85.0, ("Fangs the Vampire", 4): 60.0, ("See-Through the Invisible Man", 4): 28.0, ("Staff Officer Black", 4): 105.0, ("Krillin", 4): 95.0, ("Yamcha", 4): 80.0,

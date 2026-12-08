@@ -32,6 +32,7 @@ import src.modeling.train_extrapolate as _train_extrapolate
 importlib.reload(_train_extrapolate)
 _form_log10_multiplier = _train_extrapolate._form_log10_multiplier
 evaluate_ordinal_battle_consistency = _train_extrapolate.evaluate_ordinal_battle_consistency
+_extract_battle_constraints = _train_extrapolate._extract_battle_constraints
 
 GOLD_PATH = PROJECT_ROOT / "data" / "gold" / "extrapolated_power_levels.csv"
 FORMS_PATH = PROJECT_ROOT / "data" / "gold" / "extrapolated_form_power_levels.csv"
@@ -194,22 +195,79 @@ st.markdown(
         color: #ffffff;
         box-shadow: 0 0 14px rgba(249, 115, 22, 0.42);
       }}
-      .stTabs [data-baseweb="tab-list"] {{
-        gap: 8px;
-        border-bottom: 1px solid rgba(249, 115, 22, 0.30);
+      /* ---- Tabs: one clean segmented control (no stacked borders / sliding underline) ---- */
+      .stTabs [role="tablist"], .stTabs [data-baseweb="tab-list"] {{
+        gap: 6px;
+        padding: 6px;
+        background: rgba(11, 17, 32, 0.88);
+        border: 1px solid rgba(249, 115, 22, 0.28);
+        border-radius: 14px;
+        width: fit-content;
+        max-width: 100%;
+        flex-wrap: wrap;
       }}
-      .stTabs [data-baseweb="tab"] {{
-        background-color: rgba(15, 23, 42, 0.92);
-        border-radius: 8px 8px 0 0;
+      .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"],
+      .stTabs [role="tablist"]::after, .stTabs [role="tablist"]::before,
+      .stTabs [role="tab"]::after, .stTabs [role="tab"]::before {{ display: none !important; }}
+      .stTabs [role="tab"], .stTabs [data-baseweb="tab"] {{
+        height: auto;
+        background: transparent;
+        border: none !important;
+        border-radius: 10px;
         color: #cbd5e1;
+        font-family: 'Chakra Petch', sans-serif;
+        font-size: 1rem;
         font-weight: 700;
-        padding: 8px 16px;
+        padding: 9px 18px;
+        transition: background 0.15s ease, color 0.15s ease;
       }}
+      .stTabs [role="tab"]:hover {{ background: rgba(249, 115, 22, 0.10); color: #fde68a; }}
+      .stTabs [role="tab"]:focus-visible {{ outline: 2px solid #fbbf24; outline-offset: 2px; }}
       .stTabs [aria-selected="true"] {{
-        background: linear-gradient(180deg, rgba(249, 115, 22, 0.22) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
-        color: #fbbf24 !important;
-        border-top: 2px solid #f97316 !important;
+        background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+        color: #0b0f1e !important;
+        box-shadow: 0 2px 12px rgba(249, 115, 22, 0.35);
       }}
+      .stTabs [role="tabpanel"] {{ padding-top: 1.25rem; }}
+
+      /* ---- Type scale & readability ---- */
+      .stApp p, .stApp li, .stMarkdown {{ font-size: 1.02rem; line-height: 1.6; }}
+      h3 {{ font-size: 1.4rem !important; margin-top: 0.4rem !important; }}
+      div[data-testid="stCaptionContainer"], .stCaption {{ color: #cbd5e1 !important; font-size: 0.95rem !important; }}
+      [data-testid="stWidgetLabel"] p {{
+        color: #fde68a !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+      }}
+      div[data-testid="stCheckbox"] label p, div[role="radiogroup"] label p {{ font-size: 0.95rem !important; color: #e2e8f0 !important; }}
+
+      /* ---- Section blocks: bordered containers become cards ---- */
+      div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div[data-testid="stVerticalBlock"]) {{
+        background: rgba(11, 17, 32, 0.78);
+        border: 1px solid rgba(249, 115, 22, 0.26) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }}
+      .section-kicker {{
+        font-family: 'Chakra Petch', sans-serif; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #f97316; margin: 1.6rem 0 -0.4rem;
+      }}
+      .record-hero {{ display: flex; gap: 14px; flex-wrap: wrap; margin: 0.5rem 0 1rem; }}
+      .record-tile {{
+        flex: 1 1 220px; background: rgba(11, 17, 32, 0.85); border: 1px solid rgba(249, 115, 22, 0.32);
+        border-radius: 14px; padding: 16px 18px;
+      }}
+      .record-tile .big {{ font-family: 'Chakra Petch', sans-serif; font-size: 2.1rem; font-weight: 700; color: #fbbf24; line-height: 1.1; }}
+      .record-tile .big span {{ font-size: 1.1rem; color: #94a3b8; }}
+      .record-tile .lbl {{ font-size: 0.98rem; color: #e2e8f0; margin-top: 4px; }}
+      .record-misses {{ margin: 0 0 1.2rem; }}
+      .record-misses summary {{ cursor: pointer; color: #fde68a; font-weight: 700; padding: 6px 0; }}
+      .record-misses table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 6px; }}
+      .record-misses th {{ text-align: left; color: #fde68a; border-bottom: 1px solid rgba(249,115,22,0.35); padding: 6px 8px; }}
+      .record-misses td {{ color: #e2e8f0; border-bottom: 1px solid rgba(148,163,184,0.15); padding: 6px 8px; vertical-align: top; }}
+      .record-tile .sub {{ font-size: 0.88rem; color: #94a3b8; margin-top: 6px; }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -217,8 +275,9 @@ st.markdown(
 
 st.title("Dragon Ball Z: The Complete Power Scale")
 st.caption(
-    "All 12 canonical pre-Android subarcs (Emperor Pilaf → Frieza) plus 11 extrapolated DBZ subarcs "
-    "(Trunks → Kid Buu), calibrated with official multipliers, Buu absorptions, 1v1 battles, and iconic attacks."
+    "Every fighter's power level across all 23 canon sagas, Emperor Pilaf to Kid Buu. "
+    "The first 12 sagas use official power readings; the 11 after Frieza are estimated from canon fights, "
+    "transformation multipliers and Buu's absorptions."
 )
 
 selected_scale = st.sidebar.radio(
@@ -988,17 +1047,78 @@ plot_df["base_fmt"] = (10 ** plot_df["display_base_log10"]).apply(format_power)
 plot_df["low_90"] = (10 ** plot_df["log10_power_lower"]).apply(format_power)
 plot_df["high_90"] = (10 ** plot_df["log10_power_upper"]).apply(format_power)
 
+
+# Plain-language reasons for the canon fights a single per-saga number cannot order (all pre-Frieza)
+_MISS_REASONS: dict[tuple[int, str, str], str] = {
+    (1, "Yamcha", "Goku"): "Rematch: Yamcha got the upper hand while Goku was starving; Goku beat him once fed.",
+    (5, "Tien", "Goku"): "Ring-out: Tien won the 22nd tournament on a technicality, not raw power.",
+    (6, "King Piccolo", "Goku"): "Rematch: King Piccolo won the first fight, Goku the second. One number per saga can't rank both.",
+    (6, "Goku", "King Piccolo"): "Rematch: King Piccolo won the first fight, Goku the second. One number per saga can't rank both.",
+    (8, "Gohan", "Raditz"): "Rage burst: Gohan's hidden power spiked for a single headbutt.",
+    (9, "Gohan", "Vegeta"): "Rage burst: Great Ape Gohan landed on a battered Vegeta.",
+    (10, "Zarbon", "Vegeta"): "Transformation: Zarbon won in his monster form, which has no official reading.",
+    (11, "Recoome", "Vegeta"): "Timing: Recoome won before Vegeta's Zenkai; the official 250,000 comes after it.",
+    (12, "Piccolo", "Frieza"): "Form by form: Piccolo beat Frieza's second form, then lost to the next.",
+    (12, "Frieza", "Piccolo"): "Form by form: Piccolo beat Frieza's second form, then lost to the next.",
+    (12, "Vegeta", "Frieza"): "Boast, not a result: Vegeta claimed he was stronger than Frieza's first form.",
+}
+
+
+def _battle_record_html(preds: pd.DataFrame, battles: pd.DataFrame) -> str:
+    """Fight record in plain words: how many canon wins the ladder puts the right way round, plus every miss."""
+    df = preds.reset_index(drop=True)
+    pairs, offs, _ = _extract_battle_constraints(df, battles, ["decisive_win", "stated_superior"])
+    pr = df["log10_power_pred"].to_numpy()
+    if len(pairs) == 0:
+        return ""
+    ok = (pr[pairs[:, 0]] + offs[:, 0]) > (pr[pairs[:, 1]] + offs[:, 1])
+    post = df["saga_index"].to_numpy()[pairs[:, 0]] >= 13
+    misses = []
+    for (w, l), hit in zip(pairs, ok):
+        if hit:
+            continue
+        rw, rl = df.iloc[w], df.iloc[l]
+        key = (int(rw["saga_index"]), str(rw["character_name"]), str(rl["character_name"]))
+        misses.append((str(rw["saga"]), key[1], key[2], _MISS_REASONS.get(key, "Situational result in the source material.")))
+    rows = "".join(
+        f"<tr><td>{html.escape(sg)}</td><td><b>{html.escape(w)}</b> beat {html.escape(l)}</td><td>{html.escape(r)}</td></tr>"
+        for sg, w, l, r in misses
+    )
+    n_all, n_ok = len(ok), int(ok.sum())
+    n_post, n_post_ok = int(post.sum()), int(ok[post].sum())
+    return f"""
+<div class="record-hero">
+  <div class="record-tile"><div class="big">{n_ok} <span>of {n_all}</span></div>
+    <div class="lbl">canon fights where the winner is ranked stronger</div>
+    <div class="sub">Every saga, Emperor Pilaf to Kid Buu</div></div>
+  <div class="record-tile"><div class="big">{n_post_ok} <span>of {n_post}</span></div>
+    <div class="lbl">fights after Frieza, where no official numbers exist</div>
+    <div class="sub">The sagas this model had to estimate</div></div>
+  <div class="record-tile"><div class="big">{n_all - n_ok}</div>
+    <div class="lbl">explained exceptions</div>
+    <div class="sub">Rematches, rage bursts, ring-outs and mid-fight transformations</div></div>
+</div>
+<details class="record-misses"><summary>Why the {n_all - n_ok} exceptions can't be "fixed"</summary>
+<p>The scale gives each fighter one number per saga. A rematch the other way round, or a win that came from a
+one-off burst rather than raw power, can't fit any single number without breaking the official readings.</p>
+<table><thead><tr><th>Saga</th><th>Result</th><th>Why the ladder disagrees</th></tr></thead><tbody>{rows}</tbody></table>
+</details>
+"""
+
 tab1, tab2, tab3 = st.tabs([
-    "Subarc & Form Progression",
-    "Dominance & Battle Consistency",
-    "Form Matchup Explorer",
+    "Power Progression",
+    "Battle Record",
+    "Matchup Explorer",
 ])
 
 with tab1:
     if plot_df.empty:
         st.warning("Select at least one fighter in the sidebar.")
     else:
-        c1, c2 = st.columns(2)
+        st.subheader("Power Progression")
+        st.caption("How each selected fighter's power changes saga by saga. Hover a point for the form, base power and estimate range.")
+        prog_controls = st.container(border=True)
+        c1, c2 = prog_controls.columns(2)
         saga_window = c1.radio(
             "Subarc Scope",
             options=["DBZ Subarcs (Raditz → Kid Buu)", "All 23 Canon Subarcs (DB → Kid Buu)"],
@@ -1063,7 +1183,7 @@ with tab1:
                 "x": last_x,
                 "x_idx": x_idx,
                 "y_log": float(last_row["metric_log10"]),
-                "text": f"  {fighter} ({last_row['metric_label']})",
+                "text": f"<span style='color:{color or '#e2e8f0'}'>●</span> {fighter} ({last_row['metric_label']})",
                 "color": color or "#e2e8f0",
             })
 
@@ -1093,7 +1213,7 @@ with tab1:
                     yanchor="middle",
                     bgcolor="rgba(11, 17, 32, 0.86)",
                     borderpad=2,
-                    font={"size": 11, "color": str(item["color"])},
+                    font={"size": 12, "color": "#e2e8f0"},
                 )
 
         if "Frieza" in short_visible and "Trunks" in short_visible:
@@ -1112,7 +1232,7 @@ with tab1:
             type="linear" if selected_scale == "Log10 Power" else "log",
         )
         fig.update_layout(
-            title=f"Top Progression Curves (Max 5) — {metric_title}",
+            title=f"{metric_title} by Saga (up to 5 fighters)",
             template="plotly_dark",
             paper_bgcolor="#0b1120",
             plot_bgcolor="#0f172a",
@@ -1124,8 +1244,10 @@ with tab1:
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        st.subheader("Scouter Power Ladder (5-Pillar Arena & Chronological Progression)")
-        c_scope, c_comp, c_mode = st.columns([1.8, 2.2, 1.5])
+        st.subheader("Scouter Power Ladder")
+        st.caption("Five fighters per page. Rank a saga by peak power, break out every form and attack, or follow one fighter's career.")
+        ladder_controls = st.container(border=True)
+        c_scope, c_comp, c_mode = ladder_controls.columns([1.8, 2.2, 1.5])
         with c_scope:
             ladder_scope = st.selectbox(
                 "Ladder Focus",
@@ -1157,7 +1279,7 @@ with tab1:
                 horizontal=True,
             )
 
-        c_sub, c_who_pick, c_chk = st.columns([2.0, 2.4, 1.6])
+        c_sub, c_who_pick, c_chk = ladder_controls.columns([2.0, 2.4, 1.6])
         pick_slot = c_who_pick.empty()
         if ladder_scope == "Single Fighter Career (All Subarcs)":
             pick_slot.empty()
@@ -1328,6 +1450,7 @@ with tab1:
                     )
 
         st.subheader("Comprehensive Form-Level Breakdown")
+        st.caption("Every form and signature attack for the fighters selected in the sidebar, with its multiplier and estimate range.")
         form_filter = st.radio(
             "Table Rows",
             options=["All Active Forms", "Peak Form Only"],
@@ -1358,18 +1481,11 @@ with tab1:
         )
 
 with tab2:
-    all_acc = evaluate_ordinal_battle_consistency(preds_df, battles_df)
-    post_acc = evaluate_ordinal_battle_consistency(
-        preds_df[preds_df["saga_index"] >= 13],
-        battles_df[battles_df["saga_index"] >= 13],
-    )
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Overall Battle Consistency", f"{all_acc:.1%}")
-    m2.metric("Post-Frieza Subarc Consistency", f"{post_acc:.1%}")
-    m3.metric("Canon Subarcs", "23", delta="12 Train / 11 Z", delta_color="off")
+    st.markdown(_battle_record_html(preds_df, battles_df), unsafe_allow_html=True)
 
+    st.subheader("Strongest in Each Saga")
     inspect_saga = st.selectbox(
-        "Inspect Top Fighters in Subarc",
+        "Saga",
         options=SUBARC_ORDER,
         index=SUBARC_ORDER.index("Imperfect Cell Saga"),
     )
@@ -1463,18 +1579,19 @@ with tab2:
         True if ot == "draw" and abs(wl - ll) < 0.35 else (wl > ll)
         for ot, wl, ll in zip(battle_eval["outcome_type"], battle_eval["winner_log10"], battle_eval["loser_log10"])
     ]
-    st.subheader("Canonical 1v1 Battle & Statement Validation Log")
-    st.caption(f"Showing {len(battle_eval)} fair 1v1 canonical encounters & statements across Dragon Ball & DBZ.")
+    st.subheader("Every Canon Fight, Checked")
+    st.caption(f"{len(battle_eval)} fair one-on-one fights, draws and on-page statements. \"Ladder Agrees\" shows whether the winner is ranked stronger.")
     st.dataframe(
         battle_eval[["saga", "outcome_type", "winner", "winner_form", "Winner Power", "loser", "loser_form", "Loser Power", "Model Hit"]].rename(
-            columns={"saga": "Subarc", "outcome_type": "Type", "winner_form": "W Form", "loser_form": "L Form"}
+            columns={"saga": "Saga", "outcome_type": "Type", "winner": "Winner", "winner_form": "Winner Form", "loser": "Loser", "loser_form": "Loser Form", "Model Hit": "Ladder Agrees"}
         ),
         use_container_width=True,
         hide_index=True,
     )
 
 with tab3:
-    st.subheader("Compare Any Two Fighters & Forms Across Subarcs")
+    st.subheader("Compare Any Two Fighters")
+    st.caption("Pick any fighter, saga and form on each side.")
     form_fighters = sorted(forms_df["character_name"].unique())
     col1, col2 = st.columns(2)
 
