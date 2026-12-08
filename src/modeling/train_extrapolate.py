@@ -446,7 +446,6 @@ def calibrate_with_bradley_terry(
     add_edge(("Imperfect Cell", s15), ("Android 16", s15), 0.01)  # Android 16 rivals Imperfect Cell (humans absorbed)
     add_edge(("Imperfect Cell", s15), ("Piccolo", s15), 0.13)  # Ch. 370: pre-absorption Cell beats Kamiccolo
     add_edge(("Android 16", s15), ("Piccolo", s15), 0.12)
-    add_edge(("Piccolo", s15), ("Android 17", s15), 0.01)
     add_edge(("Android 17", s15), ("Tien", s15), 1.50)
     # Perfect Cell Saga (ranked: Perfect Cell, Future Trunks Grade 3, Vegeta Grade 2; Goku & Gohan unobserved in HTC)
     add_edge(("Perfect Cell", s16), ("Future Trunks", s16), 0.20)
@@ -463,8 +462,7 @@ def calibrate_with_bradley_terry(
     add_edge(("Gohan", s17), ("Perfect Cell", s17), 0.08)  # Healthy SSJ2 Gohan > Super Perfect Cell > Perfect Cell Full
     # Great Saiyaman -> World Tournament -> Babidi -> Buu -> Fusion -> Kid Buu (mapped by saga name)
     s18, s19, s20, s21, s22, s23 = sn("Great Saiyaman Saga"), sn("World Tournament Saga"), sn("Babidi Saga"), sn("Majin Buu Saga"), sn("Fusion Saga"), sn("Kid Buu Saga")
-    add_edge(("Gohan", s17), ("Gohan", s18), 0.12)  # 7-year peace rust decline in Great Saiyaman Saga
-    add_edge(("Gohan", s17), ("Gohan", s20), 0.12)
+    add_edge(("Gohan", s17), ("Gohan", s20), 0.05)  # Cell Games SSJ2 > rusty Babidi SSJ2 (wiki: weaker, not halved)
     add_edge(("Trunks", s18), ("Goten", s18), 0.03)
     add_edge(("Trunks", s19), ("Goten", s19), 0.03)
     add_edge(("Goten", s19), ("Videl", s19), 1.80)
@@ -593,8 +591,10 @@ def calibrate_with_bradley_terry(
         add_iq(int(w), 0.0, int(l), 0.0, float(g), 350.0, 12.0)
 
     # 2. Gohan 7-year rust dip bounded strictly to mild (-0.30 .. -0.14 log10)
-    add_iq(gohan17_idx, 0.0, gohan18_idx, 0.0, 0.14, 30.0, 15.0)
-    add_iq(gohan18_idx, 0.0, gohan17_idx, 0.0, -0.30, 30.0, 15.0)
+    # 7-year rust measured on BASE power (forms differ: SSJ2 at Cell Games, SSJ in Great Saiyaman):
+    # rusty but not halved -> Base keeps ~76%-89% of the Cell Games Base
+    if gohan17_idx is not None and gohan18_idx is not None:
+        add_eq(gohan18_idx, -peak_mults[gohan18_idx], gohan17_idx, -peak_mults[gohan17_idx], -0.07, 600.0)  # ~85% of Cell Games Base
 
     # 3. Non-ki Earthlings & Early DB realistic anchors
     early_anchors = {
@@ -623,19 +623,32 @@ def calibrate_with_bradley_terry(
         add_pt(krillin14_idx, np.log10(2_400_000.0), 380.0)
         for ks in range(15, 23):
             add_eq(idx_map.get(("Krillin", ks)), 0.0, krillin14_idx, 0.0, 0.0, 320.0)
+    # Kid Trunks & Goten (INFERRED; the wiki gives no Power section): Mighty Mask (both in Base) stays below
+    # Android 18, Gotenks (fusion) dwarfs them, and rusty SSJ Gohan stays ahead -> SSJ Trunks ~1.5B
+    add_pt(idx_map.get(("Trunks", s18)), np.log10(1_500_000_000.0), 360.0)
+    gohan18_i, trunks18_i = idx_map.get(("Gohan", s18)), idx_map.get(("Trunks", s18))
+    if gohan18_i is not None and trunks18_i is not None:
+        add_iq(gohan18_i, 0.0, trunks18_i, 0.0, 0.02, 200.0)
+    # Shin (Supreme Kai): wiki Power section -> far stronger than Frieza (any Supreme Kai could one-shot him),
+    # stronger than Kibito, afraid of Dabura (~Cell level) -> ~1B tier
+    add_pt(idx_map.get(("Shin", s19)), np.log10(1_000_000_000.0), 300.0)
+    add_iq(idx_map.get(("Shin", s19)), 0.0, idx_map.get(("Kibito", s20)), 0.0, 0.15, 200.0)
     for s_gt in (18, 19, 21, 22):
         add_eq(idx_map.get(("Trunks", s_gt)), 0.0, idx_map.get(("Goten", s_gt)), 0.0, 0.04, 80.0)
 
     # 5. Realistic Z, Android/Cell & Buu anchors (Base + Form Multipliers)
     add_pt(idx_map.get(("Guldo", 11)), np.log10(11_500.0), 350.0)
     add_pt(goku13_idx, np.log10(5_000_000.0), 320.0, is_base=True)
+    # Trunks Saga Vegeta (Base, 1.5 years of space training after his Namek Zenkai) sits just under Goku's Base,
+    # never below Krillin (was 1.3M < Krillin 2.3M)
+    add_pt(idx_map.get(("Vegeta", 13)), np.log10(4_000_000.0), 320.0)
     add_eq(goku13_idx, 0.0, trunks13_idx, 0.0, 0.06, 220.0)
     add_pt(frieza13_idx, np.log10(155_000_000.0), 450.0)
     add_eq(frieza13_idx, 0.0, cold13_idx, 0.0, 0.05, 300.0)
     add_pt(idx_map.get(("Android 18", 14)), np.log10(430_000_000.0), 320.0)
     add_pt(idx_map.get(("Goku", 14)), np.log10(4_600_000.0), 260.0, is_base=True)
     add_pt(idx_map.get(("Piccolo", 14)), np.log10(150_000_000.0), 260.0)
-    add_pt(gotenks21_idx, np.log10(320_000_000.0), 360.0)
+    add_pt(gotenks21_idx, np.log10(2_400_000_000.0), 360.0)  # untrained Base Gotenks: > Piccolo (1.9B), < Majin Vegeta SSJ2
     add_pt(fgohan13_idx, np.log10(120_000_000.0), 260.0)
     add_eq(gotenks_idx, 0.0, super_buu22_idx, 0.0, 0.02, 480.0)
     # Enforce inferred FPSSJ parity Goku ≈ Gohan in Cell Games (ch. 398-402); Vegeta/Trunks/Piccolo < Goku inferred
@@ -659,7 +672,7 @@ def calibrate_with_bradley_terry(
     # Goku (20 -> 21 -> 23) smooth Base progression (22 is unobserved carry-forward from 21)
     add_eq(goku21_idx, -peak_mults[goku21_idx], idx_map.get(("Goku", s20)), -peak_mults[idx_map.get(("Goku", s20))], 0.02, 340.0)
     add_eq(goku23_idx, -peak_mults[goku23_idx], goku21_idx, -peak_mults[goku21_idx], 0.07, 340.0)
-    add_eq(super_buu22_idx, 0.0, kid_buu_idx, 0.0, 0.36, 1600.0)
+    add_eq(super_buu22_idx, 0.0, kid_buu_idx, 0.0, 0.30, 1600.0)  # Super Buu ~2.0x Kid Buu (rule: 1.5-2.2x)
     goku20_idx, veg20_idx, veg21_idx = idx_map.get(("Goku", s20)), idx_map.get(("Vegeta", s20)), idx_map.get(("Vegeta", s21))
     gohan20_idx, dab20_idx = idx_map.get(("Gohan", s20)), idx_map.get(("Dabura", s20))
     add_eq(dab20_idx, 0.0, gohan20_idx, 0.0, 0.04, 550.0)
@@ -670,7 +683,14 @@ def calibrate_with_bradley_terry(
 
     # Freeze EVERYONE shared across Great Saiyaman (18) -> World Tournament (19); keep Goku > Vegeta at 17, and Vegeta (18) < Goku (20) SSJ
     veg18_idx = idx_map.get(("Vegeta", s18))
-    add_pt(veg18_idx, np.log10(4_850_000_000.0), 340.0)  # Gravity training in Great Saiyaman (~97M Base / ~4.85B SSJ < Goku 20 SSJ 6.0B)
+    add_pt(veg18_idx, np.log10(5_500_000_000.0), 340.0)  # Gravity training: SSJ ~5.5B, just under Goku (gap far smaller than Gohan vs Super Perfect Cell)
+    goku18_idx = idx_map.get(("Goku", s18))
+    if goku18_idx is not None and veg18_idx is not None:
+        add_iq(goku18_idx, 0.0, veg18_idx, 0.0, 0.02, 300.0)  # Goku still ahead before Majin (Vegeta's ch. 458 admission)
+        add_iq(veg18_idx, 0.0, goku18_idx, 0.0, -0.045, 600.0)  # ...but only slightly: Vegeta >= ~90% of Goku
+    picc15_idx, a17_15_idx = idx_map.get(("Piccolo", s15)), idx_map.get(("Android 17", s15))
+    if picc15_idx is not None and a17_15_idx is not None:
+        add_eq(picc15_idx, 0.0, a17_15_idx, 0.0, 0.0, 4000.0)  # Kami-fused Piccolo == Android 17 (dead-even, ch. 366)
     for char_n, grp_c in all_df.groupby("character_name"):
         m18 = idx_map.get((char_n, s18))
         m19 = idx_map.get((char_n, s19))
@@ -694,7 +714,7 @@ def calibrate_with_bradley_terry(
     add_eq(gohan17_idx, 0.0, cell17_idx, 0.0, 0.08, 900.0)  # Healthy SSJ2 Gohan (~6.4B) cleanly > Super Perfect Cell (~5.35B) > Full Power (~4.8B)
     add_pt(gohan17_idx, np.log10(64_000_000.0), 550.0, is_base=True)  # 64M Base -> 3.2B FPSSJ (≈ 3.0B FPSSJ Goku) -> 6.4B SSJ2 Healthy
     add_eq(gohan22_idx, 0.0, super_buu22_idx, 0.0, 0.22, 600.0)
-    add_eq(kid_buu_idx, 0.0, goku23_idx, 0.0, 0.12, 1600.0)
+    add_eq(kid_buu_idx, 0.0, goku23_idx, 0.0, 0.05, 1600.0)  # Kid Buu ~= Goku SSJ3 (slight edge)
     if gotenks_idx is not None and goku21_idx is not None:
         gotenks_base = full_anchor = peak_mults[gotenks_idx]
         add_eq(gotenks_idx, -peak_mults[gotenks_idx], goku21_idx, -peak_mults[goku21_idx], 0.58, 650.0)

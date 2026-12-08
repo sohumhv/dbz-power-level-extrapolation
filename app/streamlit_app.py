@@ -685,7 +685,7 @@ def _render_pillar_chart(
             "Perfect Form (vs Goku)": "vs Goku",
             "Fused with Kami": "w/ Kami",
             "Fused with Nail": "w/ Nail",
-            "Humans Absorbed": "Absorbed",
+            "Millions Absorbed": "Millions Absorbed",
             "Post-Recoome Zenkai": "Zenkai",
         }
         badge_text = badge_map.get(form_label, form_label)

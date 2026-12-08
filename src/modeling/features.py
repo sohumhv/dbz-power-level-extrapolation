@@ -144,7 +144,7 @@ def engineer_power_features(df: pd.DataFrame) -> pd.DataFrame:
         ("Gohan", 17): 100.0,         # Super Saiyan 2 (100x)
         ("Goku", 18): 50.0,
         ("Vegeta", 18): 50.0,
-        ("Gohan", 18): 100.0,
+        ("Gohan", 18): 50.0,          # Super Saiyan only: no SSJ2 shown in Great Saiyaman (first SSJ2 vs Kibito at the tournament)
         ("Goten", 18): 50.0,
         ("Trunks", 18): 50.0,
         ("Goku", 19): 50.0,
@@ -206,6 +206,8 @@ def _peak_form_label(character: str, saga_index: int) -> str:
         if saga_index >= 20:
             return "Majin SSJ2" if saga_index in (20, 21, 22) else "Super Saiyan 2"
     if character == "Gohan":
+        if saga_index == 18:
+            return "Super Saiyan"
         if 17 <= saga_index <= 21:
             return "Super Saiyan 2"
         if saga_index >= 22:
@@ -239,8 +241,9 @@ def _peak_form_label(character: str, saga_index: int) -> str:
         return "Super Perfect (Post-Self-Destruct Zenkai)" if saga_index == 17 else "Perfect Form"
     if character == "Innocent Buu":
         return "Fat Buu (Base)" if saga_index <= 21 else "Good Buu (Base)"
-    if character == "Super Buu" and saga_index == 22:
-        return "Buuhan (Gohan Absorbed)"
+    if character == "Imperfect Cell" and saga_index == 15:
+        return "Millions Absorbed"
+    # Super Buu's main row is his base value (~SSJ3 Gotenks); Buutenks/Buuhan live in the forms table
     return "Base / Signature Form"
 
 
@@ -325,7 +328,7 @@ def expand_form_power_levels(preds_df: pd.DataFrame) -> pd.DataFrame:
             stages.append(("Light Grenade", 2.7, peak_log10 + np.log10(1.35), "1.35x Blast", "Signature Attack", False))
         elif c == "Imperfect Cell" and s == 15:
             stages.append(("Initial", 1.0, peak_log10 - 0.40, "Debut", "Battle State", False))
-            stages.append(("Humans Absorbed", 2.5, peak_log10, "Post-Absorb", "Form", True))
+            stages.append(("Millions Absorbed", 2.5, peak_log10, "Post-Absorb", "Form", True))
         elif c == "Tien" and s in (15, 16):
             stages.append(("Base", 1.0, peak_log10, "1x", "Base", True))
             stages.append(("Neo Tri-Beam", 90.0, peak_log10 + np.log10(90.0), "90x Life-Force Burst", "Signature Attack", False))
