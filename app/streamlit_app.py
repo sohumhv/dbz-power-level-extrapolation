@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -317,19 +318,24 @@ selected_scale = st.sidebar.radio(
     options=["Log10 Power", "Raw Power Level"],
     index=1,
 )
-st.sidebar.markdown("**Timeline**")
-series_scope = st.sidebar.radio(
+# Timeline controls live on the page (not the sidebar, which is collapsed on phones)
+timeline_bar = st.container(border=True)
+tc1, tc2 = timeline_bar.columns([1.25, 1])
+series_scope = tc1.segmented_control(
     "Series",
-    options=["Dragon Ball Z", "Dragon Ball + Dragon Ball Z"],
-    index=0,
+    options=["Dragon Ball Z", "DB + DBZ"],
+    default="Dragon Ball Z",
+    key="series_scope",
     help="Dragon Ball adds Son Goku's Boyhood, Red Ribbon Army and Piccolo arcs.",
-)
-timeline_detail = st.sidebar.radio(
+) or "Dragon Ball Z"
+timeline_detail = tc2.segmented_control(
     "Detail",
     options=["Major arcs", "Every saga"],
-    index=0,
-    help="Major arcs fold each arc's sagas together (Saiyan, Frieza, Androids, Majin Buu); Every saga unfolds them.",
-)
+    default="Major arcs",
+    key="timeline_detail",
+    help="Major arcs fold each arc's sagas together; Every saga unfolds all of them. "
+         "In Major arcs you can still unfold single arcs on the chart and pick a saga in each ladder.",
+) or "Major arcs"
 by_arc = timeline_detail == "Major arcs"
 active_arcs = [a for a in ARC_GROUPS if series_scope != "Dragon Ball Z" or a[1] == "Dragon Ball Z"]
 visible_sagas = [s for _, _, sagas in active_arcs for s in sagas]
@@ -1179,7 +1185,7 @@ with tab1:
         st.caption(
             ("How each selected fighter's power changes arc by arc (their peak within each arc). "
              if by_arc else "How each selected fighter's power changes saga by saga. ")
-            + "Hover a point for the saga, form, base power and estimate range. Change Series and Detail in the sidebar."
+            + "Hover a point for the saga, form, base power and estimate range. Unfold an arc below to see its sagas."
         )
         prog_controls = st.container(border=True)
         form_mode = prog_controls.radio(
@@ -1187,6 +1193,16 @@ with tab1:
             options=["Peak Form", "Base Form (1x)"],
             horizontal=True,
         )
+        unfolded_arcs: list[str] = []
+        if by_arc:
+            unfolded_arcs = prog_controls.pills(
+                "Unfold arcs into sagas",
+                options=arc_names,
+                selection_mode="multi",
+                default=[],
+                key="unfold_arcs",
+                help="Click an arc to show each of its sagas on the chart; click again to fold it back.",
+            ) or []
 
         chart_df = plot_df[plot_df["saga"].isin(visible_sagas)].copy().sort_values("saga_index")
         if form_mode.startswith("Base"):
@@ -1203,10 +1219,18 @@ with tab1:
             metric_title = "Peak Form Power"
 
         if by_arc:
-            chart_df["x_label"] = chart_df["saga"].map(SAGA_TO_ARC)
+            # Folded arcs show each fighter's peak in the arc; unfolded arcs show every saga
+            short_label = chart_df["saga"].str.replace(" Saga", "", regex=False)
+            arc_of = chart_df["saga"].map(SAGA_TO_ARC)
+            chart_df["x_label"] = np.where(arc_of.isin(unfolded_arcs), short_label, arc_of)
             chart_df = chart_df.sort_values("metric_log10").groupby(["character_name", "x_label"], as_index=False).tail(1)
             chart_df = chart_df.sort_values("saga_index")
-            short_visible = list(arc_names)
+            short_visible = []
+            for arc in arc_names:
+                if arc in unfolded_arcs:
+                    short_visible += [sg.replace(" Saga", "") for sg in ARC_SAGAS[arc]]
+                else:
+                    short_visible.append(arc)
         else:
             chart_df["x_label"] = chart_df["saga"].str.replace(" Saga", "", regex=False)
             short_visible = [s.replace(" Saga", "") for s in visible_sagas]
@@ -1292,7 +1316,7 @@ with tab1:
                 annotation_position="top left",
             )
 
-        fig.update_xaxes(title_text="Arc" if by_arc else "Saga", categoryorder="array", categoryarray=short_visible, tickangle=0 if by_arc else -28)
+        fig.update_xaxes(title_text=("Arc" if not unfolded_arcs else "Arc / saga") if by_arc else "Saga", categoryorder="array", categoryarray=short_visible, tickangle=0 if len(short_visible) <= 6 else -28)
         fig.update_yaxes(
             title_text=f"{metric_title} ({'Log10' if selected_scale == 'Log10 Power' else 'Power Level'})",
             type="linear" if selected_scale == "Log10 Power" else "log",
