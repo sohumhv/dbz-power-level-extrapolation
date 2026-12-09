@@ -283,7 +283,7 @@ def expand_form_power_levels(preds_df: pd.DataFrame) -> pd.DataFrame:
         elif c == "Piccolo" and s == 8:
             stages.append(("Weighted Base", 0.79, np.log10(322.0), "Weighted", "Battle State", False))
             stages.append(("Base (Unweighted)", 1.0, np.log10(408.0), "1x Base", "Base", True))
-            stages.append(("Special Beam Cannon", 3.63, peak_log10, "3.6x Piercing", "Signature Attack", False))
+            stages.append(("Special Beam Cannon", 3.63, np.log10(1480.0), "3.6x Piercing", "Signature Attack", False))  # 2nd firing, ep. 5
         elif c == "Gohan" and s == 8:
             stages.append(("Calm (Base)", 1.0, np.log10(1.0), "Suppressed (1)", "Base", False))
             stages.append(("Enraged Headbutt", np.nan, peak_log10, "Rage Spike", "Signature Attack", True))
@@ -339,17 +339,17 @@ def expand_form_power_levels(preds_df: pd.DataFrame) -> pd.DataFrame:
             stages.append(("Final Flash", 190.0, peak_log10 + np.log10(2.10), "2.1x Beam", "Signature Attack", False))
         elif c == "Goku" and s == 17:
             stages.append(("Base", 1.0, base_log10, "1x", "Base", False))
-            stages.append(("SSJ (Weakened vs Cell Jr.)", 28.0, peak_log10 - 0.25, "Drained (~56%)", "Battle State", False))
+            stages.append(("SSJ (Weakened vs Cell Jr.)", 38.0, peak_log10 - 0.12, "Drained (~76%)", "Battle State", False))
             stages.append(("Full Power SSJ", 50.0, peak_log10, "50x FP", "Form", True))
             stages.append(("Instant Kamehameha", 65.0, peak_log10 + np.log10(1.30), "1.3x Blast", "Signature Attack", False))
         elif c == "Perfect Cell" and s == 17:
-            stages.append(("Perfect (Suppressed vs. Goku)", 0.72, peak_log10 - 0.145, "Suppressed (vs Goku)", "Battle State", False))
+            stages.append(("Perfect (Holding Back vs. Goku)", 0.5, peak_log10 - 0.30, "Holding Back (vs Goku)", "Battle State", False))
             stages.append(("Perfect (Full Power, Pre-Zenkai)", 0.90, peak_log10 - 0.048, "Full Power (Pre-Zenkai)", "Form", False))
             stages.append(("Super Perfect (Post-Self-Destruct Zenkai)", 1.0, peak_log10, "Post-Self-Destruct Zenkai", "Form", True))
         elif c == "Gohan" and s == 17:
             stages.append(("Base", 1.0, base_log10, "1x", "Base", False))
             stages.append(("Full Power SSJ", 50.0, base_log10 + np.log10(50.0), "50x FP", "Form", False))
-            stages.append(("Injured SSJ2 (One-Arm)", 81.0, peak_log10 - 0.092, "One-Arm (~81%)", "Battle State", False))
+            stages.append(("Injured SSJ2 (One-Arm)", 77.0, peak_log10 - 0.115, "One-Arm (~77%)", "Battle State", False))
             stages.append(("SSJ2 (Healthy Peak)", 100.0, peak_log10, "100x Peak", "Form", True))
             stages.append(("Father-Son Kamehameha", 150.0, peak_log10 + np.log10(1.50), "1.5x Finisher", "Signature Attack", False))
         elif c == "Vegeta" and s == 20:

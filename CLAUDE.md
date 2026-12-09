@@ -6,6 +6,7 @@ Ridge + Bradley-Terry model (MLflow) → gold CSVs → Streamlit app.
 ## Commands
 - Rebuild warehouse: `cd dbt_project && ../.venv/bin/dbt build --profiles-dir .` (17 data tests must pass)
 - Retrain: `.venv/bin/python -m src.modeling.train_extrapolate` (every `[optimizer]` line must say `success=True`)
+- Check canon rules after retraining: `.venv/bin/python -m src.modeling.check_invariants` (must print "All canon invariants hold.")
 - App: `.venv/bin/streamlit run app/streamlit_app.py` (deploy deps: `app/requirements.txt`)
 - The deployed app reads only `data/gold/*.csv` and `data/dbz.duckdb`; commit them with every model change.
 

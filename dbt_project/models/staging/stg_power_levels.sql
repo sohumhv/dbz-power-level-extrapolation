@@ -85,6 +85,7 @@ renamed_and_typed as (
             when 'Hero (Kami)' then 'Kami'
             when 'Mister Popo' then 'Mr. Popo'
             when 'Assistant Black' then 'Staff Officer Black'
+            when 'Trunks' then 'Future Trunks'
             else character_base
         end as character_name,
         section,
@@ -110,14 +111,16 @@ renamed_and_typed as (
             else 'Non-Canon'
         end as saga,
         form_or_state,
-        power_level,
-        log10(nullif(power_level, 0)) as log10_power_level,
+        -- Kaioken x3: the manga gives "17,000 to 21,000+" (ch. 230), not the calculated 24,000
+        case when character_base = 'Goku' and form_or_state = 'Kaioken x3' then 21000.0 else power_level end as power_level,
+        log10(nullif(case when character_base = 'Goku' and form_or_state = 'Kaioken x3' then 21000.0 else power_level end, 0)) as log10_power_level,
         case
             when character_raw ilike '%suppressed%' and form_or_state = 'Base' then 'suppressed'
             when character_raw ilike '%heavy clothing%' and form_or_state = 'Base' then 'weighted'
             when form_or_state ilike '%Kamehameha%'
               or character_raw ilike '%Kamehameha%'
               or form_or_state ilike '%Makank%'
+              or form_or_state ilike '%Special Beam Cannon%'   -- names are normalised before this check
               or form_or_state ilike '%Masenk%' then 'technique_spike'
             when form_or_state = 'after attacking Raditz'
               or character_base ilike '% and %'
@@ -149,13 +152,17 @@ renamed_and_typed as (
               or lower(form_or_state) like '%estim%'
               or (character_base = 'Goku' and power_level in (60000, 85000))
               or (character_base = 'Freeza' and power_level = 1300000) then true
+            when character_base = 'Goku' and form_or_state = 'Kaioken x3' then false
             else false
         end as is_estimate,
         case
             when section like 'DragonBall Z%' or source_note ilike '%Movie%' then false
+            -- Anime-only scouter readings (no manga or guidebook source); Gohan 981 is also in manga ch. 214
+            when source_note ilike 'Dragon Ball Z Episode%' and form_or_state not ilike '%Special Beam Cannon%'
+              and not (character_base = 'Gohan' and power_level = 981) then false
             else true
         end as is_canon_saga,
-        source_note
+        case when character_base = 'Goku' and form_or_state = 'Kaioken x3' then 'Dragon Ball Chapter 230 (17,000 to 21,000+)' else source_note end as source_note
     from parsed
     where power_level is not null
 

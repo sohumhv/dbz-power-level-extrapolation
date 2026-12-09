@@ -18,6 +18,8 @@ reassigned as (
         *,
         case
             -- Fix character-page subarc mis-tags to exact chronological canon subarcs
+            -- Saibamen only appear in the Vegeta Saga (manga ch. 213-216); Gemini tagged Krillin's win as Raditz Saga
+            when trim(saga) = 'Raditz Saga' and trim(evidence_quote) like 'When at full strength, Krillin kills all the remaining Saibamen%' then 'Vegeta Saga'
             when trim(saga) = 'Namek Saga' and (trim(winner_form) like '%Nail%' or trim(winner_form) like '%Third Form%' or trim(winner_form) like '%Final Form%') then 'Frieza Saga'
             when trim(saga) = 'Namek Saga' and (
                 trim(winner) in ('Goku', 'Guldo', 'Recoome', 'Burter', 'Jeice', 'Captain Ginyu')
@@ -47,6 +49,8 @@ cleaned as (
         case
             when trim(saga) = 'Kid Buu Saga' and trim(winner) = 'Vegeta' and trim(loser) = 'Goku' and outcome_type = 'stated_superior' then 'Goku'
             when trim(saga) = 'Cell Games Saga' and trim(winner) = 'Cell (Perfect Form)' and trim(evidence_quote) like 'Only Vegeta and Future Trunks%' then 'Cell Jr.'
+            -- Goku beat the masked Grandpa Gohan at Fortuneteller Baba's (Gemini reversed the winner)
+            when trim(evidence_quote) like 'The last opponent is a mysterious man wearing a fox mask%' then 'Goku'
             when trim(winner) = 'Tien Shinhan' then 'Tien'
             when trim(winner) = 'Kuririn' then 'Krillin'
             when trim(winner) in ('Jackie Chun', 'Kame-Sen’nin') then 'Master Roshi'
@@ -73,6 +77,7 @@ cleaned as (
         end as winner,
         case
             when trim(saga) = 'Kid Buu Saga' and trim(winner) = 'Vegeta' and trim(loser) = 'Goku' and outcome_type = 'stated_superior' then 'Vegeta'
+            when trim(evidence_quote) like 'The last opponent is a mysterious man wearing a fox mask%' then 'Grandpa Gohan'
             when trim(loser) = 'Tien Shinhan' then 'Tien'
             when trim(loser) = 'Kuririn' then 'Krillin'
             when trim(loser) in ('Jackie Chun', 'Kame-Sen’nin') then 'Master Roshi'
@@ -108,6 +113,7 @@ cleaned as (
         end as winner_form,
         case
             when trim(loser) = 'Dabura' then 'Base'
+            when trim(evidence_quote) like 'Piccolo was able to combat and gain the upper hand over Frieza in his second form%' then 'Second Form'
             when trim(canon_arc) = 'Majin Buu Saga' and trim(winner) = 'Vegeta' and trim(loser) = 'Gohan' and outcome_type = 'stated_superior' then 'Super Saiyan 2'
             else replace(replace(trim(loser_form), 'Ōzaru', 'Great Ape'), 'Kaiō-Ken', 'Kaioken')
         end as loser_form,
@@ -120,6 +126,12 @@ cleaned as (
         end as outcome_type,
         case
             when trim(canon_arc) = 'King Piccolo Saga' and trim(winner) = 'Tambourine' and trim(loser) = 'Goku' then false
+            -- Extraction errors found in the Dec 2026 audit: not real 1v1 results
+            when trim(evidence_quote) like 'At first, the Ox-King seemed%' then false                       -- Ox-King only seemed too much; no result
+            when trim(evidence_quote) like 'Roshi tried to deflect the attack%' then false                  -- Chi-Chi hit Roshi, a gag
+            when trim(evidence_quote) like 'Android 16 suddenly intervenes and orders him to retreat%' then false  -- quote is about 16/Piccolo, not 17
+            when trim(evidence_quote) like 'Toriyama said when speaking of the Saibaman%' then false        -- commentary, Raditz never fights Saibamen
+            when trim(evidence_quote) like 'Gotenks then flies off to fight Majin Buu%' then false          -- anime-only fight, not in the manga
             when trim(canon_arc) = 'King Piccolo Saga' and trim(winner) = 'Goku' and trim(loser) = 'Yajirobe' then false
             -- Kami / Mr. Popo beat Goku in sparring BEFORE his 3 years on the Lookout; not his tournament-peak level
             when trim(canon_arc) = 'Piccolo Jr. Saga' and trim(winner) in ('Kami', 'Mr. Popo') and trim(loser) = 'Goku' then false
@@ -215,5 +227,7 @@ enriched as (
       and not (saga = 'Imperfect Cell Saga' and ('Perfect Cell' in (winner, loser)))
       and not (saga = 'Perfect Cell Saga' and ('Imperfect Cell' in (winner, loser)))
       and not (saga = 'Cell Games Saga' and ('Imperfect Cell' in (winner, loser) or 'Semi-Perfect Cell' in (winner, loser)))
+      -- Saibamen never appear in the Raditz Saga; this row only creates a phantom roster entry
+      and not (saga = 'Raditz Saga' and 'Saibaman' in (winner, loser))
 )
 select * from enriched

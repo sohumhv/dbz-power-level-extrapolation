@@ -408,7 +408,6 @@ def calibrate_with_bradley_terry(
     add_edge(("Goku", 7), ("Piccolo", 7), 0.02)
     add_edge(("Piccolo", 7), ("Kami", 7), 0.06)
     add_edge(("Kami", 7), ("Mr. Popo", 7), 0.04)
-    add_edge(("Mr. Popo", 7), ("Tien", 7), 0.05)
     add_edge(("Tien", 7), ("Mercenary Tao", 7), 0.06)
     add_edge(("Mercenary Tao", 7), ("Krillin", 7), 0.03)
     add_edge(("Krillin", 7), ("Yamcha", 7), 0.06)
@@ -457,9 +456,9 @@ def calibrate_with_bradley_terry(
     add_edge(("Vegeta", s17), ("Future Trunks", s17), 0.03)
     add_edge(("Cell Jr.", s17), ("Vegeta", s17), 0.04)
     add_edge(("Goku", s17), ("Vegeta", s17), 0.08)  # Inferred ordering after 2nd HTC trips (anime/Fandom)
-    add_edge(("Goku", s17), ("Cell Jr.", s17), 0.02)
-    add_edge(("Perfect Cell", s17), ("Goku", s17), 0.28)
-    add_edge(("Gohan", s17), ("Perfect Cell", s17), 0.08)  # Healthy SSJ2 Gohan > Super Perfect Cell > Perfect Cell Full
+    add_edge(("Goku", s17), ("Cell Jr.", s17), 0.04)
+    add_edge(("Perfect Cell", s17), ("Goku", s17), 0.35)  # Cell far above Goku: Goku forfeits; Super Perfect ~2.2x Full Power SSJ Goku
+    add_edge(("Gohan", s17), ("Perfect Cell", s17), 0.05)  # Healthy SSJ2 Gohan > Super Perfect Cell > Perfect Cell Full
     # Great Saiyaman -> World Tournament -> Babidi -> Buu -> Fusion -> Kid Buu (mapped by saga name)
     s18, s19, s20, s21, s22, s23 = sn("Great Saiyaman Saga"), sn("World Tournament Saga"), sn("Babidi Saga"), sn("Majin Buu Saga"), sn("Fusion Saga"), sn("Kid Buu Saga")
     add_edge(("Gohan", s17), ("Gohan", s20), 0.05)  # Cell Games SSJ2 > rusty Babidi SSJ2 (wiki: weaker, not halved)
@@ -478,8 +477,6 @@ def calibrate_with_bradley_terry(
     add_edge(("Goku", s21), ("Innocent Buu", s21), 0.12)  # Ch. 503 / held-back SSJ3 lower bound vs Fat Buu
     add_edge(("Vegeta", s21), ("Gohan", s21), 0.24)
     add_edge(("Vegeta", s21), ("Gotenks", s21), 0.30)
-    add_edge(("Gotenks", s21), ("Trunks", s21), 0.20)
-    add_edge(("Gotenks", s21), ("Goten", s21), 0.25)
     add_edge(("Innocent Buu", s21), ("Evil Buu", s22), 0.16)
     add_edge(("Evil Buu", s22), ("Innocent Buu", s22), 0.22)
     add_edge(("Innocent Buu", s22), ("Dabura", s20), 0.25)
@@ -599,12 +596,14 @@ def calibrate_with_bradley_terry(
     # 3. Non-ki Earthlings & Early DB realistic anchors
     early_anchors = {
         ("Pilaf", 1): 12.0, ("Shu", 1): 8.0, ("Mai", 1): 8.0, ("Ox-King", 1): 35.0, ("Yamcha", 1): 9.0,  # Goku (official 10) beats Yamcha
-        ("Goku", 2): 118.0, ("Nam", 2): 95.0, ("Giran", 2): 78.0, ("Krillin", 2): 72.0, ("Yamcha", 2): 62.0, ("Bacterian", 2): 34.0, ("Ranfan", 2): 24.0,
-        ("Goku", 3): 152.0, ("Mercenary Tao", 3): 115.0, ("Staff Officer Black", 3): 110.0, ("General Blue", 3): 78.0, ("Sergeant Metallic", 3): 65.0, ("General White", 3): 50.0, ("Colonel Silver", 3): 40.0, ("Captain Violet", 3): 32.0, ("Commander Red", 3): 10.0, ("Krillin", 3): 82.0,
-        ("Goku", 4): 162.0, ("Grandpa Gohan", 4): 152.0, ("Bandages the Mummy", 4): 85.0, ("Fangs the Vampire", 4): 60.0, ("See-Through the Invisible Man", 4): 28.0, ("Staff Officer Black", 4): 105.0, ("Krillin", 4): 95.0, ("Yamcha", 4): 80.0,
-        ("Drum", 6): 210.0, ("Tambourine", 6): 145.0, ("Yajirobe", 6): 148.0, ("Cymbal", 6): 115.0, ("Tien", 6): 182.0, ("Krillin", 6): 98.0, ("Chiaotzu", 6): 88.0,
-        ("Goku", 7): 365.0, ("Piccolo", 7): 355.0, ("Kami", 7): 305.0, ("Mr. Popo", 7): 280.0, ("Tien", 7): 245.0, ("Krillin", 7): 192.0, ("Yamcha", 7): 165.0, ("Chiaotzu", 7): 135.0, ("King Chappa", 7): 95.0,
-        ("Nail", 10): 42_000.0, ("Chi-Chi", 18): 110.0, ("Videl", 18): 55.0, ("Videl", 19): 58.0, ("Spopovich", 19): 95.0,
+        ("Goku", 2): 118.0, ("Nam", 2): 95.0, ("Giran", 2): 78.0, ("Krillin", 2): 64.0, ("Yamcha", 2): 62.0, ("Bacterian", 2): 34.0, ("Ranfan", 2): 24.0,
+        ("Goku", 3): 152.0, ("Mercenary Tao", 3): 115.0, ("Staff Officer Black", 3): 110.0, ("General Blue", 3): 78.0, ("Sergeant Metallic", 3): 65.0, ("General White", 3): 50.0, ("Colonel Silver", 3): 40.0, ("Captain Violet", 3): 32.0, ("Commander Red", 3): 10.0, ("Krillin", 3): 68.0,
+        ("Goku", 4): 162.0, ("Grandpa Gohan", 4): 152.0, ("Bandages the Mummy", 4): 85.0, ("Fangs the Vampire", 4): 80.0, ("See-Through the Invisible Man", 4): 28.0, ("Staff Officer Black", 4): 105.0, ("Krillin", 4): 74.0,  # Fangs beats Krillin at Baba's
+        ("Yamcha", 4): 80.0,
+        ("Drum", 6): 220.0, ("Tambourine", 6): 145.0, ("Yajirobe", 6): 148.0, ("Cymbal", 6): 115.0, ("Tien", 6): 188.0, ("Krillin", 6): 98.0, ("Chiaotzu", 6): 88.0,
+        ("Goku", 7): 365.0, ("Piccolo", 7): 355.0, ("Kami", 7): 218.0, ("Mr. Popo", 7): 200.0, ("Tien", 7): 208.0, ("Krillin", 7): 192.0, ("Yamcha", 7): 165.0, ("Chiaotzu", 7): 135.0, ("King Chappa", 7): 95.0,
+        # Tien 6 >= his official 180; Kami 7 <= his official 220 (Raditz/Vegeta era); Tien admits Kami ("Hero") beats him
+        ("Nail", 10): 42_000.0, ("Chi-Chi", 18): 132.0, ("Videl", 18): 55.0, ("Videl", 19): 58.0, ("Spopovich", 19): 95.0,
     }
     for key_e, val_e in early_anchors.items():
         ei = idx_map.get(key_e)
@@ -612,6 +611,15 @@ def calibrate_with_bradley_terry(
             add_pt(ei, np.log10(val_e), 380.0)
     for ms_s in (17, 19, 20, 23):
         add_pt(idx_map.get(("Mr. Satan", ms_s)), np.log10(32.0), 800.0)
+
+    # Early DB official squeezes: Tien never below his official 180 after the 22nd tournament;
+    # Mercenary Tao (official 210) < Tien < Kami (Hero) <= Kami's official 220 one saga later
+    ix = lambda c, si: idx_map.get((c, si))
+    add_iq(ix("Tien", 6), 0.0, ix("Tien", 5), 0.0, 0.01, 900.0)
+    add_eq(ix("Kami", 7), 0.0, ix("Kami", 9), 0.0, 0.0, 6000.0)
+    add_iq(ix("Kami", 7), 0.0, ix("Tien", 7), 0.0, 0.006, 1500.0)
+    add_iq(ix("Tien", 7), 0.0, ix("Mercenary Tao", 7), 0.0, 0.006, 1500.0)
+    add_pt(ix("Yamcha", 5), np.log10(110.0), 380.0)  # lost to Tien quickly; below Jackie Chun (139)
 
     # 4. Krillin slightly > Tien post-Guru (12..23); Yamcha & Tien kept realistic
     for ks in range(12, 24):
@@ -648,18 +656,28 @@ def calibrate_with_bradley_terry(
     add_pt(idx_map.get(("Android 18", 14)), np.log10(430_000_000.0), 320.0)
     add_pt(idx_map.get(("Goku", 14)), np.log10(4_600_000.0), 260.0, is_base=True)
     add_pt(idx_map.get(("Piccolo", 14)), np.log10(150_000_000.0), 260.0)
-    add_pt(gotenks21_idx, np.log10(2_400_000_000.0), 360.0)  # untrained Base Gotenks: > Piccolo (1.9B), < Majin Vegeta SSJ2
+    # Base Gotenks can't top Piccolo: SSJ3 is 400x and SSJ3 Gotenks ~= Super Buu, and Base never drops 21->22
+    add_pt(gotenks21_idx, np.log10(420_000_000.0), 300.0)
+    gotenks22_i = idx_map.get(("Gotenks", 22))
+    if gotenks22_i is not None:
+        add_iq(gotenks22_i, -peak_mults[gotenks22_i], gotenks21_idx, 0.0, 0.01, 1500.0)  # Time Chamber training: Base 22 >= Base 21
+    for kid in ("Trunks", "Goten"):
+        kid21, kid19 = idx_map.get((kid, 21)), idx_map.get((kid, 19))
+        if kid21 is not None:
+            add_iq(gotenks21_idx, 0.0, kid21, -peak_mults[kid21], 0.9, 300.0)  # fusion Base >> either kid's Base
+        if kid21 is not None and kid19 is not None:
+            add_iq(kid21, -peak_mults[kid21], kid19, -peak_mults[kid19], 0.0, 600.0)  # kids train between sagas, never regress
     add_pt(fgohan13_idx, np.log10(120_000_000.0), 260.0)
     add_eq(gotenks_idx, 0.0, super_buu22_idx, 0.0, 0.02, 480.0)
     # Enforce inferred FPSSJ parity Goku ≈ Gohan in Cell Games (ch. 398-402); Vegeta/Trunks/Piccolo < Goku inferred
-    add_pt(goku17_idx, np.log10(60_000_000.0), 480.0, is_base=True)  # 60M Base -> 3.0B FPSSJ Goku
-    add_eq(goku17_idx, 0.0, idx_map.get(("Cell Jr.", 17)), 0.0, 0.025, 320.0)
+    add_pt(goku17_idx, np.log10(50_000_000.0), 480.0, is_base=True)  # 50M Base -> 2.5B FPSSJ Goku
+    add_eq(goku17_idx, 0.0, idx_map.get(("Cell Jr.", 17)), 0.0, 0.045, 320.0)  # Goku slightly above a Cell Jr.
     if gohan17_idx is not None and goku17_idx is not None:
-        add_eq(gohan17_idx, -peak_mults[gohan17_idx] + np.log10(50.0), goku17_idx, 0.0, 0.03, 480.0)  # Inferred Goku ≈ Gohan at FPSSJ (~3.2B vs ~3.0B)
+        add_iq(gohan17_idx, -peak_mults[gohan17_idx] + np.log10(50.0), goku17_idx, 0.0, 0.03, 480.0)  # FPSSJ Gohan >= FPSSJ Goku
     picc17_idx = idx_map.get(("Piccolo", 17))
     veg16_idx = idx_map.get(("Vegeta", 16))
     add_pt(veg16_idx, np.log10(2_250_000_000.0), 360.0)  # 1st-HTC SSJ Grade 2 Vegeta ~2.25B (> Semi-Perfect Cell)
-    add_pt(picc17_idx, np.log10(2_000_000_000.0), 480.0)  # Post-HTC Piccolo ~2.00B (inferred < Goku 17, > Semi-Perfect Cell 15)
+    add_pt(picc17_idx, np.log10(1_750_000_000.0), 480.0)  # Post-HTC Piccolo ~1.75B (inferred < weakened Goku, > Semi-Perfect Cell 15)
 
     # Low-weight cross-saga inferred comparisons (Piccolo 15 < Semi-Perfect Cell < Piccolo 17; hypothetical, no manga fight)
     add_iq(idx_map.get(("Semi-Perfect Cell", s15)), 0.0, idx_map.get(("Piccolo", s15)), 0.0, 0.35, 80.0)
@@ -690,7 +708,7 @@ def calibrate_with_bradley_terry(
         add_iq(veg18_idx, 0.0, goku18_idx, 0.0, -0.045, 600.0)  # ...but only slightly: Vegeta >= ~90% of Goku
     picc15_idx, a17_15_idx = idx_map.get(("Piccolo", s15)), idx_map.get(("Android 17", s15))
     if picc15_idx is not None and a17_15_idx is not None:
-        add_eq(picc15_idx, 0.0, a17_15_idx, 0.0, 0.0, 4000.0)  # Kami-fused Piccolo == Android 17 (dead-even, ch. 366)
+        add_eq(picc15_idx, 0.0, idx_map.get(("Android 17", 14)), 0.0, 0.0, 4000.0)  # Kami-fused Piccolo == Android 17 (dead-even, ch. 366)
     for char_n, grp_c in all_df.groupby("character_name"):
         m18 = idx_map.get((char_n, s18))
         m19 = idx_map.get((char_n, s19))
@@ -710,8 +728,8 @@ def calibrate_with_bradley_terry(
     add_eq(imp15_idx, 0.0, a16_15_idx, 0.0, 0.01, 400.0)
     add_eq(semi15_idx, 0.0, imp15_idx, 0.0, 0.36, 480.0)  # Semi-Perfect Cell ~1.3B (extrapolated, no canon reading)
     cell17_idx = idx_map.get(("Perfect Cell", 17))
-    add_iq(cell17_idx, 0.0, cell16_idx, 0.0, 0.16, 40.0, 15.0)
-    add_eq(gohan17_idx, 0.0, cell17_idx, 0.0, 0.08, 900.0)  # Healthy SSJ2 Gohan (~6.4B) cleanly > Super Perfect Cell (~5.35B) > Full Power (~4.8B)
+    add_eq(cell17_idx, 0.0, cell16_idx, 0.0, 0.05, 900.0)  # Perfect Cell 16 == pre-Zenkai Full Power at the Cell Games (no training between)
+    add_eq(gohan17_idx, 0.0, cell17_idx, 0.0, 0.06, 900.0)  # Healthy SSJ2 Gohan (6.4B) > Super Perfect (~5.6B) >= injured Gohan (5.2B) > Full Power (~5.0B)
     add_pt(gohan17_idx, np.log10(64_000_000.0), 550.0, is_base=True)  # 64M Base -> 3.2B FPSSJ (≈ 3.0B FPSSJ Goku) -> 6.4B SSJ2 Healthy
     add_eq(gohan22_idx, 0.0, super_buu22_idx, 0.0, 0.22, 600.0)
     add_eq(kid_buu_idx, 0.0, goku23_idx, 0.0, 0.05, 1600.0)  # Kid Buu ~= Goku SSJ3 (slight edge)

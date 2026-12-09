@@ -107,10 +107,10 @@ flowchart LR
 
 | Metric | Value |
 | :--- | :--- |
-| Ordinal battle consistency (all sagas) | 0.892 |
-| Post-Frieza battle consistency | 1.000 |
-| 5-fold held-out battle CV accuracy | 0.854 |
-| Training peak RMSE (log10) / R² | 0.801 / 0.722 |
+| Canon fights where the winner is ranked stronger (all sagas) | 0.911 (112 of 123) |
+| Same, after Frieza (estimated sagas) | 1.000 (53 of 53) |
+| 5-fold held-out battle CV accuracy | 0.886 |
+| Training peak RMSE (log10) / R² | 0.805 / 0.721 |
 | dbt data tests | 17 / 17 pass |
 
 Peak power levels:

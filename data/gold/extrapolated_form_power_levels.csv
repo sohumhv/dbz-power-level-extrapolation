@@ -1,333 +1,332 @@
 character_name,saga,saga_index,stage_order,form_name,entry_type,multiplier_num,multiplier_label,log10_power,power_level,log10_lower,log10_upper,is_peak_form,is_manga_observed,data_source
-Korin,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,2.278753600952829,189.99999999999994,2.278753600952829,2.278753600952829,True,True,Canonical
-Krillin,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.861652975606169,72.71985020346631,1.7300646854500512,1.9932412657622869,True,True,Extrapolated (Ranked)
-General Blue,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.9447042354456083,88.04490626793273,1.8131159452894905,2.076292525601726,True,True,Extrapolated (Ranked)
-Goku,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,2.1704562056593084,148.06629373981474,2.038867915503191,2.302044495815426,True,True,Extrapolated (Ranked)
-Colonel Silver,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.6019727304244227,39.99196378114064,1.4703844402683048,1.7335610205805405,True,True,Extrapolated (Ranked)
-Chiaotzu,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,1.944549058246252,88.01345267605905,1.812960768090134,2.0761373484023697,True,True,Extrapolated (Ranked)
-Cymbal,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.060752036816219,115.01435197167937,1.9291637466601013,2.1923403269723365,True,True,Extrapolated (Ranked)
-Yajirobe,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.170309985403932,148.01645049304398,2.038721695247814,2.3018982755600494,True,True,Extrapolated (Ranked)
-Krillin,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,1.9919268290704188,98.15825498099832,1.8603385389143012,2.1235151192265365,True,True,Extrapolated (Ranked)
-Goku,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.4149733479708178,259.9999999999999,2.4149733479708178,2.4149733479708178,True,True,Canonical
-King Piccolo,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.4149733479708178,259.9999999999999,2.4149733479708178,2.4149733479708178,True,True,Canonical
-Tambourine,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.1608635576930624,144.83167643510828,2.0292752675369448,2.29245184784918,True,True,Extrapolated (Ranked)
-Master Roshi,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.255272505103306,179.99999999999997,2.255272505103306,2.255272505103306,True,True,Canonical
-Tien,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.2402949664855814,173.89815186653874,2.1087066763294637,2.371883256641699,True,True,Extrapolated (Ranked)
-Drum,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.3418839098020636,219.72724467419516,2.210295619645946,2.4734721999581812,True,True,Extrapolated (Ranked)
-Nail,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.617368142288299,41435.07624111258,4.485779852132182,4.748956432444417,True,True,Extrapolated (Ranked)
-Krillin,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,3.979857450719471,9546.791784777357,3.7150517213378658,4.244663180101076,True,True,Extrapolated (Ranked)
-Frieza,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,5.724275869600789,530000.0000000001,5.724275869600789,5.724275869600789,True,True,Canonical
-Gohan,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.0264438355879335,10627.811319845192,2.2171048459413143,5.835782825234553,True,True,Extrapolated (Ranked)
-Dodoria,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.342422680822207,22000.00000000002,4.342422680822207,4.342422680822207,True,True,Canonical
+Yamcha,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.8665909272529086,73.55139722519249,1.7350026370967908,1.9981792174090265,True,True,Extrapolated (Ranked)
+Bandages the Mummy,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.977884209926051,95.03513805185953,1.8462959197699331,2.109472500082169,True,True,Extrapolated (Ranked)
+Goku,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.2252932795733553,167.9938099326476,2.0937049894172377,2.356881569729473,True,True,Extrapolated (Ranked)
+See-Through the Invisible Man,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.4471801255733883,28.00142450395996,1.3155918354172704,1.578768415729506,True,True,Extrapolated (Ranked)
+Fangs the Vampire,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.9072955183358353,80.77845051868417,1.7757072281797175,2.038883808491953,True,True,Extrapolated (Ranked)
+Staff Officer Black,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.021074452295669,104.97223700165438,1.8894861621395513,2.1526627424517866,True,True,Extrapolated (Ranked)
+Grandpa Gohan,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.1849314159308895,153.08456904378272,2.053343125774772,2.316519706087007,True,True,Extrapolated (Ranked)
+Krillin,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.8199765190722348,66.06577273701176,1.688388228916117,1.9515648092283526,True,True,Extrapolated (Ranked)
+Gohan,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.009048642067276,10210.538378850419,2.1997096524206565,5.818387631713895,True,True,Extrapolated (Ranked)
 Cui,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.2552725051033065,18000.000000000015,4.2552725051033065,4.2552725051033065,True,True,Canonical
 Vegeta,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.380211241711606,24000.00000000002,4.380211241711606,4.380211241711606,True,True,Canonical
+Frieza,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,5.724275869600789,530000.0000000001,5.724275869600789,5.724275869600789,True,True,Canonical
+Nail,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.6173674188654035,41435.00722099115,4.485779128709286,4.748955709021521,True,True,Extrapolated (Ranked)
+Dodoria,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.342422680822207,22000.00000000002,4.342422680822207,4.342422680822207,True,True,Canonical
 Zarbon,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,4.361727836017593,23000.00000000001,4.361727836017593,4.361727836017593,True,True,Canonical
-Krillin,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.8527172803597207,71.23891237776905,1.7211289902036029,1.9843055705158386,True,True,Extrapolated (Ranked)
-Goku,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,2.06964309220653,117.39324083544518,1.9380548020504125,2.2012313823626477,True,True,Extrapolated (Ranked)
-Nam,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.9776385106547592,94.98138774806498,1.8460502204986415,2.1092268008108768,True,True,Extrapolated (Ranked)
-Yamcha,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.7946222697078411,62.31925741313443,1.6630339795517233,1.926210559863959,True,True,Extrapolated (Ranked)
-Ranfan,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.3802121784241632,24.00005176470472,1.2486238882680454,1.511800468580281,True,True,Extrapolated (Ranked)
-Master Roshi,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,2.1451681544759764,139.69091255898286,2.013579864319859,2.276756444632094,True,True,Extrapolated (Ranked)
-Krillin,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,4.8750612633917,75000.00000000001,4.8750612633917,4.8750612633917,True,True,Canonical
+Krillin,Namek Saga,10,1,Base / Signature Form,Base,1.0,State Tier,3.9808108438305756,9567.772579407852,3.7160051144489694,4.245616573212182,True,True,Extrapolated (Ranked)
+Burter,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
+Recoome,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
+Gohan,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.146128035678238,14000.000000000005,4.146128035678238,4.146128035678238,True,True,Canonical
+Goku,Captain Ginyu Saga,11,1,Base,Base,1.0,1x,4.954242509439325,90000.00000000007,4.954242509439325,4.954242509439325,False,True,Canonical
+Goku,Captain Ginyu Saga,11,2,Kaioken x2,Form,2.0,2x,5.2552725051033065,180000.00000000017,5.2552725051033065,5.2552725051033065,True,True,Canonical
+Jeice,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
+Vegeta,Captain Ginyu Saga,11,1,vs Recoome,Battle State,1.0,Pre-Zenkai,4.477121254719663,30000.00000000001,4.477121254719663,4.477121254719663,False,True,Canonical
+Vegeta,Captain Ginyu Saga,11,2,Post-Recoome Zenkai,Base,8.33,Zenkai,5.3979400086720375,249999.99999999994,5.3979400086720375,5.3979400086720375,True,True,Canonical
+Frieza,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,5.724275869600789,530000.0000000001,5.724275869600789,5.724275869600789,True,True,Canonical
+Guldo,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.0608790099896925,11504.798323549594,3.929290719833575,4.19246730014581,True,True,Extrapolated (Ranked)
+Nail,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.623249290397901,42000.00000000003,4.623249290397901,4.623249290397901,True,True,Canonical
+Captain Ginyu,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,5.079181246047625,120000.00000000007,5.079181246047625,5.079181246047625,True,True,Canonical
+Krillin,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.113943352306837,13000.000000000005,4.113943352306837,4.113943352306837,True,True,Canonical
+Master Roshi,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,2.143014800254095,138.99999999999997,2.143014800254095,2.143014800254095,True,True,Canonical
+Ox-King,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,1.5439591182287509,34.99122269254344,1.412370828072633,1.6755474083848687,True,True,Extrapolated (Ranked)
+Yamcha,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.9806844390229625,9.564988209550142,0.8490961488668447,1.1122727291790804,True,True,Extrapolated (Ranked)
+Chi-Chi,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.88166400494941,7.614896501269529,-0.9276749846972092,2.691002994596029,True,True,Extrapolated (Ranked)
+Goku,Emperor Pilaf Saga,1,1,Base,Base,1.0,1x,1.0,10.0,1.0,1.0,False,True,Canonical
+Goku,Emperor Pilaf Saga,1,2,Great Ape,Form,10.0,10x,2.0,100.0,2.0,2.0,True,True,Canonical
+Puar,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.88166400494941,7.614896501269529,-0.9276749846972092,2.691002994596029,True,True,Extrapolated (Ranked)
+Oolong,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.9145203845714819,8.21335103108387,-0.8948186050751373,2.723859374218101,True,True,Extrapolated (Ranked)
+Master Roshi,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,2.1452061332461847,139.7031289726564,2.013617843090067,2.2767944234023023,True,True,Extrapolated (Ranked)
+Yamcha,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.794691392818678,62.32917705049101,1.6631031026625602,1.926279682974796,True,True,Extrapolated (Ranked)
+Goku,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,2.0697425999699814,117.42014165434966,1.9381543098138638,2.201330890126099,True,True,Extrapolated (Ranked)
+Ranfan,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.380210704487999,23.9999703119447,1.2486224143318811,1.5117989946441168,True,True,Extrapolated (Ranked)
+Nam,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.9776369269149614,94.98104138048305,1.8460486367588436,2.1092252170710792,True,True,Extrapolated (Ranked)
+Krillin,Tournament Saga,2,1,Base / Signature Form,Base,1.0,State Tier,1.8000993533086485,63.11017047552247,1.6685110631525306,1.9316876434647663,True,True,Extrapolated (Ranked)
+Gohan,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,5.301029995663981,200000.00000000003,5.301029995663981,5.301029995663981,True,True,Canonical
+Piccolo,Frieza Saga,12,1,Fused with Nail,Form,1.0,State Tier,6.0,1000000.0,6.0,6.0,True,True,Canonical
 Goku,Frieza Saga,12,1,Base,Base,1.0,1x,6.477121254719663,3000000.000000001,6.477121254719663,6.477121254719663,False,True,Canonical
 Goku,Frieza Saga,12,2,Kaioken x10,Form,10.0,10x,7.477121254719663,30000000.00000001,7.477121254719663,7.477121254719663,False,True,Canonical
 Goku,Frieza Saga,12,3,Kaioken x20,Form,20.0,20x,7.778151250383644,60000000.00000003,7.778151250383644,7.778151250383644,False,True,Canonical
 Goku,Frieza Saga,12,4,Large Spirit Bomb,Signature Attack,25.0,25x Spirit,7.8750612633917,75000000.00000001,7.8750612633917,7.8750612633917,False,True,Canonical
 Goku,Frieza Saga,12,5,Super Saiyan,Form,50.0,50x,8.176091259055681,150000000.00000003,8.176091259055681,8.176091259055681,True,True,Canonical
+Vegeta,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,5.3979400086720375,249999.99999999994,5.3979400086720375,5.3979400086720375,True,True,Canonical
 Frieza,Frieza Saga,12,1,First Form,Base,1.0,530K,5.724275869600789,530000.0000000001,5.724275869600789,5.724275869600789,False,True,Canonical
 Frieza,Frieza Saga,12,2,Second Form,Form,2.0,~2x 1st,6.02530586526477,1060000.0000000005,6.02530586526477,6.02530586526477,False,True,Canonical
 Frieza,Frieza Saga,12,3,Third Form,Form,4.15,~4.2x 1st,6.342422680822207,2200000.000000002,6.342422680822207,6.342422680822207,False,True,Canonical
 Frieza,Frieza Saga,12,4,Final Form (50%),Form,113.2,50% Power,7.778151250383644,60000000.00000003,7.778151250383644,7.778151250383644,False,True,Canonical
 Frieza,Frieza Saga,12,5,Final Form (100%),Form,226.4151,100% Full,8.079181246047625,120000000.00000007,8.079181246047625,8.079181246047625,True,True,Canonical
-Gohan,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,5.301029995663981,200000.00000000003,5.301029995663981,5.301029995663981,True,True,Canonical
-Piccolo,Frieza Saga,12,1,Fused with Nail,Form,1.0,State Tier,6.0,1000000.0,6.0,6.0,True,True,Canonical
-Vegeta,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,5.3979400086720375,249999.99999999994,5.3979400086720375,5.3979400086720375,True,True,Canonical
-Yamcha,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.247973266361807,177.00000000000009,2.247973266361807,2.247973266361807,True,True,Canonical
-Saibaman,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.233981123301353,171.388281162185,2.1023928331452355,2.3655694134574707,True,True,Extrapolated (Ranked)
-Tien,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.3979400086720375,249.99999999999994,2.3979400086720375,2.3979400086720375,True,True,Canonical
-Goku,Raditz Saga,8,1,Weighted Base,Battle State,0.8,Weighted,2.5237464668115646,334.00000000000006,2.5237464668115646,2.5237464668115646,False,True,Canonical
-Goku,Raditz Saga,8,2,Base (Unweighted),Base,1.0,1x Base,2.6190933306267428,416.0,2.6190933306267428,2.6190933306267428,True,True,Canonical
-Goku,Raditz Saga,8,3,Kamehameha,Signature Attack,2.22,2.2x Blast,2.9656719712201065,923.9999999999995,2.9656719712201065,2.9656719712201065,False,True,Canonical
-Farmer,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,0.6989700043360189,5.000000000000001,0.6989700043360189,0.6989700043360189,True,True,Canonical
-Raditz,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,3.1760912590556813,1500.0000000000005,3.1760912590556813,3.1760912590556813,True,True,Canonical
+Krillin,Frieza Saga,12,1,Base / Signature Form,Base,1.0,State Tier,4.8750612633917,75000.00000000001,4.8750612633917,4.8750612633917,True,True,Canonical
 Master Roshi,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.143014800254095,138.99999999999997,2.143014800254095,2.143014800254095,True,True,Canonical
+Raditz,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,3.1760912590556813,1500.0000000000005,3.1760912590556813,3.1760912590556813,True,True,Canonical
 Krillin,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.3138672203691533,205.99999999999994,2.3138672203691533,2.3138672203691533,True,True,Canonical
 Gohan,Raditz Saga,8,1,Calm (Base),Base,1.0,Suppressed (1),0.0,1.0,0.0,0.0,False,True,Canonical
 Gohan,Raditz Saga,8,2,Enraged Headbutt,Signature Attack,,Rage Spike,3.116275587580544,1306.9999999999995,3.116275587580544,3.116275587580544,True,True,Canonical
+Tien,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.3979400086720375,249.99999999999994,2.3979400086720375,2.3979400086720375,True,True,Canonical
 Piccolo,Raditz Saga,8,1,Weighted Base,Battle State,0.79,Weighted,2.507855871695831,321.99999999999994,2.507855871695831,2.507855871695831,False,True,Canonical
 Piccolo,Raditz Saga,8,2,Base (Unweighted),Base,1.0,1x Base,2.61066016308988,408.00000000000006,2.61066016308988,2.61066016308988,True,True,Canonical
 Piccolo,Raditz Saga,8,3,Special Beam Cannon,Signature Attack,3.63,3.6x Piercing,3.1702617153949575,1480.0000000000005,3.1702617153949575,3.1702617153949575,False,True,Canonical
-Chiaotzu,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.1303661909613134,135.01007886704232,1.9987779008051958,2.261954481117431,True,True,Extrapolated (Ranked)
-Kami,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.4635105854504338,290.7438824204837,2.331922295294316,2.5950988756065514,True,True,Extrapolated (Ranked)
-Krillin,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.283569854877851,192.11879538365224,2.1519815647217335,2.4151581450339688,True,True,Extrapolated (Ranked)
-Goku,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.5841344914243574,383.82608956577053,2.4525462012682397,2.715722781580475,True,True,Extrapolated (Ranked)
-King Chappa,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,1.9778508952547649,95.02784819880898,1.846262605098647,2.1094391854108827,True,True,Extrapolated (Ranked)
-Piccolo,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.5359460756432655,343.51529253120657,2.404357785487148,2.667534365799383,True,True,Extrapolated (Ranked)
-Yamcha,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.217895024828401,165.15625437514166,2.0863067346722834,2.3494833149845187,True,True,Extrapolated (Ranked)
-Mercenary Tao,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.322219294733919,209.99999999999991,2.322219294733919,2.322219294733919,True,True,Canonical
+Farmer,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,0.6989700043360189,5.000000000000001,0.6989700043360189,0.6989700043360189,True,True,Canonical
+Yamcha,Raditz Saga,8,1,Base / Signature Form,Base,1.0,State Tier,2.247973266361807,177.00000000000009,2.247973266361807,2.247973266361807,True,True,Canonical
+Goku,Raditz Saga,8,1,Weighted Base,Battle State,0.8,Weighted,2.5237464668115646,334.00000000000006,2.5237464668115646,2.5237464668115646,False,True,Canonical
+Goku,Raditz Saga,8,2,Base (Unweighted),Base,1.0,1x Base,2.6190933306267428,416.0,2.6190933306267428,2.6190933306267428,True,True,Canonical
+Goku,Raditz Saga,8,3,Kamehameha,Signature Attack,2.22,2.2x Blast,2.9656719712201065,923.9999999999995,2.9656719712201065,2.9656719712201065,False,True,Canonical
+Colonel Silver,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.6019763883227245,39.99230061975719,1.4703880981666066,1.7335646784788423,True,True,Extrapolated (Ranked)
+General Blue,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.9224010835081422,83.63750782282605,1.7908127933520244,2.05398937366426,True,True,Extrapolated (Ranked)
+Goku,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,2.1820618632982254,152.0764140325495,2.0504735731421078,2.313650153454343,True,True,Extrapolated (Ranked)
+Korin,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,2.278753600952829,189.99999999999994,2.278753600952829,2.278753600952829,True,True,Canonical
+Krillin,Red Ribbon Army Saga,3,1,Base / Signature Form,Base,1.0,State Tier,1.8067451186714976,64.0833370101214,1.6751568285153797,1.9383334088276154,True,True,Extrapolated (Ranked)
+Master Roshi,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.255272505103306,179.99999999999997,2.255272505103306,2.255272505103306,True,True,Canonical
+Goku,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.4149733479708178,259.9999999999999,2.4149733479708178,2.4149733479708178,True,True,Canonical
+King Piccolo,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.4149733479708178,259.9999999999999,2.4149733479708178,2.4149733479708178,True,True,Canonical
+Tambourine,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.1613870463668268,145.00635849585746,2.029798756210709,2.2929753365229444,True,True,Extrapolated (Ranked)
+Chiaotzu,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,1.9445486620984227,88.01337239338503,1.8129603719423049,2.0761369522545405,True,True,Extrapolated (Ranked)
+Cymbal,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.060749297535172,115.01362652925722,1.9291610073790544,2.1923375876912896,True,True,Extrapolated (Ranked)
+Yajirobe,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.1703073078955413,148.0155379461824,2.0387190177394237,2.301895598051659,True,True,Extrapolated (Ranked)
+Drum,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.3514654582929486,224.62881098684096,2.219877168136831,2.4830537484490662,True,True,Extrapolated (Ranked)
+Tien,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,2.2568339265901085,180.64831980672355,2.125245636433991,2.388422216746226,True,True,Extrapolated (Ranked)
+Krillin,King Piccolo Saga,6,1,Base / Signature Form,Base,1.0,State Tier,1.991951670303095,98.16386970071109,1.8603633801469774,2.1235399604592127,True,True,Extrapolated (Ranked)
+Piccolo,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.530632435969843,339.33795320793297,2.3990441458137255,2.6622207261259607,True,True,Extrapolated (Ranked)
+Yamcha,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.217891350109564,165.15485693571583,2.0863030599534462,2.3494796402656815,True,True,Extrapolated (Ranked)
 Chi-Chi,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.113943352306837,130.00000000000006,2.113943352306837,2.113943352306837,True,True,Canonical
-Tien,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.3868696619714025,243.70793060077304,2.255281371815285,2.51845795212752,True,True,Extrapolated (Ranked)
-Mr. Popo,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.4361808859871497,273.0114653469711,2.304592595831032,2.5677691761432673,True,True,Extrapolated (Ranked)
-Goku,Emperor Pilaf Saga,1,1,Base,Base,1.0,1x,1.0,10.0,1.0,1.0,False,True,Canonical
-Goku,Emperor Pilaf Saga,1,2,Great Ape,Form,10.0,10x,2.0,100.0,2.0,2.0,True,True,Canonical
-Oolong,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.9152449075430885,8.227064601624589,-0.8940940821035307,2.724583897189708,True,True,Extrapolated (Ranked)
-Ox-King,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,1.543987174848481,34.993483294927245,1.4123988846923632,1.6755754650045989,True,True,Extrapolated (Ranked)
-Yamcha,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.9806845835708918,9.564991393103071,0.8490962934147741,1.1122728737270096,True,True,Extrapolated (Ranked)
-Puar,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,0.8867591484267061,7.7047605898863,-0.9225798412199131,2.6960981380733253,True,True,Extrapolated (Ranked)
-Chi-Chi,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,1.8949566743317698,78.51573025955436,0.08561768468515063,3.704295663978389,True,True,Extrapolated (Ranked)
-Master Roshi,Emperor Pilaf Saga,1,1,Base / Signature Form,Base,1.0,State Tier,2.143014800254095,138.99999999999997,2.143014800254095,2.143014800254095,True,True,Canonical
-King Chappa,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,1.9629106087277572,91.81435946087859,1.8313223185716394,2.094498898883875,True,True,Extrapolated (Ranked)
-Tien,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.255272505103306,179.99999999999997,2.255272505103306,2.255272505103306,True,True,Canonical
-Master Roshi,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.143014800254095,138.99999999999997,2.143014800254095,2.143014800254095,True,True,Canonical
+Goku,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.5819773207244916,381.92432586368284,2.450389030568374,2.713565610880609,True,True,Extrapolated (Ranked)
+Mercenary Tao,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.322219294733919,209.99999999999991,2.322219294733919,2.322219294733919,True,True,Canonical
+King Chappa,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,1.977850005101391,95.02765342480994,1.8462617149452734,2.1094382952575086,True,True,Extrapolated (Ranked)
+Chiaotzu,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.1303666509581807,135.01022186735386,1.998778360802063,2.2619549411142983,True,True,Extrapolated (Ranked)
+Mr. Popo,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.3011074303416663,200.03566316617932,2.1695191401855487,2.432695720497784,True,True,Extrapolated (Ranked)
+Tien,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.3424354488893733,220.00646799852524,2.2108471587332557,2.474023739045491,True,True,Extrapolated (Ranked)
+Kami,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.3478322550772157,222.75745891764552,2.216243964921098,2.4794205452333333,True,True,Extrapolated (Ranked)
+Krillin,Piccolo Jr. Saga,7,1,Base / Signature Form,Base,1.0,State Tier,2.2835742904282514,192.12075754754542,2.151986000272134,2.415162580584369,True,True,Extrapolated (Ranked)
 Master Shen,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.0791812460476247,119.99999999999996,2.0791812460476247,2.0791812460476247,True,True,Canonical
-Krillin,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,1.9781500777272811,95.09333478190243,1.8465617875711633,2.109738367883399,True,True,Extrapolated (Ranked)
-Yamcha,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.17530597720897,149.72901832431532,2.0437176870528524,2.3068942673650876,True,True,Extrapolated (Ranked)
-Man-Wolf,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.0630244412679333,115.61773078224157,1.9314361511118157,2.194612731424051,True,True,Extrapolated (Ranked)
+Krillin,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,1.9781789596202297,95.09965898576921,1.846590669464112,2.1097672497763473,True,True,Extrapolated (Ranked)
+Master Roshi,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.143014800254095,138.99999999999997,2.143014800254095,2.143014800254095,True,True,Canonical
+Man-Wolf,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.0630241335057597,115.61764884992836,1.9314358433496421,2.1946124236618774,True,True,Extrapolated (Ranked)
+Tien,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.255272505103306,179.99999999999997,2.255272505103306,2.255272505103306,True,True,Canonical
+Yamcha,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.0415458154906125,110.03879235687614,1.909957525334495,2.17313410564673,True,True,Extrapolated (Ranked)
+King Chappa,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,1.962909545896469,91.81413476759187,1.831321255740351,2.0944978360525868,True,True,Extrapolated (Ranked)
 Goku,Tien Shinhan Saga,5,1,Base / Signature Form,Base,1.0,State Tier,2.255272505103306,179.99999999999997,2.255272505103306,2.255272505103306,True,True,Canonical
+Krillin,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.247973266361807,1770.000000000001,3.247973266361807,3.247973266361807,True,True,Canonical
+Kami,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.342422680822206,219.99999999999997,2.342422680822206,2.342422680822206,True,True,Canonical
+Tien,Vegeta Saga,9,1,Base,Base,1.0,1x,3.2624510897304293,1829.9999999999993,3.2624510897304293,3.2624510897304293,True,True,Canonical
+Tien,Vegeta Saga,9,2,One-Arm Tri-Beam,Signature Attack,1.75,1.8x Burst,3.5054891384167237,3202.4999999999986,3.5054891384167237,3.5054891384167237,False,True,Canonical
+Gohan,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.9916690073799486,981.0000000000001,2.9916690073799486,2.9916690073799486,True,True,Canonical
+Saibaman,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.0791812460476247,1199.9999999999995,3.0791812460476247,3.0791812460476247,True,True,Canonical
+Mr. Popo,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.012837224705172,1029.9999999999995,3.012837224705172,3.012837224705172,True,True,Canonical
 Piccolo,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.5440680443502757,3500.0000000000005,3.5440680443502757,3.5440680443502757,True,True,Canonical
 Nappa,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.6020599913279625,4000.000000000001,3.6020599913279625,3.6020599913279625,True,True,Canonical
-Saibaman,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.0791812460476247,1199.9999999999995,3.0791812460476247,3.0791812460476247,True,True,Canonical
+Yajirobe,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.9867717342662448,969.9999999999998,2.9867717342662448,2.9867717342662448,True,True,Canonical
+Yamcha,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.1702617153949575,1480.0000000000005,3.1702617153949575,3.1702617153949575,True,True,Canonical
+Chiaotzu,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.785329835010767,610.0000000000001,2.785329835010767,2.785329835010767,True,True,Canonical
+Vegeta,Vegeta Saga,9,1,Base,Base,1.0,1x,4.2552725051033065,18000.000000000015,4.2552725051033065,4.2552725051033065,False,True,Canonical
+Vegeta,Vegeta Saga,9,2,Galick Gun,Signature Attack,1.5,1.5x Blast,4.431363764158988,27000.00000000003,4.431363764158988,4.431363764158988,False,True,Canonical
+Vegeta,Vegeta Saga,9,3,Great Ape,Form,10.0,10x,5.2552725051033065,180000.00000000017,5.2552725051033065,5.2552725051033065,True,True,Canonical
 Goku,Vegeta Saga,9,1,Base,Base,1.0,1x,3.9030899869919438,8000.000000000004,3.9030899869919438,3.9030899869919438,False,True,Canonical
 Goku,Vegeta Saga,9,2,Kaioken x3,Form,3.0,3x,4.380211241711606,24000.00000000002,4.380211241711606,4.380211241711606,False,True,Canonical
 Goku,Vegeta Saga,9,3,Kaioken x4,Form,4.0,4x,4.505149978319906,32000.000000000022,4.505149978319906,4.505149978319906,True,True,Canonical
 Goku,Vegeta Saga,9,4,Kaioken x4 Kamehameha,Signature Attack,4.8,4.8x Beam,4.584331224367531,38400.00000000005,4.584331224367531,4.584331224367531,False,True,Canonical
-Mr. Popo,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.012837224705172,1029.9999999999995,3.012837224705172,3.012837224705172,True,True,Canonical
-Tien,Vegeta Saga,9,1,Base,Base,1.0,1x,3.2624510897304293,1829.9999999999993,3.2624510897304293,3.2624510897304293,True,True,Canonical
-Tien,Vegeta Saga,9,2,One-Arm Tri-Beam,Signature Attack,1.75,1.8x Burst,3.5054891384167237,3202.4999999999986,3.5054891384167237,3.5054891384167237,False,True,Canonical
-Yajirobe,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.9867717342662448,969.9999999999998,2.9867717342662448,2.9867717342662448,True,True,Canonical
-Kami,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.342422680822206,219.99999999999997,2.342422680822206,2.342422680822206,True,True,Canonical
-Vegeta,Vegeta Saga,9,1,Base,Base,1.0,1x,4.2552725051033065,18000.000000000015,4.2552725051033065,4.2552725051033065,False,True,Canonical
-Vegeta,Vegeta Saga,9,2,Galick Gun,Signature Attack,1.5,1.5x Blast,4.431363764158988,27000.00000000003,4.431363764158988,4.431363764158988,False,True,Canonical
-Vegeta,Vegeta Saga,9,3,Great Ape,Form,10.0,10x,5.2552725051033065,180000.00000000017,5.2552725051033065,5.2552725051033065,True,True,Canonical
-Krillin,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.247973266361807,1770.000000000001,3.247973266361807,3.247973266361807,True,True,Canonical
-Gohan,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.9916690073799486,981.0000000000001,2.9916690073799486,2.9916690073799486,True,True,Canonical
-Chiaotzu,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,2.785329835010767,610.0000000000001,2.785329835010767,2.785329835010767,True,True,Canonical
-Yamcha,Vegeta Saga,9,1,Base / Signature Form,Base,1.0,State Tier,3.1702617153949575,1480.0000000000005,3.1702617153949575,3.1702617153949575,True,True,Canonical
-Fangs the Vampire,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.8715755254137483,74.40044367762442,1.7399872352576304,2.003163815569866,True,True,Extrapolated (Ranked)
-Grandpa Gohan,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.208139443354814,161.48769786018474,2.076551153198696,2.3397277335109314,True,True,Extrapolated (Ranked)
-Krillin,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.8713258634948984,74.35768554862219,1.7397375733387808,2.002914153651016,True,True,Extrapolated (Ranked)
-Bandages the Mummy,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.9743451605807383,94.26384717622615,1.8427568704246204,2.105933450736856,True,True,Extrapolated (Ranked)
-Goku,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.1984182606948353,157.9131368759251,2.0668299705387176,2.330006550850953,True,True,Extrapolated (Ranked)
-See-Through the Invisible Man,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.4471815580069567,28.00151686121579,1.3155932678508389,1.5787698481630745,True,True,Extrapolated (Ranked)
-Yamcha,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,1.8651927687770444,73.3149881608946,1.7336044786209266,1.9967810589331623,True,True,Extrapolated (Ranked)
-Staff Officer Black,Fortuneteller Baba Saga,4,1,Base / Signature Form,Base,1.0,State Tier,2.0210674795933046,104.9705516606705,1.889479189437187,2.152655769749422,True,True,Extrapolated (Ranked)
-Nail,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.623249290397901,42000.00000000003,4.623249290397901,4.623249290397901,True,True,Canonical
-Krillin,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.113943352306837,13000.000000000005,4.113943352306837,4.113943352306837,True,True,Canonical
-Goku,Captain Ginyu Saga,11,1,Base,Base,1.0,1x,4.954242509439325,90000.00000000007,4.954242509439325,4.954242509439325,False,True,Canonical
-Goku,Captain Ginyu Saga,11,2,Kaioken x2,Form,2.0,2x,5.2552725051033065,180000.00000000017,5.2552725051033065,5.2552725051033065,True,True,Canonical
-Jeice,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
-Frieza,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,5.724275869600789,530000.0000000001,5.724275869600789,5.724275869600789,True,True,Canonical
-Guldo,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.060877875581532,11504.768272235107,3.9292895854254146,4.19246616573765,True,True,Extrapolated (Ranked)
-Gohan,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.146128035678238,14000.000000000005,4.146128035678238,4.146128035678238,True,True,Canonical
-Captain Ginyu,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,5.079181246047625,120000.00000000007,5.079181246047625,5.079181246047625,True,True,Canonical
-Vegeta,Captain Ginyu Saga,11,1,vs Recoome,Battle State,1.0,Pre-Zenkai,4.477121254719663,30000.00000000001,4.477121254719663,4.477121254719663,False,True,Canonical
-Vegeta,Captain Ginyu Saga,11,2,Post-Recoome Zenkai,Base,8.33,Zenkai,5.3979400086720375,249999.99999999994,5.3979400086720375,5.3979400086720375,True,True,Canonical
-Burter,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
-Recoome,Captain Ginyu Saga,11,1,Base / Signature Form,Base,1.0,State Tier,4.778151250383644,60000.00000000003,4.778151250383644,4.778151250383644,True,True,Canonical
-Krillin,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Goku,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,8.124502489211691,133199467.67809218,7.992914199055573,8.25609077936781,False,False,Carry-Forward (Unobserved)
-Goku,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.82347249354771,6659973383.904608,9.691884203391592,9.955060783703829,True,False,Carry-Forward (Unobserved)
-Gohan,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.738110363514457,54715498.90111001,7.606522073358338,7.869698653670575,False,True,Extrapolated (Ranked)
-Gohan,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.437080367850475,2735774945.0555,9.305492077694357,9.568668658006594,True,True,Extrapolated (Ranked)
-Videl,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,1.7543775145880083,56.8038163411227,1.6227892244318904,1.8859658047441261,True,True,Extrapolated (Ranked)
-Piccolo,Great Saiyaman Saga,18,1,Super Namekian,Form,1.0,State Tier,9.279574455742003,1903594563.152252,9.147986165585884,9.411162745898121,True,False,Carry-Forward (Unobserved)
-Vegeta,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,8.06486253067633,116108103.3096852,7.933274240520211,8.196450820832448,False,True,Extrapolated (Ranked)
-Vegeta,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.763832535012348,5805405165.48426,9.63224424485623,9.895420825168467,True,True,Extrapolated (Ranked)
-Chi-Chi,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,2.088064524462706,122.47981577651291,1.9564762343065882,2.2196528146188235,True,True,Extrapolated (Ranked)
-Android 18,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Trunks,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.403617953487593,25328994.72153497,7.272029663331475,7.535206243643712,False,True,Extrapolated (Ranked)
-Trunks,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.102587957823612,1266449736.0767484,8.970999667667494,9.23417624797973,True,True,Extrapolated (Ranked)
-Tien,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Goten,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.305806388294446,20221175.02705233,7.1742180981383274,7.4373946784505645,False,True,Extrapolated (Ranked)
-Goten,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.004776392630465,1011058751.3526164,8.873188102474346,9.136364682786583,True,True,Extrapolated (Ranked)
-Dabura,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,9.738297851933808,5473912512.131897,9.60670956177769,9.869886142089927,True,True,Extrapolated (Ranked)
-Krillin,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Goku,Majin Buu Saga,21,1,Base,Base,1.0,1x,8.216780962140648,164733134.49565047,8.08519267198453,8.348369252296767,False,True,Extrapolated (Ranked)
-Goku,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.915750966476667,8236656724.782523,9.784162676320548,10.047339256632785,False,True,Extrapolated (Ranked)
-Goku,Majin Buu Saga,21,3,Super Saiyan 2,Form,100.0,100x,10.216780962140648,16473313449.565048,10.08519267198453,10.348369252296767,False,True,Extrapolated (Ranked)
-Goku,Majin Buu Saga,21,4,Super Saiyan 3,Form,400.0,400x,10.81884095346861,65893253798.26021,10.687252663312492,10.950429243624729,True,True,Extrapolated (Ranked)
-Gohan,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.707263754112098,50964028.99385773,7.57567546395598,7.838852044268217,False,True,Extrapolated (Ranked)
-Gohan,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.406233758448117,2548201449.692886,9.274645468291999,9.537822048604236,False,True,Extrapolated (Ranked)
-Gohan,Majin Buu Saga,21,3,Super Saiyan 2,Form,100.0,100x,9.707263754112098,5096402899.385773,9.57567546395598,9.838852044268217,True,True,Extrapolated (Ranked)
-Shin,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,8.997024139889602,993171251.4664736,8.865435849733483,9.12861243004572,True,True,Extrapolated (Ranked)
-Piccolo,Majin Buu Saga,21,1,Super Namekian,Form,1.0,State Tier,9.278466858560714,1898745941.401407,9.146878568404595,9.410055148716832,True,True,Extrapolated (Ranked)
-Innocent Buu,Majin Buu Saga,21,1,Fat Buu (Base),Form,1.0,State Tier,10.710888750431293,51391199020.2949,10.579300460275174,10.842477040587411,True,True,Extrapolated (Ranked)
-Vegeta,Majin Buu Saga,21,1,Base,Base,1.0,1x,8.214473056728009,163860040.07118174,8.08288476657189,8.346061346884127,False,True,Extrapolated (Ranked)
-Vegeta,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.913443061064028,8193002003.559086,9.78185477090791,10.045031351220146,False,True,Extrapolated (Ranked)
-Vegeta,Majin Buu Saga,21,3,Majin SSJ2,Form,100.0,Majin 100x,10.214473056728009,16386004007.118174,10.08288476657189,10.346061346884127,True,True,Extrapolated (Ranked)
-Vegeta,Majin Buu Saga,21,4,Final Atonement,Signature Attack,175.0,1.75x Explosion,10.457511105414303,28675507012.456802,10.325922815258185,10.589099395570422,False,True,Extrapolated (Ranked)
-Android 18,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Trunks,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.345892826480297,22176490.893672127,7.214304536324178,7.477481116636415,False,True,Extrapolated (Ranked)
-Trunks,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.044862830816315,1108824544.6836061,8.913274540660197,9.176451120972434,True,True,Extrapolated (Ranked)
-Gotenks,Majin Buu Saga,21,1,Base,Form,1.0,State Tier,9.204283330474862,1600601908.793122,9.072695040318743,9.33587162063098,True,True,Extrapolated (Ranked)
-Tien,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Goten,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.285990117962756,19319243.570624445,7.1544018278066375,7.4175784081188745,False,True,Extrapolated (Ranked)
-Goten,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,8.984960122298775,965962178.531222,8.853371832142656,9.116548412454893,True,True,Extrapolated (Ranked)
-Dabura,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,9.738407869349547,5475299363.725364,9.606819579193429,9.869996159505666,True,True,Extrapolated (Ranked)
-Krillin,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Goku,Babidi Saga,20,1,Base,Base,1.0,1x,8.124502489211691,133199467.67809218,7.992914199055573,8.25609077936781,False,True,Extrapolated (Ranked)
-Goku,Babidi Saga,20,2,Super Saiyan,Form,50.0,50x,9.82347249354771,6659973383.904608,9.691884203391592,9.955060783703829,False,True,Extrapolated (Ranked)
-Goku,Babidi Saga,20,3,Super Saiyan 2,Form,100.0,100x,10.124502489211691,13319946767.809217,9.992914199055573,10.25609077936781,True,True,Extrapolated (Ranked)
-Gohan,Babidi Saga,20,1,Base,Base,1.0,1x,7.707384724288474,50978226.70196338,7.575796434132355,7.838973014444592,False,True,Extrapolated (Ranked)
-Gohan,Babidi Saga,20,2,Super Saiyan,Form,50.0,50x,9.406354728624493,2548911335.0981684,9.274766438468374,9.537943018780611,False,True,Extrapolated (Ranked)
-Gohan,Babidi Saga,20,3,Super Saiyan 2,Form,100.0,100x,9.707384724288474,5097822670.196338,9.575796434132355,9.838973014444592,True,True,Extrapolated (Ranked)
-Shin,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,8.997105890913968,993358222.3188593,8.86551760075785,9.128694181070086,True,True,Extrapolated (Ranked)
-Piccolo,Babidi Saga,20,1,Super Namekian,Form,1.0,State Tier,9.279574455742003,1903594563.152252,9.147986165585884,9.411162745898121,True,False,Carry-Forward (Unobserved)
-Yakon,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,7.683636989489215,48265519.99594617,5.874297999842595,9.492975979135835,True,True,Extrapolated (Ranked)
-Mr. Satan,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,1.5066188565544043,32.10841418484474,1.3750305663982865,1.6382071467105221,True,True,Extrapolated (Ranked)
-Kibito,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,6.944253870766705,8795365.076064061,5.1349148811200855,8.753592860413324,True,True,Extrapolated (Ranked)
-Vegeta,Babidi Saga,20,1,Base (Pre-Majin),Base,1.0,1x Pre-Majin,8.06486253067633,116108103.3096852,7.933274240520211,8.196450820832448,False,True,Extrapolated (Ranked)
-Vegeta,Babidi Saga,20,2,Super Saiyan (Pre-Majin),Form,50.0,50x Pre-Majin,9.763832535012348,5805405165.48426,9.63224424485623,9.895420825168467,False,True,Extrapolated (Ranked)
-Vegeta,Babidi Saga,20,3,SSJ2 (Pre-Majin),Battle State,100.0,100x Pre-Majin,10.06486253067633,11610810330.968521,9.93327424052021,10.196450820832448,False,True,Extrapolated (Ranked)
-Vegeta,Babidi Saga,20,4,Majin SSJ2,Form,100.0,Majin 100x,10.12461559141811,13323416099.374798,9.993027301261991,10.256203881574228,True,True,Extrapolated (Ranked)
-Android 18,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Tien,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Pui Pui,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,5.751261874535483,563977.6252836625,3.9419228848888634,7.560600864182102,True,True,Extrapolated (Ranked)
-Yamcha,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.012426714596699,1029026.8685011836,5.880838424440581,6.144015004752816,True,True,Extrapolated (Ranked)
-Gohan,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,5.831857048688927,678980.1043981744,4.022518059042308,7.641196038335546,True,True,Extrapolated (Ranked)
-Piccolo,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.071023282054955,1177669.1053888055,4.261684292408336,7.880362271701574,True,True,Extrapolated (Ranked)
-Future Gohan,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,8.078173394366832,119721843.16840532,7.946585104210714,8.20976168452295,True,True,Extrapolated (Ranked)
-Vegeta,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.601877602679849,3998320.4911633623,6.4702893125237315,6.733465892835967,True,True,Extrapolated (Ranked)
-Future Trunks,Trunks Saga,13,1,Base,Base,1.0,1x,6.635818163044561,4323327.775350457,6.504229872888443,6.76740645320068,False,True,Extrapolated (Ranked)
-Future Trunks,Trunks Saga,13,2,Super Saiyan,Form,50.0,50x,8.33478816738058,216166388.76752284,8.203199877224462,8.466376457536699,True,True,Extrapolated (Ranked)
-Frieza,Trunks Saga,13,1,Mecha Frieza,Form,1.0,State Tier,8.184155061959148,152811156.29280606,8.05256677180303,8.315743352115266,True,True,Extrapolated (Ranked)
-Goku,Trunks Saga,13,1,Base,Base,1.0,1x,6.701838389219759,5033132.797024814,6.5702500990636405,6.8334266793758776,False,True,Extrapolated (Ranked)
-Goku,Trunks Saga,13,2,Super Saiyan,Form,50.0,50x,8.400808393555778,251656639.85124066,8.26922010339966,8.532396683711896,True,True,Extrapolated (Ranked)
-Tien,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.310750774480544,2045270.5948377075,6.179162484324427,6.442339064636662,True,True,Extrapolated (Ranked)
-King Cold,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,8.1336787251314,136043790.8872874,8.002090434975281,8.265267015287519,True,True,Extrapolated (Ranked)
-Krillin,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.357087811544398,2275557.4873139663,6.22549952138828,6.4886761017005155,True,True,Extrapolated (Ranked)
-Gohan,World Tournament Saga,19,1,Base,Base,1.0,1x,7.707551596095641,50997818.16282007,7.575963305939522,7.839139886251759,False,True,Extrapolated (Ranked)
-Gohan,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.40652160043166,2549890908.141003,9.274933310275541,9.538109890587778,False,True,Extrapolated (Ranked)
-Gohan,World Tournament Saga,19,3,Super Saiyan 2,Form,100.0,100x,9.707551596095641,5099781816.282007,9.575963305939522,9.83913988625176,True,True,Extrapolated (Ranked)
-Videl,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.7553219410847964,56.92747760054413,1.6237336509286786,1.8869102312409143,True,True,Extrapolated (Ranked)
-Shin,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,8.997349892853851,993916482.7741194,8.865761602697733,9.12893818300997,True,True,Extrapolated (Ranked)
-Piccolo,World Tournament Saga,19,1,Super Namekian,Form,1.0,State Tier,9.279574455742003,1903594563.152252,9.147986165585884,9.411162745898121,True,False,Carry-Forward (Unobserved)
-Krillin,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Mr. Satan,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.5066118310888619,32.10789477982731,1.375023540932744,1.6382001212449797,True,True,Extrapolated (Ranked)
-Spopovich,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.9805266637417693,95.61513966436755,1.8489383735856517,2.112114953897887,True,True,Extrapolated (Ranked)
-Vegeta,World Tournament Saga,19,1,Base,Base,1.0,1x,8.06486253067633,116108103.3096852,7.933274240520211,8.196450820832448,False,False,Carry-Forward (Unobserved)
-Vegeta,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.763832535012348,5805405165.48426,9.63224424485623,9.895420825168467,True,False,Carry-Forward (Unobserved)
-Android 18,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Trunks,World Tournament Saga,19,1,Base,Base,1.0,1x,7.398974293348138,25059609.164214883,7.267386003192019,7.530562583504256,False,True,Extrapolated (Ranked)
-Trunks,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.097944297684156,1252980458.210744,8.966356007528038,9.229532587840275,True,True,Extrapolated (Ranked)
-Goku,World Tournament Saga,19,1,Base,Base,1.0,1x,8.124502489211691,133199467.67809218,7.992914199055573,8.25609077936781,False,False,Carry-Forward (Unobserved)
-Goku,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.82347249354771,6659973383.904608,9.691884203391592,9.955060783703829,True,False,Carry-Forward (Unobserved)
-Tien,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Goten,World Tournament Saga,19,1,Base,Base,1.0,1x,7.304866116419005,20177442.409523085,7.173277826262886,7.436454406575123,False,True,Extrapolated (Ranked)
-Goten,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.003836120755023,1008872120.4761542,8.872247830598905,9.135424410911142,True,True,Extrapolated (Ranked)
-Semi-Perfect Cell,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,Extrapolated (No Canon #),9.138034217185691,1374150237.271319,9.006445927029572,9.26962250734181,True,True,Extrapolated (Ranked)
-Android 16,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.782698290317551,606314968.8268911,8.651110000161433,8.91428658047367,True,True,Extrapolated (Ranked)
-Android 18,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Goku,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.7112961793270465,5143943.376634733,6.579707889170928,6.842884469483165,False,False,Carry-Forward (Unobserved)
-Goku,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.410266183663065,257197168.8317366,8.278677893506947,8.541854473819184,True,False,Carry-Forward (Unobserved)
-Tien,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,True,Extrapolated (Ranked)
-Tien,Imperfect Cell Saga,15,2,Neo Tri-Beam,Signature Attack,90.0,90x Life-Force Burst,8.277616488353202,189503173.9842611,8.146028198197083,8.40920477850932,False,True,Extrapolated (Ranked)
-Imperfect Cell,Imperfect Cell Saga,15,1,Initial,Battle State,1.0,Debut,8.392742976770055,247026176.73008013,8.261154686613937,8.524331266926174,False,True,Extrapolated (Ranked)
-Imperfect Cell,Imperfect Cell Saga,15,2,Millions Absorbed,Form,2.5,Post-Absorb,8.792742976770056,620501701.5559763,8.661154686613937,8.924331266926174,True,True,Extrapolated (Ranked)
-Android 17,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.670074038418612,467814887.4587237,8.538485748262493,8.80166232857473,True,True,Extrapolated (Ranked)
-Krillin,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Gohan,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,6.52302358992531,3334445.242477771,6.391435299769192,6.654611880081427,True,False,Carry-Forward (Unobserved)
-Vegeta,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.7585696039765875,5735477.811548256,6.626981313820469,6.890157894132706,False,False,Carry-Forward (Unobserved)
-Vegeta,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.457539608312606,286773890.5774128,8.325951318156488,8.589127898468725,True,False,Carry-Forward (Unobserved)
-Piccolo,Imperfect Cell Saga,15,1,Pre-Kami,Battle State,1.0,Pre-Fusion,8.367071986094277,232847718.0337052,8.235483695938159,8.498660276250396,False,True,Extrapolated (Ranked)
-Piccolo,Imperfect Cell Saga,15,2,Fused with Kami,Form,2.0,Kami Fusion,8.667071986094278,464592276.9191523,8.53548369593816,8.798660276250397,True,True,Extrapolated (Ranked)
-Piccolo,Imperfect Cell Saga,15,3,Light Grenade,Signature Attack,2.7,1.35x Blast,8.797405754589285,627199573.8408563,8.665817464433166,8.928994044745403,False,True,Extrapolated (Ranked)
-Future Trunks,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.668244327598966,4658480.990092557,6.536656037442848,6.799832617755085,False,False,Carry-Forward (Unobserved)
-Future Trunks,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.367214331934985,232924049.50462782,8.235626041778866,8.498802622091103,True,False,Carry-Forward (Unobserved)
-Super Buu,Fusion Saga,22,1,Super Buu (Base),Form,1.0,1x Super Buu,11.402807263105126,252817576048.36407,11.271218972949008,11.534395553261245,False,True,Extrapolated (Ranked)
-Super Buu,Fusion Saga,22,2,Buutenks (Gotenks Absorbed),Form,2.17,Buu + Gotenks,11.738837585130803,548071961895.386,11.607249294974684,11.870425875286921,False,True,Extrapolated (Ranked)
-Super Buu,Fusion Saga,22,3,Buuhan (Gohan Absorbed),Form,3.36,Buu + Gohan,11.928837585130802,848862962943.5411,11.797249294974684,12.06042587528692,True,True,Extrapolated (Ranked)
-Vegito,Fusion Saga,22,1,Base,Base,1.0,1x Base,12.177794003739983,1505892615874.7637,12.046205713583864,12.309382293896102,False,True,Extrapolated (Ranked)
-Vegito,Fusion Saga,22,2,Super Vegito (SSJ),Form,50.0,50x Potara SSJ,13.876764008076002,75294630793738.17,13.745175717919883,14.00835229823212,True,True,Extrapolated (Ranked)
-Piccolo,Fusion Saga,22,1,Super Namekian,Form,1.0,State Tier,9.278167142909005,1897436029.3997164,9.146578852752887,9.409755433065124,True,True,Extrapolated (Ranked)
-Evil Buu,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,10.563493650258604,36601058914.4029,10.431905360102485,10.695081940414722,True,True,Extrapolated (Ranked)
-Innocent Buu,Fusion Saga,22,1,Good Buu (Base),Form,1.0,State Tier,10.24145726369238,17436417677.253166,10.109868973536262,10.373045553848499,True,True,Extrapolated (Ranked)
-Gohan,Fusion Saga,22,1,Base (Z-Sword),Base,1.0,1x Base,9.678167142909006,4766143816.906564,9.546578852752887,9.809755433065124,False,True,Extrapolated (Ranked)
-Gohan,Fusion Saga,22,2,Ultimate,Form,,Potential Unleashed,11.638837585130803,435349033994.236,11.507249294974685,11.770425875286922,True,True,Extrapolated (Ranked)
-Vegeta,Fusion Saga,22,1,Base,Base,1.0,1x,8.214473056728009,163860040.07118174,8.08288476657189,8.346061346884127,False,False,Carry-Forward (Unobserved)
-Vegeta,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.913443061064028,8193002003.559086,9.78185477090791,10.045031351220146,False,False,Carry-Forward (Unobserved)
-Vegeta,Fusion Saga,22,3,Super Saiyan 2,Form,100.0,100x,10.214473056728009,16386004007.118174,10.08288476657189,10.346061346884127,True,False,Carry-Forward (Unobserved)
-Goten,Fusion Saga,22,1,Base,Base,1.0,1x,7.336697921707023,21711904.581749387,7.205109631550904,7.468286211863141,False,True,Extrapolated (Ranked)
-Goten,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.035667926043041,1085595229.087469,8.904079635886923,9.16725621619916,True,True,Extrapolated (Ranked)
-Trunks,Fusion Saga,22,1,Base,Base,1.0,1x,7.355916300439844,22694274.335163753,7.224328010283726,7.487504590595963,False,True,Extrapolated (Ranked)
-Trunks,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.054886304775863,1134713716.7581875,8.923298014619744,9.186474594931981,True,True,Extrapolated (Ranked)
-Gotenks,Fusion Saga,22,1,Base,Base,1.0,1x,8.86669709703212,735693801.6191584,8.735108806876001,8.998285387188238,False,True,Extrapolated (Ranked)
-Gotenks,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,10.565667101368138,36784690080.95792,10.43407881121202,10.697255391524257,False,True,Extrapolated (Ranked)
-Gotenks,Fusion Saga,22,3,Super Saiyan 3,Form,400.0,400x,11.468757088360082,294277520647.66345,11.337168798203964,11.6003453785162,True,True,Extrapolated (Ranked)
-Goku,Fusion Saga,22,1,Base,Base,1.0,1x,8.216780962140648,164733134.49565047,8.08519267198453,8.348369252296767,False,False,Carry-Forward (Unobserved)
-Goku,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.915750966476667,8236656724.782523,9.784162676320548,10.047339256632785,False,False,Carry-Forward (Unobserved)
-Goku,Fusion Saga,22,3,Super Saiyan 2,Form,100.0,100x,10.216780962140648,16473313449.565048,10.08519267198453,10.348369252296767,False,False,Carry-Forward (Unobserved)
-Goku,Fusion Saga,22,4,Super Saiyan 3,Form,400.0,400x,10.81884095346861,65893253798.26021,10.687252663312492,10.950429243624729,True,False,Carry-Forward (Unobserved)
-Tien,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Krillin,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Yamcha,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.013863694233805,1032437.3186455191,5.882275404077688,6.145451984389923,True,True,Extrapolated (Ranked)
-Vegeta,Androids Saga,14,1,Base,Base,1.0,1x,6.7585696039765875,5735477.811548256,6.626981313820469,6.890157894132706,False,True,Extrapolated (Ranked)
-Vegeta,Androids Saga,14,2,Super Saiyan,Form,50.0,50x,8.457539608312606,286773890.5774128,8.325951318156488,8.589127898468725,True,True,Extrapolated (Ranked)
-Vegeta,Androids Saga,14,3,Big Bang Attack,Signature Attack,67.5,1.35x Blast,8.587873376807613,387144752.27950764,8.456285086651494,8.719461666963731,False,True,Extrapolated (Ranked)
-Tien,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.319077456677174,2084862.6864312727,6.187489166521057,6.450665746833292,True,True,Extrapolated (Ranked)
-Dr. Gero,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.164390827763704,146012765.88023403,8.032802537607585,8.295979117919822,True,True,Extrapolated (Ranked)
-Piccolo,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.214999186464492,164058669.9992673,8.083410896308374,8.346587476620611,True,True,Extrapolated (Ranked)
-Android 17,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.680009784505263,478640875.8154242,8.548421494349144,8.811598074661381,True,True,Extrapolated (Ranked)
-Krillin,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,True,Extrapolated (Ranked)
-Goku,Androids Saga,14,1,Base,Base,1.0,1x,6.7112961793270465,5143943.376634733,6.579707889170928,6.842884469483165,False,True,Extrapolated (Ranked)
-Goku,Androids Saga,14,2,SSJ (Heart Virus),Battle State,32.0,Sick (~64%),8.220266183663066,166060439.75195122,8.088677893506947,8.351854473819184,False,True,Extrapolated (Ranked)
-Goku,Androids Saga,14,3,Super Saiyan,Form,50.0,50x,8.410266183663065,257197168.8317366,8.278677893506947,8.541854473819184,True,True,Extrapolated (Ranked)
-Future Trunks,Androids Saga,14,1,Base,Base,1.0,1x,6.668244327598966,4658480.990092557,6.536656037442848,6.799832617755085,False,True,Extrapolated (Ranked)
-Future Trunks,Androids Saga,14,2,Super Saiyan,Form,50.0,50x,8.367214331934985,232924049.50462782,8.235626041778866,8.498802622091103,True,True,Extrapolated (Ranked)
-Android 19,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.127058211273182,133985626.49142002,7.9954699211170634,8.2586465014293,True,True,Extrapolated (Ranked)
-Gohan,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.52302358992531,3334445.242477771,6.391435299769192,6.654611880081427,True,True,Extrapolated (Ranked)
-Android 18,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,True,Extrapolated (Ranked)
-Gohan,Cell Games Saga,17,1,Base,Base,1.0,1x,7.809124345832267,64435372.84425918,7.677536055676148,7.940712635988385,False,True,Extrapolated (Ranked)
-Gohan,Cell Games Saga,17,2,Full Power SSJ,Form,50.0,50x FP,9.508094350168285,3221768642.212959,9.376506060012167,9.639682640324404,False,True,Extrapolated (Ranked)
-Gohan,Cell Games Saga,17,3,Injured SSJ2 (One-Arm),Battle State,81.0,One-Arm (~81%),9.717124345832266,5213439593.032014,9.585536055676148,9.848712635988385,False,True,Extrapolated (Ranked)
-Gohan,Cell Games Saga,17,4,SSJ2 (Healthy Peak),Form,100.0,100x Peak,9.809124345832267,6443537284.425919,9.677536055676148,9.940712635988385,True,True,Extrapolated (Ranked)
-Gohan,Cell Games Saga,17,5,Father-Son Kamehameha,Signature Attack,150.0,1.5x Finisher,9.985215604887948,9665305926.63888,9.85362731473183,10.116803895044066,False,True,Extrapolated (Ranked)
-Future Trunks,Cell Games Saga,17,1,Base,Base,1.0,1x,7.621695432431453,41849997.11895037,7.490107142275335,7.753283722587572,False,True,Extrapolated (Ranked)
-Future Trunks,Cell Games Saga,17,2,Super Saiyan,Form,50.0,50x,9.320665436767472,2092499855.947518,9.189077146611353,9.45225372692359,True,True,Extrapolated (Ranked)
-Vegeta,Cell Games Saga,17,1,Base,Base,1.0,1x,7.643185462716389,43972935.8993956,7.51159717256027,7.774773752872507,False,True,Extrapolated (Ranked)
-Vegeta,Cell Games Saga,17,2,Super Saiyan,Form,50.0,50x,9.342155467052407,2198646794.9697795,9.210567176896289,9.473743757208526,True,True,Extrapolated (Ranked)
-Piccolo,Cell Games Saga,17,1,Post-Time Chamber,Form,1.0,State Tier,9.279574455742003,1903594563.152252,9.147986165585884,9.411162745898121,True,True,Extrapolated (Ranked)
-Android 18,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Perfect Cell,Cell Games Saga,17,1,Perfect (Suppressed vs. Goku),Battle State,0.72,Suppressed (vs Goku),9.550111756325936,3549047045.61631,9.418523466169818,9.681700046482055,False,True,Extrapolated (Ranked)
-Perfect Cell,Cell Games Saga,17,2,"Perfect (Full Power, Pre-Zenkai)",Form,0.9,Full Power (Pre-Zenkai),9.647111756325936,4437228117.449307,9.515523466169817,9.778700046482054,False,True,Extrapolated (Ranked)
-Perfect Cell,Cell Games Saga,17,3,Super Perfect (Post-Self-Destruct Zenkai),Form,1.0,Post-Self-Destruct Zenkai,9.695111756325936,4955777006.397659,9.563523466169817,9.826700046482054,True,True,Extrapolated (Ranked)
-Mr. Satan,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,1.506619921944434,32.10849295173616,1.3750316317883162,1.638208212100552,True,True,Extrapolated (Ranked)
-Android 17,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.670074038418612,467814887.4587237,8.538485748262493,8.80166232857473,True,False,Carry-Forward (Unobserved)
-Yamcha,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.013863694233805,1032437.3186455191,5.882275404077688,6.145451984389923,True,False,Carry-Forward (Unobserved)
-Android 16,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.7818442522717,605123824.8799334,8.650255962115581,8.913432542427818,True,True,Extrapolated (Ranked)
-Tien,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Goku,Cell Games Saga,17,1,Base,Base,1.0,1x,7.7524545939249325,56552862.72158201,7.620866303768814,7.884042884081051,False,True,Extrapolated (Ranked)
-Goku,Cell Games Saga,17,2,SSJ (Weakened vs Cell Jr.),Battle State,28.0,Drained (~56%),9.201424598260951,1590100588.3081157,9.069836308104833,9.33301288841707,False,True,Extrapolated (Ranked)
-Goku,Cell Games Saga,17,3,Full Power SSJ,Form,50.0,50x FP,9.451424598260951,2827643136.0791,9.319836308104833,9.58301288841707,True,True,Extrapolated (Ranked)
-Goku,Cell Games Saga,17,4,Instant Kamehameha,Signature Attack,65.0,1.3x Blast,9.565367950567788,3675936076.902832,9.43377966041167,9.696956240723907,False,True,Extrapolated (Ranked)
-Cell Jr.,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,9.425463896300563,2663568660.1988807,9.293875606144445,9.557052186456682,True,True,Extrapolated (Ranked)
-Krillin,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Goku,Kid Buu Saga,23,1,Base,Base,1.0,1x,8.398715802121004,250446981.71737072,8.267127511964885,8.530304092277122,False,True,Extrapolated (Ranked)
-Goku,Kid Buu Saga,23,2,Super Saiyan,Form,50.0,50x,10.097685806457022,12522349085.868534,9.966097516300904,10.22927409661314,False,True,Extrapolated (Ranked)
-Goku,Kid Buu Saga,23,3,Super Saiyan 2,Form,100.0,100x,10.398715802121004,25044698171.737072,10.267127511964885,10.530304092277122,False,True,Extrapolated (Ranked)
-Goku,Kid Buu Saga,23,4,Super Saiyan 3,Form,400.0,400x,11.000775793448966,100178792686.94832,10.869187503292848,11.132364083605085,True,True,Extrapolated (Ranked)
-Goku,Kid Buu Saga,23,5,Super Spirit Bomb,Signature Attack,,Universe Genki,11.297023147426398,198163264186.80582,11.165434857270279,11.428611437582516,False,True,Extrapolated (Ranked)
-Kid Buu,Kid Buu Saga,23,1,Base / Signature Form,Base,1.0,State Tier,11.077023147426397,119405174443.54514,10.945434857270278,11.208611437582515,True,True,Extrapolated (Ranked)
-Mr. Satan,Kid Buu Saga,23,1,Base / Signature Form,Base,1.0,State Tier,1.5066232699014592,32.10874047564764,1.3750349797453414,1.638211560057577,True,True,Extrapolated (Ranked)
-Innocent Buu,Kid Buu Saga,23,1,Good Buu (Base),Form,1.0,State Tier,10.25237677473965,17880381251.83279,10.120788484583532,10.383965064895769,True,True,Extrapolated (Ranked)
-Vegeta,Kid Buu Saga,23,1,Base,Base,1.0,1x,8.20709650986309,161100359.6121725,8.075508219706972,8.338684800019209,False,True,Extrapolated (Ranked)
-Vegeta,Kid Buu Saga,23,2,Super Saiyan,Form,50.0,50x,9.906066514199109,8055017980.6086235,9.77447822404299,10.037654804355228,False,True,Extrapolated (Ranked)
-Vegeta,Kid Buu Saga,23,3,Super Saiyan 2,Form,100.0,100x,10.20709650986309,16110035961.21725,10.075508219706972,10.338684800019209,True,True,Extrapolated (Ranked)
-Krillin,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,6.3632472445338975,2308060.7974191047,6.23165895437778,6.494835534690015,True,False,Carry-Forward (Unobserved)
-Goku,Perfect Cell Saga,16,1,Base,Base,1.0,1x,6.7112961793270465,5143943.376634733,6.579707889170928,6.842884469483165,False,False,Carry-Forward (Unobserved)
-Goku,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,8.410266183663065,257197168.8317366,8.278677893506947,8.541854473819184,True,False,Carry-Forward (Unobserved)
-Future Trunks,Perfect Cell Saga,16,1,Base,Base,1.0,1x,7.338238936983659,21789082.185444172,7.206650646827541,7.469827227139778,False,True,Extrapolated (Ranked)
-Future Trunks,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,9.037208941319678,1089454109.2722085,8.90562065116356,9.168797231475796,False,True,Extrapolated (Ranked)
-Future Trunks,Perfect Cell Saga,16,3,Super Saiyan (Grade 2),Form,90.0,90x,9.292481446422984,1961017396.689977,9.160893156266866,9.424069736579103,False,True,Extrapolated (Ranked)
-Future Trunks,Perfect Cell Saga,16,4,Super Saiyan (Grade 3),Form,110.0,110x,9.379631622141885,2396799040.3988605,9.248043331985766,9.511219912298003,True,True,Extrapolated (Ranked)
-Gohan,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,6.52302358992531,3334445.242477771,6.391435299769192,6.654611880081427,True,False,Carry-Forward (Unobserved)
-Android 16,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,8.782698290317551,606314968.8268911,8.651110000161433,8.91428658047367,True,False,Carry-Forward (Unobserved)
-Piccolo,Perfect Cell Saga,16,1,Fused with Kami,Form,1.0,State Tier,8.667071986094278,464592276.9191523,8.53548369593816,8.798660276250397,True,False,Carry-Forward (Unobserved)
-Perfect Cell,Perfect Cell Saga,16,1,Perfect Form,Form,1.0,State Tier,9.601951129632461,3998997472.384659,9.470362839476342,9.73353941978858,True,True,Extrapolated (Ranked)
-Vegeta,Perfect Cell Saga,16,1,Base,Base,1.0,1x,7.395966503539695,24886653.6397741,7.264378213383576,7.527554793695813,False,True,Extrapolated (Ranked)
-Vegeta,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,9.094936507875714,1244332681.988705,8.963348217719595,9.226524798031832,False,True,Extrapolated (Ranked)
-Vegeta,Perfect Cell Saga,16,3,SSJ Grade 2,Form,90.0,90x,9.35020901297902,2239798827.579671,9.218620722822902,9.481797303135139,True,True,Extrapolated (Ranked)
-Vegeta,Perfect Cell Saga,16,4,Final Flash,Signature Attack,190.0,2.1x Beam,9.67242830771294,4703577537.917312,9.540840017556821,9.804016597869058,False,True,Extrapolated (Ranked)
-Android 18,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,8.644458739495237,441020461.6190222,8.512870449339118,8.776047029651355,True,False,Carry-Forward (Unobserved)
-Tien,Perfect Cell Saga,16,1,Base,Base,1.0,1x,6.323373978913876,2105590.822047344,6.191785688757759,6.454962269069994,True,False,Carry-Forward (Unobserved)
-Tien,Perfect Cell Saga,16,2,Neo Tri-Beam,Signature Attack,90.0,90x Life-Force Burst,8.277616488353202,189503173.9842611,8.146028198197083,8.40920477850932,False,False,Carry-Forward (Unobserved)
+Goku,Kid Buu Saga,23,1,Base,Base,1.0,1x,8.21704459788454,164833165.07110128,8.085456307728421,8.348632888040658,False,True,Extrapolated (Ranked)
+Goku,Kid Buu Saga,23,2,Super Saiyan,Form,50.0,50x,9.916014602220558,8241658253.555063,9.78442631206444,10.047602892376677,False,True,Extrapolated (Ranked)
+Goku,Kid Buu Saga,23,3,Super Saiyan 2,Form,100.0,100x,10.21704459788454,16483316507.110128,10.085456307728421,10.348632888040658,False,True,Extrapolated (Ranked)
+Goku,Kid Buu Saga,23,4,Super Saiyan 3,Form,400.0,400x,10.819104589212502,65933266028.44053,10.687516299056384,10.95069287936862,True,True,Extrapolated (Ranked)
+Goku,Kid Buu Saga,23,5,Super Spirit Bomb,Signature Attack,,Universe Genki,11.1044400462043,127186215902.76103,10.97285175604818,11.236028336360418,False,True,Extrapolated (Ranked)
+Innocent Buu,Kid Buu Saga,23,1,Good Buu (Base),Form,1.0,State Tier,10.128075150383673,13429973334.967146,9.996486860227554,10.259663440539791,True,True,Extrapolated (Ranked)
+Vegeta,Kid Buu Saga,23,1,Base,Base,1.0,1x,8.082830141443457,121012474.45186725,7.951241851287339,8.214418431599576,False,True,Extrapolated (Ranked)
+Vegeta,Kid Buu Saga,23,2,Super Saiyan,Form,50.0,50x,9.781800145779476,6050623722.593362,9.650211855623358,9.913388435935595,False,True,Extrapolated (Ranked)
+Vegeta,Kid Buu Saga,23,3,Super Saiyan 2,Form,100.0,100x,10.082830141443457,12101247445.186726,9.951241851287339,10.214418431599576,True,True,Extrapolated (Ranked)
+Mr. Satan,Kid Buu Saga,23,1,Base / Signature Form,Base,1.0,State Tier,1.5066138238126296,32.10804210454479,1.3750255336565118,1.6382021139687475,True,True,Extrapolated (Ranked)
+Kid Buu,Kid Buu Saga,23,1,Base / Signature Form,Base,1.0,State Tier,10.884440046204299,76637273608.73148,10.75285175604818,11.016028336360417,True,True,Extrapolated (Ranked)
+Android 18,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Trunks,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.467830327731088,29365021.809501797,7.336242037574969,7.599418617887206,False,True,Extrapolated (Ranked)
+Trunks,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.166800332067107,1468251090.4750896,9.035212041910988,9.298388622223225,True,True,Extrapolated (Ranked)
+Goten,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.4025547973432175,25267064.98590922,7.270966507187099,7.534143087499336,False,True,Extrapolated (Ranked)
+Goten,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.101524801679236,1263353249.295461,8.969936511523118,9.233113091835355,True,True,Extrapolated (Ranked)
+Gohan,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,7.741841138285123,55187553.03603667,7.610252848129004,7.873429428441241,False,True,Extrapolated (Ranked)
+Gohan,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.440811142621142,2759377651.801833,9.309222852465023,9.57239943277726,True,True,Extrapolated (Ranked)
+Videl,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,1.754344604322131,56.79951198556007,1.622756314166013,1.8859328944782487,True,True,Extrapolated (Ranked)
+Piccolo,Great Saiyaman Saga,18,1,Super Namekian,Form,1.0,State Tier,9.238496086202076,1731793424.0124502,9.106907796045958,9.370084376358195,True,False,Carry-Forward (Unobserved)
+Chi-Chi,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,2.1180878293515177,131.24652980180704,1.9864995391954001,2.2496761195076354,True,True,Extrapolated (Ranked)
+Goku,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,8.075577861239555,119008467.09494032,7.943989571083437,8.207166151395674,False,False,Carry-Forward (Unobserved)
+Goku,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.774547865575574,5950423354.747015,9.642959575419455,9.906136155731692,True,False,Carry-Forward (Unobserved)
+Vegeta,Great Saiyaman Saga,18,1,Base,Base,1.0,1x,8.042337706275264,110239619.6796812,7.910749416119145,8.173925996431382,False,True,Extrapolated (Ranked)
+Vegeta,Great Saiyaman Saga,18,2,Super Saiyan,Form,50.0,50x,9.741307710611283,5511980983.984059,9.609719420455164,9.872896000767401,True,True,Extrapolated (Ranked)
+Tien,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Krillin,Great Saiyaman Saga,18,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Android 18,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Future Trunks,Perfect Cell Saga,16,1,Base,Base,1.0,1x,7.335259241737823,21640098.9238022,7.203670951581705,7.466847531893942,False,True,Extrapolated (Ranked)
+Future Trunks,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,9.034229246073842,1082004946.1901097,8.902640955917724,9.16581753622996,False,True,Extrapolated (Ranked)
+Future Trunks,Perfect Cell Saga,16,3,Super Saiyan (Grade 2),Form,90.0,90x,9.289501751177148,1947608903.1421995,9.15791346102103,9.421090041333267,False,True,Extrapolated (Ranked)
+Future Trunks,Perfect Cell Saga,16,4,Super Saiyan (Grade 3),Form,110.0,110x,9.376651926896049,2380410881.6182437,9.24506363673993,9.508240217052167,True,True,Extrapolated (Ranked)
+Gohan,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,6.523651864372052,3339272.5264779967,6.392063574215935,6.65524015452817,True,False,Carry-Forward (Unobserved)
+Android 16,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,8.765542176718819,582830373.9018648,8.6339538865627,8.897130466874938,True,False,Carry-Forward (Unobserved)
+Piccolo,Perfect Cell Saga,16,1,Fused with Kami,Form,1.0,State Tier,8.657217604738287,454169122.64424634,8.525629314582169,8.788805894894406,True,False,Carry-Forward (Unobserved)
+Goku,Perfect Cell Saga,16,1,Base,Base,1.0,1x,6.708017602632518,5105256.91958388,6.5764293124763995,6.8396058927886365,False,False,Carry-Forward (Unobserved)
+Goku,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,8.406987606968537,255262845.979194,8.275399316812418,8.538575897124655,True,False,Carry-Forward (Unobserved)
+Perfect Cell,Perfect Cell Saga,16,1,Perfect Form,Form,1.0,State Tier,9.65481860780633,4516672566.757727,9.523230317650212,9.786406897962449,True,True,Extrapolated (Ranked)
+Vegeta,Perfect Cell Saga,16,1,Base,Base,1.0,1x,7.392987391971408,24716523.89288993,7.2613991018152895,7.5245756821275265,False,True,Extrapolated (Ranked)
+Vegeta,Perfect Cell Saga,16,2,Super Saiyan,Form,50.0,50x,9.091957396307427,1235826194.6444964,8.960369106151308,9.223545686463545,False,True,Extrapolated (Ranked)
+Vegeta,Perfect Cell Saga,16,3,SSJ Grade 2,Form,90.0,90x,9.347229901410733,2224487150.3600955,9.215641611254615,9.478818191566852,True,True,Extrapolated (Ranked)
+Vegeta,Perfect Cell Saga,16,4,Final Flash,Signature Attack,190.0,2.1x Beam,9.669449196144653,4671423015.756204,9.537860905988534,9.801037486300771,False,True,Extrapolated (Ranked)
+Tien,Perfect Cell Saga,16,1,Base,Base,1.0,1x,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Tien,Perfect Cell Saga,16,2,Neo Tri-Beam,Signature Attack,90.0,90x Life-Force Burst,8.27831251784358,189807127.9955056,8.14672422768746,8.409900807999698,False,False,Carry-Forward (Unobserved)
+Krillin,Perfect Cell Saga,16,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Android 18,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Trunks,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.470527372693194,29547951.173050527,7.338939082537076,7.602115662849313,False,True,Extrapolated (Ranked)
+Trunks,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.169497377029213,1477397558.6525261,9.037909086873094,9.301085667185331,True,True,Extrapolated (Ranked)
+Goten,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.428320934721555,26811489.07018025,7.296732644565436,7.559909224877673,False,True,Extrapolated (Ranked)
+Goten,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.127290939057573,1340574453.5090122,8.995702648901455,9.258879229213692,True,True,Extrapolated (Ranked)
+Gohan,Majin Buu Saga,21,1,Base,Base,1.0,1x,7.710999551740366,51404312.10094863,7.579411261584248,7.842587841896485,False,True,Extrapolated (Ranked)
+Gohan,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.409969556076385,2570215605.0474315,9.278381265920267,9.541557846232504,False,True,Extrapolated (Ranked)
+Gohan,Majin Buu Saga,21,3,Super Saiyan 2,Form,100.0,100x,9.710999551740366,5140431210.094863,9.579411261584248,9.842587841896485,True,True,Extrapolated (Ranked)
+Piccolo,Majin Buu Saga,21,1,Super Namekian,Form,1.0,State Tier,9.242164227403144,1746482456.1640432,9.110575937247026,9.373752517559263,True,True,Extrapolated (Ranked)
+Goku,Majin Buu Saga,21,1,Base,Base,1.0,1x,8.092084812238546,123618882.1969905,7.960496522082428,8.223673102394665,False,True,Extrapolated (Ranked)
+Goku,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.791054816574565,6180944109.8495245,9.659466526418447,9.922643106730684,False,True,Extrapolated (Ranked)
+Goku,Majin Buu Saga,21,3,Super Saiyan 2,Form,100.0,100x,10.092084812238546,12361888219.69905,9.960496522082428,10.223673102394665,False,True,Extrapolated (Ranked)
+Goku,Majin Buu Saga,21,4,Super Saiyan 3,Form,400.0,400x,10.694144803566509,49447552878.79622,10.56255651341039,10.825733093722627,True,True,Extrapolated (Ranked)
+Innocent Buu,Majin Buu Saga,21,1,Fat Buu (Base),Form,1.0,State Tier,10.586345606320387,38578523879.212814,10.454757316164269,10.717933896476506,True,True,Extrapolated (Ranked)
+Vegeta,Majin Buu Saga,21,1,Base,Base,1.0,1x,8.090204525708112,123084828.73855194,7.958616235551993,8.22179281586423,False,True,Extrapolated (Ranked)
+Vegeta,Majin Buu Saga,21,2,Super Saiyan,Form,50.0,50x,9.78917453004413,6154241436.927596,9.657586239888012,9.920762820200249,False,True,Extrapolated (Ranked)
+Vegeta,Majin Buu Saga,21,3,Majin SSJ2,Form,100.0,Majin 100x,10.090204525708112,12308482873.855194,9.958616235551993,10.22179281586423,True,True,Extrapolated (Ranked)
+Vegeta,Majin Buu Saga,21,4,Final Atonement,Signature Attack,175.0,1.75x Explosion,10.333242574394406,21539845029.24659,10.201654284238288,10.464830864550525,False,True,Extrapolated (Ranked)
+Gotenks,Majin Buu Saga,21,1,Base,Form,1.0,State Tier,8.622939207190536,419700229.98181397,8.491350917034417,8.754527497346654,True,True,Extrapolated (Ranked)
+Tien,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Shin,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,8.996983732578938,993078849.8493842,8.86539544242282,9.128572022735057,True,True,Extrapolated (Ranked)
+Dabura,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,9.742056623210372,5521494236.97412,9.610468333054254,9.87364491336649,True,True,Extrapolated (Ranked)
+Krillin,Majin Buu Saga,21,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Android 18,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Imperfect Cell,Imperfect Cell Saga,15,1,Initial,Battle State,1.0,Debut,8.37977651592267,239759881.84928334,8.248188225766551,8.511364806078788,False,True,Extrapolated (Ranked)
+Imperfect Cell,Imperfect Cell Saga,15,2,Millions Absorbed,Form,2.5,Post-Absorb,8.77977651592267,602249594.0375553,8.648188225766551,8.911364806078788,True,True,Extrapolated (Ranked)
+Krillin,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Future Trunks,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.665582814765443,4630019.442956244,6.533994524609325,6.797171104921562,False,False,Carry-Forward (Unobserved)
+Future Trunks,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.364552819101462,231500972.14781216,8.232964528945343,8.49614110925758,True,False,Carry-Forward (Unobserved)
+Gohan,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,6.523651864372052,3339272.5264779967,6.392063574215935,6.65524015452817,True,False,Carry-Forward (Unobserved)
+Tien,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,True,Extrapolated (Ranked)
+Tien,Imperfect Cell Saga,15,2,Neo Tri-Beam,Signature Attack,90.0,90x Life-Force Burst,8.27831251784358,189807127.9955056,8.14672422768746,8.409900807999698,False,True,Extrapolated (Ranked)
+Semi-Perfect Cell,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,Extrapolated (No Canon #),9.125556479228377,1335231222.72804,8.993968189072259,9.257144769384496,True,True,Extrapolated (Ranked)
+Android 17,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.660629232009281,457750926.5117235,8.529040941853163,8.7922175221654,True,True,Extrapolated (Ranked)
+Piccolo,Imperfect Cell Saga,15,1,Pre-Kami,Battle State,1.0,Pre-Fusion,8.357217604738286,227623766.1769948,8.225629314582168,8.488805894894405,False,True,Extrapolated (Ranked)
+Piccolo,Imperfect Cell Saga,15,2,Fused with Kami,Form,2.0,Kami Fusion,8.657217604738287,454169122.64424634,8.525629314582169,8.788805894894406,True,True,Extrapolated (Ranked)
+Piccolo,Imperfect Cell Saga,15,3,Light Grenade,Signature Attack,2.7,1.35x Blast,8.787551373233294,613128315.5697331,8.655963083077175,8.919139663389412,False,True,Extrapolated (Ranked)
+Vegeta,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.751011288802918,5636523.068919359,6.619422998646799,6.882599578959036,False,False,Carry-Forward (Unobserved)
+Vegeta,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.449981293138936,281826153.4459679,8.318393002982818,8.581569583295055,True,False,Carry-Forward (Unobserved)
+Goku,Imperfect Cell Saga,15,1,Base,Base,1.0,1x,6.708017602632518,5105256.91958388,6.5764293124763995,6.8396058927886365,False,False,Carry-Forward (Unobserved)
+Goku,Imperfect Cell Saga,15,2,Super Saiyan,Form,50.0,50x,8.406987606968537,255262845.979194,8.275399316812418,8.538575897124655,True,False,Carry-Forward (Unobserved)
+Android 16,Imperfect Cell Saga,15,1,Base / Signature Form,Base,1.0,State Tier,8.765542176718819,582830373.9018648,8.6339538865627,8.897130466874938,True,True,Extrapolated (Ranked)
+Evil Buu,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,10.439045919863666,27481847153.85158,10.307457629707548,10.570634210019785,True,True,Extrapolated (Ranked)
+Goku,Fusion Saga,22,1,Base,Base,1.0,1x,8.092084812238546,123618882.1969905,7.960496522082428,8.223673102394665,False,False,Carry-Forward (Unobserved)
+Goku,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.791054816574565,6180944109.8495245,9.659466526418447,9.922643106730684,False,False,Carry-Forward (Unobserved)
+Goku,Fusion Saga,22,3,Super Saiyan 2,Form,100.0,100x,10.092084812238546,12361888219.69905,9.960496522082428,10.223673102394665,False,False,Carry-Forward (Unobserved)
+Goku,Fusion Saga,22,4,Super Saiyan 3,Form,400.0,400x,10.694144803566509,49447552878.79622,10.56255651341039,10.825733093722627,True,False,Carry-Forward (Unobserved)
+Innocent Buu,Fusion Saga,22,1,Good Buu (Base),Form,1.0,State Tier,10.117111879852231,13095192285.702396,9.985523589696113,10.24870017000835,True,True,Extrapolated (Ranked)
+Piccolo,Fusion Saga,22,1,Super Namekian,Form,1.0,State Tier,9.24565044397645,1760558433.3283525,9.114062153820331,9.377238734132568,True,True,Extrapolated (Ranked)
+Vegeta,Fusion Saga,22,1,Base,Base,1.0,1x,8.090204525708112,123084828.73855194,7.958616235551993,8.22179281586423,False,False,Carry-Forward (Unobserved)
+Vegeta,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.78917453004413,6154241436.927596,9.657586239888012,9.920762820200249,False,False,Carry-Forward (Unobserved)
+Vegeta,Fusion Saga,22,3,Super Saiyan 2,Form,100.0,100x,10.090204525708112,12308482873.855194,9.958616235551993,10.22179281586423,True,False,Carry-Forward (Unobserved)
+Trunks,Fusion Saga,22,1,Base,Base,1.0,1x,7.475515715448516,29889298.028870426,7.343927425292398,7.607104005604635,False,True,Extrapolated (Ranked)
+Trunks,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.174485719784535,1494464901.443521,9.042897429628416,9.306074009940653,True,True,Extrapolated (Ranked)
+Vegito,Fusion Saga,22,1,Base,Base,1.0,1x Base,11.96377280957813,919968187237.6285,11.832184519422011,12.095361099734248,False,True,Extrapolated (Ranked)
+Vegito,Fusion Saga,22,2,Super Vegito (SSJ),Form,50.0,50x Potara SSJ,13.662742813914148,45998409361881.42,13.53115452375803,13.794331104070267,True,True,Extrapolated (Ranked)
+Krillin,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Gotenks,Fusion Saga,22,1,Base,Base,1.0,1x,8.637522401089251,434032650.6512602,8.505934110933133,8.76911069124537,False,True,Extrapolated (Ranked)
+Gotenks,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,10.33649240542527,21701632532.563007,10.204904115269152,10.468080695581389,False,True,Extrapolated (Ranked)
+Gotenks,Fusion Saga,22,3,Super Saiyan 3,Form,400.0,400x,11.239582392417214,173613060260.50412,11.107994102261095,11.371170682573332,True,True,Extrapolated (Ranked)
+Gohan,Fusion Saga,22,1,Base (Z-Sword),Base,1.0,1x Base,9.64565044397645,4422322840.557256,9.514062153820332,9.777238734132569,False,True,Extrapolated (Ranked)
+Gohan,Fusion Saga,22,2,Ultimate,Form,,Potential Unleashed,11.424789762034353,265943733897.2969,11.293201471878234,11.556378052190471,True,True,Extrapolated (Ranked)
+Tien,Fusion Saga,22,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Goten,Fusion Saga,22,1,Base,Base,1.0,1x,7.451703063349253,28294567.727211807,7.320114773193135,7.583291353505372,False,True,Extrapolated (Ranked)
+Goten,Fusion Saga,22,2,Super Saiyan,Form,50.0,50x,9.150673067685272,1414728386.3605902,9.019084777529153,9.28226135784139,True,True,Extrapolated (Ranked)
+Super Buu,Fusion Saga,22,1,Super Buu (Base),Form,1.0,1x Super Buu,11.197531960893196,157591199405.77002,11.065943670737077,11.329120251049314,False,True,Extrapolated (Ranked)
+Super Buu,Fusion Saga,22,2,Buutenks (Gotenks Absorbed),Form,2.12,Buu + Gotenks,11.524789762034352,334803324710.73267,11.393201471878234,11.65637805219047,False,True,Extrapolated (Ranked)
+Super Buu,Fusion Saga,22,3,Buuhan (Gohan Absorbed),Form,3.29,Buu + Gohan,11.714789762034352,518548953379.13403,11.583201471878233,11.84637805219047,True,True,Extrapolated (Ranked)
+Android 18,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Gohan,Babidi Saga,20,1,Base,Base,1.0,1x,7.71112219391037,51418830.421773836,7.5795339037542515,7.8427104840664885,False,True,Extrapolated (Ranked)
+Gohan,Babidi Saga,20,2,Super Saiyan,Form,50.0,50x,9.410092198246389,2570941521.088691,9.27850390809027,9.541680488402507,False,True,Extrapolated (Ranked)
+Gohan,Babidi Saga,20,3,Super Saiyan 2,Form,100.0,100x,9.71112219391037,5141883042.177383,9.579533903754252,9.842710484066489,True,True,Extrapolated (Ranked)
+Piccolo,Babidi Saga,20,1,Super Namekian,Form,1.0,State Tier,9.238496086202076,1731793424.0124502,9.106907796045958,9.370084376358195,True,False,Carry-Forward (Unobserved)
+Yakon,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,7.676959239772655,47529061.59753493,5.867620250126036,9.486298229419274,True,True,Extrapolated (Ranked)
+Goku,Babidi Saga,20,1,Base,Base,1.0,1x,8.075577861239555,119008467.09494032,7.943989571083437,8.207166151395674,False,True,Extrapolated (Ranked)
+Goku,Babidi Saga,20,2,Super Saiyan,Form,50.0,50x,9.774547865575574,5950423354.747015,9.642959575419455,9.906136155731692,False,True,Extrapolated (Ranked)
+Goku,Babidi Saga,20,3,Super Saiyan 2,Form,100.0,100x,10.075577861239555,11900846709.494032,9.943989571083437,10.207166151395674,True,True,Extrapolated (Ranked)
+Kibito,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,7.045668285898168,11108829.108525492,5.236329296251549,8.855007275544788,True,True,Extrapolated (Ranked)
+Vegeta,Babidi Saga,20,1,Base (Pre-Majin),Base,1.0,1x Pre-Majin,8.042337706275264,110239619.6796812,7.910749416119145,8.173925996431382,False,True,Extrapolated (Ranked)
+Vegeta,Babidi Saga,20,2,Super Saiyan (Pre-Majin),Form,50.0,50x Pre-Majin,9.741307710611283,5511980983.984059,9.609719420455164,9.872896000767401,False,True,Extrapolated (Ranked)
+Vegeta,Babidi Saga,20,3,SSJ2 (Pre-Majin),Battle State,100.0,100x Pre-Majin,10.042337706275264,11023961967.96812,9.910749416119145,10.173925996431382,False,True,Extrapolated (Ranked)
+Vegeta,Babidi Saga,20,4,Majin SSJ2,Form,100.0,Majin 100x,10.075439560149078,11897057487.881866,9.94385126999296,10.207027850305197,True,True,Extrapolated (Ranked)
+Mr. Satan,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,1.506609353482364,32.10771160802766,1.375021063326246,1.6381976436384817,True,True,Extrapolated (Ranked)
+Pui Pui,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,5.744464890255011,555219.7295791613,3.9351259006083916,7.55380387990163,True,True,Extrapolated (Ranked)
+Tien,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Shin,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,8.99706642561161,993267957.7563547,8.865478135455492,9.128654715767729,True,True,Extrapolated (Ranked)
+Dabura,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,9.742161794199093,5522831512.373123,9.610573504042975,9.873750084355212,True,True,Extrapolated (Ranked)
+Krillin,Babidi Saga,20,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+King Cold,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,8.133355142199449,135942465.50797603,8.00176685204333,8.264943432355567,True,True,Extrapolated (Ranked)
+Krillin,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.357783272852636,2279204.3906358257,6.226194982696518,6.489371563008754,True,True,Extrapolated (Ranked)
+Future Trunks,Trunks Saga,13,1,Base,Base,1.0,1x,6.634939831629703,4314592.971109578,6.5033515414735845,6.7665281217858215,False,True,Extrapolated (Ranked)
+Future Trunks,Trunks Saga,13,2,Super Saiyan,Form,50.0,50x,8.333909835965722,215729648.5554789,8.202321545809603,8.46549812612184,True,True,Extrapolated (Ranked)
+Gohan,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,5.822850152534409,665043.6522493445,4.01351116288779,7.632189142181028,True,True,Extrapolated (Ranked)
+Tien,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.311455415179083,2048591.7300301746,6.179867125022965,6.4430437053352,True,True,Extrapolated (Ranked)
+Piccolo,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.104554825097364,1272198.3415703506,4.295215835450745,7.913893814743983,True,True,Extrapolated (Ranked)
+Yamcha,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.012600311100508,1029438.2740820715,5.88101202094439,6.144188601256626,True,True,Extrapolated (Ranked)
+Goku,Trunks Saga,13,1,Base,Base,1.0,1x,6.700657943854507,5019470.935461489,6.569069653698389,6.832246234010626,False,True,Extrapolated (Ranked)
+Goku,Trunks Saga,13,2,Super Saiyan,Form,50.0,50x,8.399627948190526,250973546.77307436,8.268039658034407,8.531216238346644,True,True,Extrapolated (Ranked)
+Future Gohan,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,8.078167172149396,119720127.9036835,7.946578881993277,8.209755462305514,True,True,Extrapolated (Ranked)
+Vegeta,Trunks Saga,13,1,Base / Signature Form,Base,1.0,State Tier,6.6018799667258685,3998342.2557488256,6.470291676569751,6.733468256881986,True,True,Extrapolated (Ranked)
+Frieza,Trunks Saga,13,1,Mecha Frieza,Form,1.0,State Tier,8.18383349524862,152698051.48652068,8.052245205092502,8.31542178540474,True,True,Extrapolated (Ranked)
+Android 18,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Vegeta,World Tournament Saga,19,1,Base,Base,1.0,1x,8.042337706275264,110239619.6796812,7.910749416119145,8.173925996431382,False,False,Carry-Forward (Unobserved)
+Vegeta,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.741307710611283,5511980983.984059,9.609719420455164,9.872896000767401,True,False,Carry-Forward (Unobserved)
+Spopovich,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.9804938385590858,95.60791307975941,1.8489055484029682,2.1120821287152034,True,True,Extrapolated (Ranked)
+Mr. Satan,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.5066023654903216,32.10719498477436,1.3750140753342037,1.6381906556464394,True,True,Extrapolated (Ranked)
+Goku,World Tournament Saga,19,1,Base,Base,1.0,1x,8.075577861239555,119008467.09494032,7.943989571083437,8.207166151395674,False,False,Carry-Forward (Unobserved)
+Goku,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.774547865575574,5950423354.747015,9.642959575419455,9.906136155731692,True,False,Carry-Forward (Unobserved)
+Goten,World Tournament Saga,19,1,Base,Base,1.0,1x,7.403019098087523,25294092.246994045,7.271430807931404,7.534607388243641,False,True,Extrapolated (Ranked)
+Goten,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.101989102423541,1264704612.3497021,8.970400812267423,9.23357739257966,True,True,Extrapolated (Ranked)
+Piccolo,World Tournament Saga,19,1,Super Namekian,Form,1.0,State Tier,9.238496086202076,1731793424.0124502,9.106907796045958,9.370084376358195,True,False,Carry-Forward (Unobserved)
+Videl,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,1.7552890307473135,56.92316386506322,1.6237007405911956,1.8868773209034313,True,True,Extrapolated (Ranked)
+Tien,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Shin,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,8.997314193792732,993834786.0718212,8.865725903636614,9.12890248394885,True,True,Extrapolated (Ranked)
+Gohan,World Tournament Saga,19,1,Base,Base,1.0,1x,7.711284893090124,51438097.00035722,7.579696602934005,7.842873183246242,False,True,Extrapolated (Ranked)
+Gohan,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.410254897426142,2571904850.0178604,9.278666607270024,9.541843187582261,False,True,Extrapolated (Ranked)
+Gohan,World Tournament Saga,19,3,Super Saiyan 2,Form,100.0,100x,9.711284893090124,5143809700.035722,9.579696602934005,9.842873183246242,True,True,Extrapolated (Ranked)
+Trunks,World Tournament Saga,19,1,Base,Base,1.0,1x,7.466776050962457,29293822.85417262,7.335187760806338,7.598364341118575,False,True,Extrapolated (Ranked)
+Trunks,World Tournament Saga,19,2,Super Saiyan,Form,50.0,50x,9.165746055298476,1464691142.7086308,9.034157765142357,9.297334345454594,True,True,Extrapolated (Ranked)
+Krillin,World Tournament Saga,19,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)
+Android 18,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,True,Extrapolated (Ranked)
+Piccolo,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.21296042863529,163290315.6802263,8.081372138479171,8.344548718791408,True,True,Extrapolated (Ranked)
+Android 19,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.12635872113727,133769998.17284456,7.994770430981152,8.257947011293389,True,True,Extrapolated (Ranked)
+Krillin,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,True,Extrapolated (Ranked)
+Goku,Androids Saga,14,1,Base,Base,1.0,1x,6.708017602632518,5105256.91958388,6.5764293124763995,6.8396058927886365,False,True,Extrapolated (Ranked)
+Goku,Androids Saga,14,2,SSJ (Heart Virus),Battle State,32.0,Sick (~64%),8.216987606968537,164811536.0218887,8.085399316812419,8.348575897124656,False,True,Extrapolated (Ranked)
+Goku,Androids Saga,14,3,Super Saiyan,Form,50.0,50x,8.406987606968537,255262845.979194,8.275399316812418,8.538575897124655,True,True,Extrapolated (Ranked)
+Vegeta,Androids Saga,14,1,Base,Base,1.0,1x,6.751011288802918,5636523.068919359,6.619422998646799,6.882599578959036,False,True,Extrapolated (Ranked)
+Vegeta,Androids Saga,14,2,Super Saiyan,Form,50.0,50x,8.449981293138936,281826153.4459679,8.318393002982818,8.581569583295055,True,True,Extrapolated (Ranked)
+Vegeta,Androids Saga,14,3,Big Bang Attack,Signature Attack,67.5,1.35x Blast,8.580315061633943,380465307.15205705,8.448726771477824,8.711903351790061,False,True,Extrapolated (Ranked)
+Future Trunks,Androids Saga,14,1,Base,Base,1.0,1x,6.665582814765443,4630019.442956244,6.533994524609325,6.797171104921562,False,True,Extrapolated (Ranked)
+Future Trunks,Androids Saga,14,2,Super Saiyan,Form,50.0,50x,8.364552819101462,231500972.14781216,8.232964528945343,8.49614110925758,True,True,Extrapolated (Ranked)
+Android 17,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.661375380229966,458538050.51416457,8.529787090073848,8.792963670386085,True,True,Extrapolated (Ranked)
+Dr. Gero,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,8.162751851782685,145462769.44420344,8.031163561626567,8.294340141938804,True,True,Extrapolated (Ranked)
+Tien,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.319763378896661,2088158.1083278952,6.188175088740543,6.451351669052778,True,True,Extrapolated (Ranked)
+Gohan,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.523651864372052,3339272.5264779967,6.392063574215935,6.65524015452817,True,True,Extrapolated (Ranked)
+Yamcha,Androids Saga,14,1,Base / Signature Form,Base,1.0,State Tier,6.014011802858676,1032789.473588796,5.882423512702559,6.145600093014794,True,True,Extrapolated (Ranked)
+Goku,Cell Games Saga,17,1,Base,Base,1.0,1x,7.669920582436921,46764961.63946603,7.538332292280803,7.80150887259304,False,True,Extrapolated (Ranked)
+Goku,Cell Games Saga,17,2,SSJ (Weakened vs Cell Jr.),Battle State,38.0,Drained (~76%),9.24889058677294,1773742559.8399503,9.117302296616822,9.38047887692906,False,True,Extrapolated (Ranked)
+Goku,Cell Games Saga,17,3,Full Power SSJ,Form,50.0,50x FP,9.36889058677294,2338248081.9733014,9.237302296616821,9.500478876929058,True,True,Extrapolated (Ranked)
+Goku,Cell Games Saga,17,4,Instant Kamehameha,Signature Attack,65.0,1.3x Blast,9.482833939079777,3039722506.565293,9.351245648923658,9.614422229235895,False,True,Extrapolated (Ranked)
+Mr. Satan,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,1.5066106642980148,32.10780851774252,1.375022374141897,1.6381989544541327,True,True,Extrapolated (Ranked)
+Vegeta,Cell Games Saga,17,1,Base,Base,1.0,1x,7.591717094814777,39058637.97560241,7.460128804658659,7.723305384970896,False,True,Extrapolated (Ranked)
+Vegeta,Cell Games Saga,17,2,Super Saiyan,Form,50.0,50x,9.290687099150796,1952931898.7801204,9.159098808994678,9.422275389306915,True,True,Extrapolated (Ranked)
+Android 16,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.759318155203118,574537202.210712,8.627729865047,8.890906445359237,True,True,Extrapolated (Ranked)
+Gohan,Cell Games Saga,17,1,Base,Base,1.0,1x,7.812838329349663,64988771.78265627,7.681250039193545,7.944426619505782,False,True,Extrapolated (Ranked)
+Gohan,Cell Games Saga,17,2,Full Power SSJ,Form,50.0,50x FP,9.511808333685682,3249438589.132813,9.380220043529564,9.6433966238418,False,True,Extrapolated (Ranked)
+Gohan,Cell Games Saga,17,3,Injured SSJ2 (One-Arm),Battle State,77.0,One-Arm (~77%),9.697838329349663,4986988070.693444,9.566250039193545,9.829426619505782,False,True,Extrapolated (Ranked)
+Gohan,Cell Games Saga,17,4,SSJ2 (Healthy Peak),Form,100.0,100x Peak,9.812838329349663,6498877178.265627,9.681250039193545,9.944426619505782,True,True,Extrapolated (Ranked)
+Gohan,Cell Games Saga,17,5,Father-Son Kamehameha,Signature Attack,150.0,1.5x Finisher,9.988929588405345,9748315767.398441,9.857341298249226,10.120517878561463,False,True,Extrapolated (Ranked)
+Piccolo,Cell Games Saga,17,1,Post-Time Chamber,Form,1.0,State Tier,9.238496086202076,1731793424.0124502,9.106907796045958,9.370084376358195,True,True,Extrapolated (Ranked)
+Yamcha,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.014011802858676,1032789.473588796,5.882423512702559,6.145600093014794,True,False,Carry-Forward (Unobserved)
+Tien,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.324070008404254,2108968.08883895,6.192481718248136,6.455658298560372,True,False,Carry-Forward (Unobserved)
+Cell Jr.,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,9.326988137094265,2123186465.6269047,9.195399846938146,9.458576427250383,True,True,Extrapolated (Ranked)
+Future Trunks,Cell Games Saga,17,1,Base,Base,1.0,1x,7.5754251908249675,37620554.35916162,7.443836900668849,7.707013480981086,False,True,Extrapolated (Ranked)
+Future Trunks,Cell Games Saga,17,2,Super Saiyan,Form,50.0,50x,9.274395195160986,1881027717.958081,9.142806905004868,9.405983485317105,True,True,Extrapolated (Ranked)
+Android 17,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.660629232009281,457750926.5117235,8.529040941853163,8.7922175221654,True,False,Carry-Forward (Unobserved)
+Android 18,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,8.633502802528357,430034008.6568577,8.501914512372238,8.765091092684475,True,False,Carry-Forward (Unobserved)
+Perfect Cell,Cell Games Saga,17,1,Perfect (Holding Back vs. Goku),Battle State,0.5,Holding Back (vs Goku),9.405063801607776,2541346023.7919836,9.273475511451657,9.536652091763894,False,True,Extrapolated (Ranked)
+Perfect Cell,Cell Games Saga,17,2,"Perfect (Full Power, Pre-Zenkai)",Form,0.9,Full Power (Pre-Zenkai),9.657063801607777,4540083094.90405,9.525475511451658,9.788652091763895,False,True,Extrapolated (Ranked)
+Perfect Cell,Cell Games Saga,17,3,Super Perfect (Post-Self-Destruct Zenkai),Form,1.0,Post-Self-Destruct Zenkai,9.705063801607777,5070651950.568159,9.573475511451658,9.836652091763895,True,True,Extrapolated (Ranked)
+Krillin,Cell Games Saga,17,1,Base / Signature Form,Base,1.0,State Tier,6.363889433654388,2311476.2401777795,6.232301143498271,6.495477723810506,True,False,Carry-Forward (Unobserved)

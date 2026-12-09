@@ -28,6 +28,8 @@ BODY_QUERIES: dict[str, list[str]] = {
     "gohan_ssj2": ["Teen Gohan SSJ2 Sparking Zero", "Super Saiyan 2 Gohan Youth Dokkan", "SSJ2 Teen Gohan artwork.png"],
     "gohan_saiyaman": ["File:Sparking! Zero - Great Saiyaman artwork.png"],  # Great Saiyaman Saga only
     "gohan_adult": ["File:Sparking! Zero - Gohan (Adult) artwork.png"],  # World Tournament -> Majin Buu
+    "gohan_teen": ["File:Sparking! Zero - Gohan (Teen) artwork.png"],  # Androids -> Cell Games, Base
+    # yamcha_db: cut out (macOS Vision) from "File:DB Legends - Wasteland Bandit Yamcha (DBL31-03S) Interactive Character Illustration.png"
     "gohan_adult_ssj": ["File:Sparking! Zero - SSJ Gohan (Adult) artwork.png"],
     "gohan_adult_ssj2": ["File:Sparking! Zero - SSJ2 Gohan (Adult) artwork.png"],
     "gohan_ultimate": ["Ultimate Gohan Sparking Zero", "Ultimate Gohan Dokkan", "Mystic Gohan artwork.png"],

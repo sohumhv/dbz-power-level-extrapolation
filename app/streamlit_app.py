@@ -83,6 +83,38 @@ SUBARC_ORDER = [
     "Kid Buu Saga",
 ]
 
+# Major arcs, following the Dragon Ball Wiki "List of Sagas" groups. The Trunks Saga sits in the wiki's
+# Frieza-Androids Interlude; it folds into the Androids arc here so DBZ reads as four major arcs.
+# Our Red Ribbon Army Saga already covers the wiki's General Blue and Commander Red sagas.
+ARC_GROUPS: list[tuple[str, str, list[str]]] = [
+    ("Son Goku's Boyhood", "Dragon Ball", ["Emperor Pilaf Saga", "Tournament Saga"]),
+    ("Red Ribbon Army", "Dragon Ball", ["Red Ribbon Army Saga", "Fortuneteller Baba Saga"]),
+    ("Piccolo", "Dragon Ball", ["Tien Shinhan Saga", "King Piccolo Saga", "Piccolo Jr. Saga"]),
+    ("Saiyan", "Dragon Ball Z", ["Raditz Saga", "Vegeta Saga"]),
+    ("Frieza", "Dragon Ball Z", ["Namek Saga", "Captain Ginyu Saga", "Frieza Saga"]),
+    ("Androids", "Dragon Ball Z", ["Trunks Saga", "Androids Saga", "Imperfect Cell Saga", "Perfect Cell Saga", "Cell Games Saga"]),
+    ("Majin Buu", "Dragon Ball Z", ["Great Saiyaman Saga", "World Tournament Saga", "Babidi Saga", "Majin Buu Saga", "Fusion Saga", "Kid Buu Saga"]),
+]
+SAGA_TO_ARC = {saga: arc for arc, _, sagas in ARC_GROUPS for saga in sagas}
+ARC_SAGAS = {arc: sagas for arc, _, sagas in ARC_GROUPS}
+WHOLE_ARC = "Whole arc (each fighter's peak)"
+
+
+def arc_label(arc: str) -> str:
+    return f"{arc} Arc"
+
+
+def saga_label(saga: str) -> str:
+    """'Androids › Cell Games' style label so every saga shows the arc it folds under."""
+    return f"{SAGA_TO_ARC.get(saga, '')} › {saga.replace(' Saga', '')}"
+
+
+def peak_per_fighter(d: pd.DataFrame, value_col: str = "val_raw") -> pd.DataFrame:
+    """Collapse several sagas into one row per fighter: the saga where they peaked."""
+    if d.empty or d["saga"].nunique() <= 1:
+        return d
+    return d.sort_values(value_col).groupby("character_name", as_index=False).tail(1)
+
 FIGHTER_COLORS = {
     "Goku": "#FF7F0E",
     "Vegeta": "#1F77B4",
@@ -285,6 +317,23 @@ selected_scale = st.sidebar.radio(
     options=["Log10 Power", "Raw Power Level"],
     index=1,
 )
+st.sidebar.markdown("**Timeline**")
+series_scope = st.sidebar.radio(
+    "Series",
+    options=["Dragon Ball Z", "Dragon Ball + Dragon Ball Z"],
+    index=0,
+    help="Dragon Ball adds Son Goku's Boyhood, Red Ribbon Army and Piccolo arcs.",
+)
+timeline_detail = st.sidebar.radio(
+    "Detail",
+    options=["Major arcs", "Every saga"],
+    index=0,
+    help="Major arcs fold each arc's sagas together (Saiyan, Frieza, Androids, Majin Buu); Every saga unfolds them.",
+)
+by_arc = timeline_detail == "Major arcs"
+active_arcs = [a for a in ARC_GROUPS if series_scope != "Dragon Ball Z" or a[1] == "Dragon Ball Z"]
+visible_sagas = [s for _, _, sagas in active_arcs for s in sagas]
+arc_names = [a for a, _, _ in active_arcs]
 
 
 @st.cache_data
@@ -383,8 +432,8 @@ def _portrait_for_row(fighter: str, saga_index: int, form_name: str, portraits: 
             candidates.append("goku_ssj")
     elif fighter == "Krillin" and saga_index <= 7:
         candidates.extend(["krillin_kid", "krillin"])
-    elif fighter == "Yamcha" and saga_index <= 7:
-        candidates.extend(["yamcha_og", "yamcha"])
+    elif fighter == "Yamcha" and saga_index <= 4:
+        candidates.extend(["yamcha_db", "yamcha"])  # long-haired desert bandit (Pilaf -> Baba)
     elif fighter == "Tien" and saga_index <= 7:
         candidates.extend(["tien_og", "tien"])
     elif fighter == "Chiaotzu" and saga_index <= 7:
@@ -412,7 +461,9 @@ def _portrait_for_row(fighter: str, saga_index: int, form_name: str, portraits: 
             candidates.extend(["gohan_ssj2", "gohan_ssj"])
         elif 16 <= saga_index <= 17 and ("ssj" in f_low or "super saiyan" in f_low):
             candidates.append("gohan_ssj")
-        elif saga_index <= 15:
+        elif 14 <= saga_index <= 17:
+            candidates.append("gohan_teen")  # pre-teen Gohan (Androids -> Cell Games), never the adult render
+        elif saga_index <= 13:
             candidates.append("gohan_kid")
         elif saga_index == 18:
             candidates.append("gohan_saiyaman")  # Great Saiyaman costume belongs to the Great Saiyaman Saga only
@@ -739,7 +790,7 @@ def _render_pillar_chart(
             "Final Form (50%)": "Final 50%",
             "Super Perfect (Post-Self-Destruct Zenkai)": "Super Perfect",
             "Perfect (Full Power, Pre-Zenkai)": "Full Power",
-            "Perfect (Suppressed vs. Goku)": "vs Goku (Supp.)",
+            "Perfect (Holding Back vs. Goku)": "vs Goku (Holding Back)",
             "Super Perfect Form": "Super Perfect",
             "Perfect Form (vs Goku)": "vs Goku",
             "Fused with Kami": "w/ Kami",
@@ -906,6 +957,15 @@ def _render_pillar_chart(
       tip.style.display = "none";
     }});
   }});
+  // The SVG shrinks on narrow screens; shrink the iframe with it so no empty gap is left below
+  function fitFrame() {{
+    try {{
+      if (window.frameElement) window.frameElement.style.height = (document.body.scrollHeight + 8) + "px";
+    }} catch (e) {{}}
+  }}
+  window.addEventListener("load", fitFrame);
+  window.addEventListener("resize", fitFrame);
+  setTimeout(fitFrame, 60);
 </script>
 </body>
 </html>"""
@@ -1081,7 +1141,7 @@ def _battle_record_html(preds: pd.DataFrame, battles: pd.DataFrame) -> str:
         key = (int(rw["saga_index"]), str(rw["character_name"]), str(rl["character_name"]))
         misses.append((str(rw["saga"]), key[1], key[2], _MISS_REASONS.get(key, "Situational result in the source material.")))
     rows = "".join(
-        f"<tr><td>{html.escape(sg)}</td><td><b>{html.escape(w)}</b> beat {html.escape(l)}</td><td>{html.escape(r)}</td></tr>"
+        f"<tr><td>{html.escape(saga_label(sg))}</td><td><b>{html.escape(w)}</b> beat {html.escape(l)}</td><td>{html.escape(r)}</td></tr>"
         for sg, w, l, r in misses
     )
     n_all, n_ok = len(ok), int(ok.sum())
@@ -1101,7 +1161,7 @@ def _battle_record_html(preds: pd.DataFrame, battles: pd.DataFrame) -> str:
 <details class="record-misses"><summary>Why the {n_all - n_ok} exceptions can't be "fixed"</summary>
 <p>The scale gives each fighter one number per saga. A rematch the other way round, or a win that came from a
 one-off burst rather than raw power, can't fit any single number without breaking the official readings.</p>
-<table><thead><tr><th>Saga</th><th>Result</th><th>Why the ladder disagrees</th></tr></thead><tbody>{rows}</tbody></table>
+<table><thead><tr><th>Arc › Saga</th><th>Result</th><th>Why the ladder disagrees</th></tr></thead><tbody>{rows}</tbody></table>
 </details>
 """
 
@@ -1116,21 +1176,18 @@ with tab1:
         st.warning("Select at least one fighter in the sidebar.")
     else:
         st.subheader("Power Progression")
-        st.caption("How each selected fighter's power changes saga by saga. Hover a point for the form, base power and estimate range.")
-        prog_controls = st.container(border=True)
-        c1, c2 = prog_controls.columns(2)
-        saga_window = c1.radio(
-            "Subarc Scope",
-            options=["DBZ Subarcs (Raditz → Kid Buu)", "All 23 Canon Subarcs (DB → Kid Buu)"],
-            horizontal=True,
+        st.caption(
+            ("How each selected fighter's power changes arc by arc (their peak within each arc). "
+             if by_arc else "How each selected fighter's power changes saga by saga. ")
+            + "Hover a point for the saga, form, base power and estimate range. Change Series and Detail in the sidebar."
         )
-        form_mode = c2.radio(
+        prog_controls = st.container(border=True)
+        form_mode = prog_controls.radio(
             "Form Mode",
-            options=["Peak Form per Subarc", "Base Form (1x)"],
+            options=["Peak Form", "Base Form (1x)"],
             horizontal=True,
         )
 
-        visible_sagas = SUBARC_ORDER[7:] if saga_window.startswith("DBZ") else SUBARC_ORDER
         chart_df = plot_df[plot_df["saga"].isin(visible_sagas)].copy().sort_values("saga_index")
         if form_mode.startswith("Base"):
             chart_df["metric_log10"] = chart_df["display_base_log10"]
@@ -1145,16 +1202,24 @@ with tab1:
             chart_df["shown_form"] = chart_df["true_peak_form"]
             metric_title = "Peak Form Power"
 
+        if by_arc:
+            chart_df["x_label"] = chart_df["saga"].map(SAGA_TO_ARC)
+            chart_df = chart_df.sort_values("metric_log10").groupby(["character_name", "x_label"], as_index=False).tail(1)
+            chart_df = chart_df.sort_values("saga_index")
+            short_visible = list(arc_names)
+        else:
+            chart_df["x_label"] = chart_df["saga"].str.replace(" Saga", "", regex=False)
+            short_visible = [s.replace(" Saga", "") for s in visible_sagas]
+
         y_field = "metric_log10" if selected_scale == "Log10 Power" else "metric_raw"
         fig = go.Figure()
-        short_visible = [s.replace(" Saga", "") for s in visible_sagas]
         ann_items: list[dict[str, object]] = []
         for fighter in selected_fighters:
             f_df = chart_df[chart_df["character_name"] == fighter].sort_values("saga_index")
             if f_df.empty:
                 continue
             color = FIGHTER_COLORS.get(fighter)
-            short_sagas = [s.replace(" Saga", "") for s in f_df["saga"]]
+            short_sagas = f_df["x_label"].tolist()
             fig.add_trace(
                 go.Scatter(
                     x=short_sagas,
@@ -1166,7 +1231,7 @@ with tab1:
                     customdata=f_df[["saga", "shown_form", "peak_fmt", "base_fmt", "data_source", "low_90", "high_90"]].to_numpy(),
                     hovertemplate=(
                         "<b>%{fullData.name}</b><br>"
-                        "Subarc: %{customdata[0]}<br>"
+                        "Saga: %{customdata[0]}<br>"
                         "Form: %{customdata[1]}<br>"
                         "Peak Form Power: %{customdata[2]}<br>"
                         "Base (1x): %{customdata[3]}<br>"
@@ -1216,17 +1281,18 @@ with tab1:
                     font={"size": 12, "color": "#e2e8f0"},
                 )
 
-        if "Frieza" in short_visible and "Trunks" in short_visible:
-            frieza_pos = short_visible.index("Frieza")
+        last_official = "Frieza"
+        if last_official in short_visible and short_visible.index(last_official) < len(short_visible) - 1:
+            frieza_pos = short_visible.index(last_official)
             fig.add_vline(
                 x=frieza_pos + 0.5,
                 line_dash="dash",
                 line_color="rgba(160, 160, 160, 0.7)",
-                annotation_text="Canonical Train | Extrapolated →",
+                annotation_text="Official readings | Estimated →",
                 annotation_position="top left",
             )
 
-        fig.update_xaxes(title_text="Subarc", categoryorder="array", categoryarray=short_visible, tickangle=-28)
+        fig.update_xaxes(title_text="Arc" if by_arc else "Saga", categoryorder="array", categoryarray=short_visible, tickangle=0 if by_arc else -28)
         fig.update_yaxes(
             title_text=f"{metric_title} ({'Log10' if selected_scale == 'Log10 Power' else 'Power Level'})",
             type="linear" if selected_scale == "Log10 Power" else "log",
@@ -1252,10 +1318,10 @@ with tab1:
             ladder_scope = st.selectbox(
                 "Ladder Focus",
                 options=[
-                    "Subarc — All Combatants",
-                    "Subarc — Z-Fighters Only",
-                    "Subarc — Selected Fighters",
-                    "Single Fighter Career (All Subarcs)",
+                    "All Combatants",
+                    "Z-Fighters Only",
+                    "Selected Fighters",
+                    "One Fighter's Career",
                 ],
                 index=0,
             )
@@ -1281,7 +1347,7 @@ with tab1:
 
         c_sub, c_who_pick, c_chk = ladder_controls.columns([2.0, 2.4, 1.6])
         pick_slot = c_who_pick.empty()
-        if ladder_scope == "Single Fighter Career (All Subarcs)":
+        if ladder_scope == "One Fighter's Career":
             pick_slot.empty()
             with c_sub:
                 career_fighter = st.selectbox(
@@ -1290,19 +1356,39 @@ with tab1:
                     index=all_fighters.index("Gohan") if "Gohan" in all_fighters else 0,
                 )
             ladder_saga = f"{career_fighter} (Full Career)"
+            ladder_sagas = visible_sagas
             picked_fighters = [career_fighter]
         else:
             with c_sub:
-                ladder_saga = st.selectbox(
-                    "Inspect Subarc Ladder",
-                    options=SUBARC_ORDER,
-                    index=SUBARC_ORDER.index("Cell Games Saga") if "Cell Games Saga" in SUBARC_ORDER else 0,
-                )
-            subarc_fighters = sorted(preds_df.loc[preds_df["saga"] == ladder_saga, "character_name"].unique())
-            if ladder_scope == "Subarc — Selected Fighters":
+                if by_arc:
+                    ladder_arc = st.selectbox(
+                        "Arc",
+                        options=arc_names,
+                        index=arc_names.index("Androids") if "Androids" in arc_names else 0,
+                        format_func=arc_label,
+                    )
+                    saga_pick = st.selectbox(
+                        "Saga",
+                        options=[WHOLE_ARC] + ARC_SAGAS[ladder_arc],
+                        index=0,
+                        format_func=lambda x: x if x == WHOLE_ARC else x.replace(" Saga", ""),
+                        help="Whole arc ranks each fighter by their peak anywhere in the arc; pick a saga to unfold it.",
+                    )
+                    ladder_sagas = ARC_SAGAS[ladder_arc] if saga_pick == WHOLE_ARC else [saga_pick]
+                    ladder_saga = arc_label(ladder_arc) if saga_pick == WHOLE_ARC else saga_pick
+                else:
+                    ladder_saga = st.selectbox(
+                        "Saga",
+                        options=visible_sagas,
+                        index=visible_sagas.index("Cell Games Saga") if "Cell Games Saga" in visible_sagas else 0,
+                        format_func=saga_label,
+                    )
+                    ladder_sagas = [ladder_saga]
+            subarc_fighters = sorted(preds_df.loc[preds_df["saga"].isin(ladder_sagas), "character_name"].unique())
+            if ladder_scope == "Selected Fighters":
                 default_pick = [f for f in ("Gohan", "Perfect Cell", "Goku") if f in subarc_fighters][:2] or subarc_fighters[:2]
                 picked_fighters = pick_slot.multiselect(
-                    "Pick Fighters in Subarc",
+                    "Pick Fighters",
                     options=subarc_fighters,
                     default=default_pick,
                 )
@@ -1319,7 +1405,7 @@ with tab1:
             ranked_manga_only = st.checkbox(
                 "Ranked Manga Combatants Only",
                 value=True,
-                help="Hide carry-forward non-combatants (flagged Unobserved) in subarc ladders.",
+                help="Hide fighters who don't fight on-page in that saga (their value is carried from another saga).",
             )
             hide_outlier = st.checkbox(
                 "Focus Below #1",
@@ -1328,15 +1414,15 @@ with tab1:
             )
 
         def _build_peak_df() -> pd.DataFrame:
-            if ladder_scope == "Single Fighter Career (All Subarcs)":
-                d = preds_df[preds_df["character_name"] == career_fighter].copy()
+            if ladder_scope == "One Fighter's Career":
+                d = preds_df[(preds_df["character_name"] == career_fighter) & preds_df["saga"].isin(visible_sagas)].copy()
             else:
-                d = preds_df[preds_df["saga"] == ladder_saga].copy()
+                d = preds_df[preds_df["saga"].isin(ladder_sagas)].copy()
                 if ranked_manga_only and "is_manga_observed" in d.columns:
                     d = d[d["is_manga_observed"] == True].copy()
-                if ladder_scope == "Subarc — Z-Fighters Only":
+                if ladder_scope == "Z-Fighters Only":
                     d = d[d["character_name"].isin(Z_FIGHTERS)].copy()
-                elif ladder_scope == "Subarc — Selected Fighters" and picked_fighters:
+                elif ladder_scope == "Selected Fighters" and picked_fighters:
                     d = d[d["character_name"].isin(picked_fighters)].copy()
             if form_mode.startswith("Base"):
                 d["val_raw"] = 10 ** d["display_base_log10"]
@@ -1356,21 +1442,29 @@ with tab1:
                 ]
             d["entry_type"] = "Form"
             d["stage_order"] = 1
-            if ladder_scope == "Single Fighter Career (All Subarcs)":
-                d["sub_caption"] = d["saga"].str.replace(" Saga", "", regex=False)
+            if ladder_scope == "One Fighter's Career":
+                if by_arc:  # one pillar per arc: the fighter's peak in that arc
+                    d["arc_key"] = d["saga"].map(SAGA_TO_ARC)
+                    d = d.sort_values("val_raw").groupby("arc_key", as_index=False).tail(1)
+                    d["sub_caption"] = d["arc_key"].map(arc_label) + " · " + d["saga"].str.replace(" Saga", "", regex=False)
+                else:
+                    d["sub_caption"] = d["saga"].str.replace(" Saga", "", regex=False)
+            elif len(ladder_sagas) > 1:
+                d = peak_per_fighter(d)
+                d["sub_caption"] = "Peak: " + d["saga"].str.replace(" Saga", "", regex=False)
             return d
 
         def _build_forms_df() -> pd.DataFrame:
             base_lookup = preds_df.set_index(["character_name", "saga_index"])["display_base_log10"].to_dict()
-            if ladder_scope == "Single Fighter Career (All Subarcs)":
-                d = forms_df[forms_df["character_name"] == career_fighter].copy()
+            if ladder_scope == "One Fighter's Career":
+                d = forms_df[(forms_df["character_name"] == career_fighter) & forms_df["saga"].isin(visible_sagas)].copy()
             else:
-                d = forms_df[forms_df["saga"] == ladder_saga].copy()
+                d = forms_df[forms_df["saga"].isin(ladder_sagas)].copy()
                 if ranked_manga_only and "is_manga_observed" in d.columns:
                     d = d[d["is_manga_observed"] == True].copy()
-                if ladder_scope == "Subarc — Z-Fighters Only":
+                if ladder_scope == "Z-Fighters Only":
                     d = d[d["character_name"].isin(Z_FIGHTERS)].copy()
-                elif ladder_scope == "Subarc — Selected Fighters" and picked_fighters:
+                elif ladder_scope == "Selected Fighters" and picked_fighters:
                     d = d[d["character_name"].isin(picked_fighters)].copy()
             if not include_attacks and "entry_type" in d.columns:
                 d = d[~d["entry_type"].isin(["Signature Attack", "Battle State"])].copy()
@@ -1380,10 +1474,12 @@ with tab1:
                 base_lookup.get((c, int(si)), float(lp))
                 for c, si, lp in zip(d["character_name"], d["saga_index"], d["log10_power"])
             ]
-            if ladder_scope == "Single Fighter Career (All Subarcs)":
+            if ladder_scope == "One Fighter's Career":
                 d["sub_caption"] = d["saga"].str.replace(" Saga", "", regex=False)
             elif "entry_type" in d.columns:
                 d["sub_caption"] = d["entry_type"].replace({"Signature Attack": "⚡ Attack"})
+                if len(ladder_sagas) > 1:
+                    d["sub_caption"] = d["saga"].str.replace(" Saga", "", regex=False) + " · " + d["sub_caption"]
             return d
 
         use_log = pillar_scale.startswith("Log10")
@@ -1469,7 +1565,7 @@ with tab1:
             tbl[["character_name", "saga", "form_name", "multiplier_label", "Power Level", "is_peak_form", "data_source", "90% Low", "90% High"]].rename(
                 columns={
                     "character_name": "Fighter",
-                    "saga": "Subarc",
+                    "saga": "Saga",
                     "form_name": "Form",
                     "multiplier_label": "Multiplier",
                     "is_peak_form": "Peak?",
@@ -1483,13 +1579,24 @@ with tab1:
 with tab2:
     st.markdown(_battle_record_html(preds_df, battles_df), unsafe_allow_html=True)
 
-    st.subheader("Strongest in Each Saga")
-    inspect_saga = st.selectbox(
-        "Saga",
-        options=SUBARC_ORDER,
-        index=SUBARC_ORDER.index("Imperfect Cell Saga"),
-    )
-    saga_df = preds_df[preds_df["saga"] == inspect_saga].copy()
+    st.subheader("Strongest in Each Arc" if by_arc else "Strongest in Each Saga")
+    if by_arc:
+        sc1, sc2 = st.columns(2)
+        inspect_arc = sc1.selectbox("Arc", options=arc_names, index=arc_names.index("Androids") if "Androids" in arc_names else 0,
+                                    format_func=arc_label, key="strongest_arc")
+        inspect_pick = sc2.selectbox("Saga", options=[WHOLE_ARC] + ARC_SAGAS[inspect_arc], index=0, key="strongest_saga",
+                                     format_func=lambda x: x if x == WHOLE_ARC else x.replace(" Saga", ""))
+        inspect_sagas = ARC_SAGAS[inspect_arc] if inspect_pick == WHOLE_ARC else [inspect_pick]
+        inspect_saga = arc_label(inspect_arc) if inspect_pick == WHOLE_ARC else inspect_pick
+    else:
+        inspect_saga = st.selectbox(
+            "Saga",
+            options=visible_sagas,
+            index=visible_sagas.index("Imperfect Cell Saga") if "Imperfect Cell Saga" in visible_sagas else 0,
+            format_func=saga_label,
+        )
+        inspect_sagas = [inspect_saga]
+    saga_df = preds_df[preds_df["saga"].isin(inspect_sagas)].copy()
     saga_df["power_raw"] = [
         float(10 ** peak_form_lookup.loc[(c, int(si)), "log10_power"])
         if (c, int(si)) in peak_form_lookup.index
@@ -1502,6 +1609,9 @@ with tab2:
         else str(fl)
         for c, si, fl in zip(saga_df["character_name"], saga_df["saga_index"], saga_df["peak_form_label"])
     ]
+    saga_df = peak_per_fighter(saga_df, "power_raw")
+    if len(inspect_sagas) > 1:
+        saga_df["shown_form_name"] = saga_df["shown_form_name"] + " (" + saga_df["saga"].str.replace(" Saga", "", regex=False) + ")"
     saga_df["power_label"] = [format_power(p) for p in saga_df["power_raw"]]
     top_saga_df = saga_df.sort_values("power_raw", ascending=False).head(12)
 
@@ -1601,9 +1711,11 @@ with tab3:
             options=form_fighters,
             index=form_fighters.index("Gohan") if "Gohan" in form_fighters else 0,
         )
-        sagas_a = [s for s in SUBARC_ORDER if s in set(forms_df.loc[forms_df["character_name"] == fighter_a, "saga"])]
+        sagas_a = [s for s in visible_sagas if s in set(forms_df.loc[forms_df["character_name"] == fighter_a, "saga"])] \
+            or [s for s in SUBARC_ORDER if s in set(forms_df.loc[forms_df["character_name"] == fighter_a, "saga"])]
         saga_a = st.selectbox(
-            "Subarc A",
+            "Saga A",
+            format_func=saga_label,
             options=sagas_a,
             index=sagas_a.index("Fusion Saga") if "Fusion Saga" in sagas_a else len(sagas_a) - 1,
         )
@@ -1620,8 +1732,9 @@ with tab3:
             options=form_fighters,
             index=form_fighters.index("Goku") if "Goku" in form_fighters else 0,
         )
-        sagas_b = [s for s in SUBARC_ORDER if s in set(forms_df.loc[forms_df["character_name"] == fighter_b, "saga"])]
-        saga_b = st.selectbox("Subarc B", options=sagas_b, index=len(sagas_b) - 1)
+        sagas_b = [s for s in visible_sagas if s in set(forms_df.loc[forms_df["character_name"] == fighter_b, "saga"])] \
+            or [s for s in SUBARC_ORDER if s in set(forms_df.loc[forms_df["character_name"] == fighter_b, "saga"])]
+        saga_b = st.selectbox("Saga B", options=sagas_b, index=len(sagas_b) - 1, format_func=saga_label)
         forms_b = forms_df.loc[(forms_df["character_name"] == fighter_b) & (forms_df["saga"] == saga_b), "form_name"].tolist()
         form_b = st.selectbox("Form B", options=forms_b, index=0)
 
@@ -1653,7 +1766,7 @@ with tab3:
         color="Source",
         text="Label",
         log_y=True,
-        title="Form & Subarc Matchup Comparison",
+        title="Matchup Comparison",
     )
     fig_matchup.update_traces(textposition="outside")
     fig_matchup.update_layout(template="plotly_dark", paper_bgcolor="#0b1120", plot_bgcolor="#0f172a", font={"color": "#f8fafc"})
