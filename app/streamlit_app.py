@@ -27,13 +27,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.arcs import ARC_GROUPS, ARC_SAGAS, SAGA_TO_ARC
+from src.battle_record import battle_record
+from src.portraits import fighter_slug, portrait_for_row
 import src.modeling.features as _features
 importlib.reload(_features)
 import src.modeling.train_extrapolate as _train_extrapolate
 importlib.reload(_train_extrapolate)
 _form_log10_multiplier = _train_extrapolate._form_log10_multiplier
 evaluate_ordinal_battle_consistency = _train_extrapolate.evaluate_ordinal_battle_consistency
-_extract_battle_constraints = _train_extrapolate._extract_battle_constraints
 
 GOLD_PATH = PROJECT_ROOT / "data" / "gold" / "extrapolated_power_levels.csv"
 FORMS_PATH = PROJECT_ROOT / "data" / "gold" / "extrapolated_form_power_levels.csv"
@@ -84,20 +86,6 @@ SUBARC_ORDER = [
     "Kid Buu Saga",
 ]
 
-# Major arcs, following the Dragon Ball Wiki "List of Sagas" groups. The Trunks Saga sits in the wiki's
-# Frieza-Androids Interlude; it folds into the Androids arc here so DBZ reads as four major arcs.
-# Our Red Ribbon Army Saga already covers the wiki's General Blue and Commander Red sagas.
-ARC_GROUPS: list[tuple[str, str, list[str]]] = [
-    ("Son Goku's Boyhood", "Dragon Ball", ["Emperor Pilaf Saga", "Tournament Saga"]),
-    ("Red Ribbon Army", "Dragon Ball", ["Red Ribbon Army Saga", "Fortuneteller Baba Saga"]),
-    ("Piccolo", "Dragon Ball", ["Tien Shinhan Saga", "King Piccolo Saga", "Piccolo Jr. Saga"]),
-    ("Saiyan", "Dragon Ball Z", ["Raditz Saga", "Vegeta Saga"]),
-    ("Frieza", "Dragon Ball Z", ["Namek Saga", "Captain Ginyu Saga", "Frieza Saga"]),
-    ("Androids", "Dragon Ball Z", ["Trunks Saga", "Androids Saga", "Imperfect Cell Saga", "Perfect Cell Saga", "Cell Games Saga"]),
-    ("Majin Buu", "Dragon Ball Z", ["Great Saiyaman Saga", "World Tournament Saga", "Babidi Saga", "Majin Buu Saga", "Fusion Saga", "Kid Buu Saga"]),
-]
-SAGA_TO_ARC = {saga: arc for arc, _, sagas in ARC_GROUPS for saga in sagas}
-ARC_SAGAS = {arc: sagas for arc, _, sagas in ARC_GROUPS}
 WHOLE_ARC = "Whole arc (each fighter's peak)"
 
 
@@ -399,120 +387,8 @@ def load_portrait_b64_map(cache_sig: float) -> dict[str, str]:
     return b64_map
 
 
-def _fighter_slug(name: str) -> str:
-    return name.lower().replace(".", "").replace("'", "").replace("-", "_").replace(" ", "_")
 
 
-def _portrait_for_row(fighter: str, saga_index: int, form_name: str, portraits: dict[str, str]) -> str | None:
-    """Resolve the era- and form-accurate portrait data URI, falling back to base fighter slug."""
-    f_low = str(form_name or "").lower()
-    candidates: list[str] = []
-    if fighter == "Frieza":
-        if "mecha" in f_low or saga_index == 13:
-            candidates.extend(["frieza_mecha", "frieza_final"])
-        elif "100%" in f_low:
-            candidates.extend(["frieza_full_power", "frieza_final"])
-        elif "final" in f_low or (saga_index == 12 and "first" not in f_low and "second" not in f_low and "third" not in f_low):
-            candidates.append("frieza_final")
-        elif "third" in f_low:
-            candidates.append("frieza_third")
-        elif "second" in f_low:
-            candidates.append("frieza_second")
-        else:
-            candidates.append("frieza_first")
-    elif fighter == "Perfect Cell":
-        if "super perfect" in f_low:
-            candidates.extend(["super_perfect_cell", "perfect_cell"])
-        else:
-            candidates.append("perfect_cell")
-    elif fighter == "Goku":
-        if saga_index <= 6:
-            candidates.append("goku_kid")
-        elif saga_index == 7:
-            candidates.extend(["goku_teen", "goku_kid", "goku"])
-        elif "super saiyan 3" in f_low:
-            candidates.extend(["goku_ssj3", "goku_ssj2", "goku_ssj"])
-        elif "super saiyan 2" in f_low:
-            candidates.extend(["goku_ssj2", "goku_ssj"])
-        elif "super saiyan" in f_low:
-            candidates.append("goku_ssj")
-    elif fighter == "Krillin" and saga_index <= 7:
-        candidates.extend(["krillin_kid", "krillin"])
-    elif fighter == "Yamcha" and saga_index <= 4:
-        candidates.extend(["yamcha_db", "yamcha"])  # long-haired desert bandit (Pilaf -> Baba)
-    elif fighter == "Tien" and saga_index <= 7:
-        candidates.extend(["tien_og", "tien"])
-    elif fighter == "Chiaotzu" and saga_index <= 7:
-        candidates.extend(["chiaotzu_og", "chiaotzu"])
-    elif fighter == "Chi-Chi":
-        if saga_index <= 4:
-            candidates.extend(["chichi_kid", "chi_chi"])
-        elif saga_index == 7:
-            candidates.extend(["chichi_og", "chi_chi"])
-    elif fighter == "Piccolo" and saga_index == 7:
-        candidates.extend(["piccolo_og", "piccolo"])
-    elif fighter == "King Piccolo":
-        if "elder" in f_low or "old" in f_low:
-            candidates.extend(["king_piccolo_elder", "king_piccolo"])
-        elif "young" in f_low:
-            candidates.extend(["king_piccolo_young", "king_piccolo"])
-        else:
-            candidates.extend(["king_piccolo", "king_piccolo_young", "king_piccolo_elder"])
-    elif fighter == "Master Roshi" and ("jackie" in f_low or saga_index in (2, 5)):
-        candidates.extend(["jackie_chun", "master_roshi"])
-    elif fighter == "Gohan":
-        if "ultimate" in f_low or saga_index >= 22:
-            candidates.append("gohan_ultimate")
-        elif saga_index == 17 and ("ssj2" in f_low or "super saiyan 2" in f_low or "father-son" in f_low):
-            candidates.extend(["gohan_ssj2", "gohan_ssj"])
-        elif 16 <= saga_index <= 17 and ("ssj" in f_low or "super saiyan" in f_low):
-            candidates.append("gohan_ssj")
-        elif 14 <= saga_index <= 17:
-            candidates.append("gohan_teen")  # pre-teen Gohan (Androids -> Cell Games), never the adult render
-        elif saga_index <= 13:
-            candidates.append("gohan_kid")
-        elif saga_index == 18:
-            candidates.append("gohan_saiyaman")  # Great Saiyaman costume belongs to the Great Saiyaman Saga only
-        elif 19 <= saga_index <= 21:
-            # World Tournament / Babidi / Majin Buu: adult Gohan fights as himself (e.g. SSJ2 vs Dabura)
-            if "super saiyan 2" in f_low or "ssj2" in f_low:
-                candidates.append("gohan_adult_ssj2")
-            elif "super saiyan" in f_low or "ssj" in f_low:
-                candidates.append("gohan_adult_ssj")
-            candidates.append("gohan_adult")
-    elif fighter == "Vegeta":
-        if saga_index <= 13:
-            candidates.append("vegeta_saiyan")
-        elif saga_index in (20, 21):
-            candidates.extend(["vegeta_majin", "vegeta_ssj"])
-        elif "super saiyan" in f_low:
-            candidates.append("vegeta_ssj")
-    elif fighter == "Future Trunks" and saga_index >= 16:
-        candidates.append("future_trunks_armor")
-    elif fighter == "Goten":
-        if "super saiyan" in f_low:
-            candidates.append("goten_ssj")
-        candidates.append("goten")
-    elif fighter == "Super Buu":
-        if "buuhan" in f_low or "gohan absorbed" in f_low:
-            candidates.append("buuhan")
-        elif "buutenks" in f_low or "gotenks absorbed" in f_low:
-            candidates.append("buutenks")
-    elif fighter == "Gotenks":
-        if "super saiyan 3" in f_low:
-            candidates.extend(["gotenks_ssj3", "gotenks_ssj"])
-        elif "super saiyan" in f_low:
-            candidates.append("gotenks_ssj")
-    elif fighter == "Vegito" and ("super" in f_low or "ssj" in f_low):
-        candidates.append("vegito_ssj")
-    elif fighter == "Zarbon" and "monster" in f_low:
-        candidates.append("zarbon_monster")
-
-    candidates.append(_fighter_slug(fighter))
-    for key in candidates:
-        if key in portraits:
-            return portraits[key]
-    return None
 
 
 def _nice_linear_ceiling(max_val: float) -> float:
@@ -680,7 +556,7 @@ def _render_pillar_chart(
         )
 
         bars_svg.append(f'<g class="pillar-col" {tooltip_attrs}>')
-        img_uri = _portrait_for_row(fighter, saga_idx, form_label, portraits)
+        img_uri = portrait_for_row(fighter, saga_idx, form_label, portraits)
         body_w = bar_w * (1.42 if not compact_width else 1.28)
         body_h = 180 if not compact_width else 148
         entry_type = str(row.get("entry_type", "Form"))
@@ -1114,44 +990,19 @@ plot_df["low_90"] = (10 ** plot_df["log10_power_lower"]).apply(format_power)
 plot_df["high_90"] = (10 ** plot_df["log10_power_upper"]).apply(format_power)
 
 
-# Plain-language reasons for the canon fights a single per-saga number cannot order (all pre-Frieza)
-_MISS_REASONS: dict[tuple[int, str, str], str] = {
-    (1, "Yamcha", "Goku"): "Rematch: Yamcha got the upper hand while Goku was starving; Goku beat him once fed.",
-    (5, "Tien", "Goku"): "Ring-out: Tien won the 22nd tournament on a technicality, not raw power.",
-    (6, "King Piccolo", "Goku"): "Rematch: King Piccolo won the first fight, Goku the second. One number per saga can't rank both.",
-    (6, "Goku", "King Piccolo"): "Rematch: King Piccolo won the first fight, Goku the second. One number per saga can't rank both.",
-    (8, "Gohan", "Raditz"): "Rage burst: Gohan's hidden power spiked for a single headbutt.",
-    (9, "Gohan", "Vegeta"): "Rage burst: Great Ape Gohan landed on a battered Vegeta.",
-    (10, "Zarbon", "Vegeta"): "Transformation: Zarbon won in his monster form, which has no official reading.",
-    (11, "Recoome", "Vegeta"): "Timing: Recoome won before Vegeta's Zenkai; the official 250,000 comes after it.",
-    (12, "Piccolo", "Frieza"): "Form by form: Piccolo beat Frieza's second form, then lost to the next.",
-    (12, "Frieza", "Piccolo"): "Form by form: Piccolo beat Frieza's second form, then lost to the next.",
-    (12, "Vegeta", "Frieza"): "Boast, not a result: Vegeta claimed he was stronger than Frieza's first form.",
-}
 
 
 def _battle_record_html(preds: pd.DataFrame, battles: pd.DataFrame) -> str:
     """Fight record in plain words: how many canon wins the ladder puts the right way round, plus every miss."""
-    df = preds.reset_index(drop=True)
-    pairs, offs, _ = _extract_battle_constraints(df, battles, ["decisive_win", "stated_superior"])
-    pr = df["log10_power_pred"].to_numpy()
-    if len(pairs) == 0:
+    rec = battle_record(preds, battles)
+    if not rec["total"]:
         return ""
-    ok = (pr[pairs[:, 0]] + offs[:, 0]) > (pr[pairs[:, 1]] + offs[:, 1])
-    post = df["saga_index"].to_numpy()[pairs[:, 0]] >= 13
-    misses = []
-    for (w, l), hit in zip(pairs, ok):
-        if hit:
-            continue
-        rw, rl = df.iloc[w], df.iloc[l]
-        key = (int(rw["saga_index"]), str(rw["character_name"]), str(rl["character_name"]))
-        misses.append((str(rw["saga"]), key[1], key[2], _MISS_REASONS.get(key, "Situational result in the source material.")))
     rows = "".join(
-        f"<tr><td>{html.escape(saga_label(sg))}</td><td><b>{html.escape(w)}</b> beat {html.escape(l)}</td><td>{html.escape(r)}</td></tr>"
-        for sg, w, l, r in misses
+        f"<tr><td>{html.escape(saga_label(m['saga']))}</td><td><b>{html.escape(m['winner'])}</b> beat {html.escape(m['loser'])}</td><td>{html.escape(m['reason'])}</td></tr>"
+        for m in rec["misses"]
     )
-    n_all, n_ok = len(ok), int(ok.sum())
-    n_post, n_post_ok = int(post.sum()), int(ok[post].sum())
+    n_all, n_ok = rec["total"], rec["correct"]
+    n_post, n_post_ok = rec["post_total"], rec["post_correct"]
     return f"""
 <div class="record-hero">
   <div class="record-tile"><div class="big">{n_ok} <span>of {n_all}</span></div>

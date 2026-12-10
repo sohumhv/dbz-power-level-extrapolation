@@ -8,6 +8,8 @@ Ridge + Bradley-Terry model (MLflow) → gold CSVs → Streamlit app.
 - Retrain: `.venv/bin/python -m src.modeling.train_extrapolate` (every `[optimizer]` line must say `success=True`)
 - Check canon rules after retraining: `.venv/bin/python -m src.modeling.check_invariants` (must print "All canon invariants hold.")
 - App: `.venv/bin/streamlit run app/streamlit_app.py` (deploy deps: `app/requirements.txt`)
+- Static site: `.venv/bin/python web/build.py` writes `web/dist/` (published by `.github/workflows/pages.yml`).
+  Arcs, portrait rules and the battle record are shared via `src/arcs.py`, `src/portraits.py`, `src/battle_record.py`.
 - The deployed app reads only `data/gold/*.csv` and `data/dbz.duckdb`; commit them with every model change.
 
 ## Canon rules (shared with the Antigravity agent)

@@ -4,6 +4,9 @@
 > (Emperor Pilaf through Kid Buu). The model is trained on the official power readings that stop after
 > the Frieza Saga and is constrained by canon fight outcomes from the Dragon Ball Wiki.
 
+**Live:** [static site](https://sohumhv.github.io/dbz-power-level-extrapolation/) (always on, rebuilt on every push) ·
+[interactive Streamlit app](https://dbz-power-level-extrapolation-nghehmnbbtyu7jv8albcfv.streamlit.app) (sleeps when idle)
+
 ## What It Does
 
 - **Data engineering and AI extraction:** Scrapes the Dragon Ball Wiki API (power-level tables, saga
@@ -108,7 +111,7 @@ flowchart LR
 | Metric | Value |
 | :--- | :--- |
 | Canon fights where the winner is ranked stronger (all sagas) | 0.911 (112 of 123) |
-| Same, after Frieza (estimated sagas) | 1.000 (53 of 53) |
+| Same, after Frieza (estimated sagas) | 1.000 (52 of 52) |
 | 5-fold held-out battle CV accuracy | 0.886 |
 | Training peak RMSE (log10) / R² | 0.805 / 0.721 |
 | dbt data tests | 17 / 17 pass |

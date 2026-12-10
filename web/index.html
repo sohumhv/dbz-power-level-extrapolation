@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Ball Z: The Complete Power Scale</title>
+  <meta name="description" content="Power levels across all 23 canon Dragon Ball and Dragon Ball Z sagas, built with a Python, dbt, DuckDB and machine-learning pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&family=Chakra+Petch:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dragon Ball Z: The Complete Power Scale</h1>
+      <p class="lede">Power levels for every fighter across all 23 canon sagas. The first 12 use official readings;
+        the 11 after Frieza are estimated from canon fights, transformation multipliers and Buu's absorptions.</p>
+      <p class="actions">
+        <a class="button primary" href="https://dbz-power-level-extrapolation-nghehmnbbtyu7jv8albcfv.streamlit.app">Open the interactive app</a>
+        <a class="button" href="https://github.com/sohumhv/dbz-power-level-extrapolation">View the code</a>
+      </p>
+      <p class="hint">The interactive app sleeps when unused; if it's asleep, press its wake-up button and give it a minute.</p>
+      <ul class="stats" id="stats"></ul>
+    </header>
+
+    <section aria-labelledby="ladder-title">
+      <h2 id="ladder-title">Power ladder</h2>
+      <div class="controls">
+        <div class="chips" id="series" role="group" aria-label="Series"></div>
+        <div class="chips" id="arcs" role="group" aria-label="Arc"></div>
+        <div class="chips small" id="sagas" role="group" aria-label="Saga"></div>
+      </div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <ol class="ladder" id="ladder"></ol>
+      <button class="button" id="more" type="button" hidden></button>
+    </section>
+
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">Checked against the fights</h2>
+      <p id="record-summary"></p>
+      <details>
+        <summary id="record-misses-label">Exceptions</summary>
+        <p>Each fighter gets one number per saga, so a rematch the other way round, or a win from a one-off burst,
+          can't fit any single number without breaking the official readings.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Arc › Saga</th><th>Result</th><th>Why the ladder disagrees</th></tr></thead>
+            <tbody id="misses"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">How it was built</h2>
+      <ol class="pipeline">
+        <li><b>Collect</b><span>Python scrapes the Dragon Ball Wiki API: power-level tables, saga stories and character pages.</span></li>
+        <li><b>Extract</b><span>Gemini structured output turns story text into battle records, validated with Pydantic.</span></li>
+        <li><b>Model the data</b><span>DuckDB and dbt clean and join it, guarded by data tests.</span></li>
+        <li><b>Estimate</b><span>A Ridge regression plus a Bradley-Terry fit to canon fight outcomes, tracked in MLflow.</span></li>
+        <li><b>Publish</b><span>Streamlit for exploration; this page is rebuilt by GitHub Actions on every push.</span></li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Unofficial fan project. Dragon Ball is © Bird Studio / Shueisha and Toei Animation. Character art belongs to its owners.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

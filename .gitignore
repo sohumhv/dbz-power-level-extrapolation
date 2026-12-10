@@ -53,3 +53,6 @@ mlflow.db
 .DS_Store
 .vscode/
 .idea/
+
+# Generated static site (built by GitHub Actions)
+web/dist/
